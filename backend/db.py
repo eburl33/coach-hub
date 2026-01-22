@@ -8,10 +8,10 @@ from schemas import (
     CreateClient,
     CreateTrainer,
     CreateWorkout,
-    DeleteStatus)
+    DeleteStatus,
+)
 
-DATABASE_URL = (
-    "postgresql+psycopg://postgres:postgres@localhost:5432/coachhub")
+DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5432/coachhub"
 
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(engine)
@@ -43,7 +43,8 @@ class DBWorkout(Base):
     description: Mapped[str] = mapped_column()
     client_id: Mapped[int] = mapped_column()
     created_at: Mapped[datetime] = mapped_column(
-        server_default=func.now(), nullable=False)
+        server_default=func.now(), nullable=False
+    )
 
 
 def get_all_clients() -> list[ClientOut]:
@@ -52,13 +53,15 @@ def get_all_clients() -> list[ClientOut]:
         db_clients = db.scalars(stmt).all()
         clients = []
         for db_client in db_clients:
-            clients.append(ClientOut(
-                client_id=db_client.client_id,
-                name=db_client.name,
-                email=db_client.email,
-                trainer_id=db_client.trainer_id,
-                notes=db_client.notes
-            ))
+            clients.append(
+                ClientOut(
+                    client_id=db_client.client_id,
+                    name=db_client.name,
+                    email=db_client.email,
+                    trainer_id=db_client.trainer_id,
+                    notes=db_client.notes,
+                )
+            )
         return clients
 
 
@@ -68,11 +71,13 @@ def get_all_trainers() -> list[TrainerOut]:
         db_trainers = db.scalars(stmt).all()
         trainers = []
         for db_trainer in db_trainers:
-            trainers.append(TrainerOut(
-                trainer_id=db_trainer.trainer_id,
-                name=db_trainer.name,
-                email=db_trainer.email
-            ))
+            trainers.append(
+                TrainerOut(
+                    trainer_id=db_trainer.trainer_id,
+                    name=db_trainer.name,
+                    email=db_trainer.email,
+                )
+            )
         return trainers
 
 
@@ -82,12 +87,14 @@ def get_all_workouts() -> list[WorkoutOut]:
         db_workouts = db.scalars(stmt).all()
         workouts = []
         for db_workout in db_workouts:
-            workouts.append(WorkoutOut(
-                workout_id=db_workout.workout_id,
-                description=db_workout.description,
-                client_id=db_workout.client_id,
-                created_at=db_workout.created_at
-            ))
+            workouts.append(
+                WorkoutOut(
+                    workout_id=db_workout.workout_id,
+                    description=db_workout.description,
+                    client_id=db_workout.client_id,
+                    created_at=db_workout.created_at,
+                )
+            )
         return workouts
 
 
@@ -102,7 +109,7 @@ def get_client(client_id: int) -> ClientOut | None:
             name=db_client.name,
             email=db_client.email,
             trainer_id=db_client.trainer_id,
-            notes=db_client.notes
+            notes=db_client.notes,
         )
         return client
 
@@ -131,7 +138,7 @@ def get_workout(workout_id: int) -> WorkoutOut | None:
             workout_id=db_workout.workout_id,
             description=db_workout.description,
             client_id=db_workout.client_id,
-            created_at=db_workout.created_at
+            created_at=db_workout.created_at,
         )
         return workout
 
@@ -147,7 +154,7 @@ def create_client(client: CreateClient) -> ClientOut:
             name=db_client.name,
             email=db_client.email,
             trainer_id=db_client.trainer_id,
-            notes=db_client.notes
+            notes=db_client.notes,
         )
     return client_out
 
@@ -161,8 +168,8 @@ def create_trainer(trainer: CreateTrainer) -> TrainerOut:
         trainer_out = TrainerOut(
             trainer_id=db_trainer.trainer_id,
             name=db_trainer.name,
-            email=db_trainer.email
-            )
+            email=db_trainer.email,
+        )
     return trainer_out
 
 
@@ -176,8 +183,8 @@ def create_workout(workout: CreateWorkout) -> WorkoutOut:
             workout_id=db_workout.workout_id,
             description=db_workout.description,
             client_id=db_workout.client_id,
-            created_at=db_workout.created_at
-            )
+            created_at=db_workout.created_at,
+        )
     return workout_out
 
 

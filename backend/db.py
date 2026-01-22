@@ -230,10 +230,14 @@ def update_client(client_id: int, update_client: UpdateClient) -> ClientOut | No
         db_client = db.scalar(stmt)
         if not db_client:
             return None
-        db_client.name = update_client.name
-        db_client.email = update_client.email
-        db_client.trainer_id = update_client.trainer_id
-        db_client.notes = update_client.notes
+        if update_client.name is not None:
+            db_client.name = update_client.name
+        if update_client.email is not None:
+            db_client.email = update_client.email
+        if update_client.trainer_id is not None:
+            db_client.trainer_id = update_client.trainer_id
+        if update_client.notes is not None:
+            db_client.notes = update_client.notes
         db.commit()
         db.refresh(db_client)
 
@@ -252,8 +256,10 @@ def update_trainer(trainer_id: int, update_trainer: UpdateTrainer) -> TrainerOut
         db_trainer = db.scalar(stmt)
         if not db_trainer:
             return None
-        db_trainer.name = update_trainer.name
-        db_trainer.email = update_trainer.email
+        if update_trainer.name is not None:
+            db_trainer.name = update_trainer.name
+        if update_trainer.email is not None:
+            db_trainer.email = update_trainer.email
         db.commit()
         db.refresh(db_trainer)
 
@@ -270,7 +276,8 @@ def update_workout(workout_id: int, update_workout: UpdateWorkout) -> WorkoutOut
         db_workout = db.scalar(stmt)
         if not db_workout:
             return None
-        db_workout.description = update_workout.description
+        if update_workout.description is not None:
+            db_workout.description = update_workout.description
         db.commit()
         db.refresh(db_workout)
 

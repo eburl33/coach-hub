@@ -127,7 +127,7 @@ def delete_workout_endpoint(workout_id: int) -> DeleteStatus:
 
 
 # update client
-@app.put("/api/clients/{client_id}")
+@app.patch("/api/clients/{client_id}")
 def update_client_endpoint(client_id: int, update_client: UpdateClient) -> ClientOut:
     updated = db.update_client(client_id=client_id, update_client=update_client)
     if not updated:
@@ -136,7 +136,7 @@ def update_client_endpoint(client_id: int, update_client: UpdateClient) -> Clien
 
 
 # update trainer
-@app.put("/api/trainers/{trainer_id}")
+@app.patch("/api/trainers/{trainer_id}")
 def update_trainer_endpoint(trainer_id: int, update_trainer: UpdateTrainer) -> TrainerOut:
     updated = db.update_trainer(trainer_id=trainer_id, update_trainer=update_trainer)
     if not updated:
@@ -145,7 +145,7 @@ def update_trainer_endpoint(trainer_id: int, update_trainer: UpdateTrainer) -> T
 
 
 # update workout
-@app.put("/api/workouts/{workout_id}")
+@app.patch("/api/workouts/{workout_id}")
 def update_workout_endpoint(workout_id: int, update_workout: UpdateWorkout) -> WorkoutOut:
     updated = db.update_workout(workout_id=workout_id, update_workout=update_workout)
     if not updated:

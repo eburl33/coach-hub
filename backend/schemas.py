@@ -45,16 +45,16 @@ class DeleteStatus(BaseModel):
 
 
 class UpdateClient(BaseModel):
-    name: str
-    email: str
-    trainer_id: int
-    notes: str
+    name: str | None = None
+    email: str | None = None
+    trainer_id: int | None = None
+    notes: str | None = None
 
 
 class UpdateTrainer(BaseModel):
-    name: str
-    email: str
+    name: str | None = None
+    email: str | None = None
 
 
 class UpdateWorkout(BaseModel):
-    description: str
+    description: str | None = None

@@ -8,14 +8,14 @@ CREATE TABLE IF NOT EXISTS clients (
     client_id SERIAL PRIMARY KEY,
     name VARCHAR(50),
     email VARCHAR(100),
-    trainer_id INT REFERENCES trainers(trainer_id),
+    trainer_id INT REFERENCES trainers(trainer_id) ON DELETE CASCADE,
     notes TEXT
 );
 
 CREATE TABLE IF NOT EXISTS workouts (
     workout_id SERIAL PRIMARY KEY,
     description TEXT,
-    client_id INT REFERENCES clients(client_id),
+    client_id INT REFERENCES clients(client_id) ON DELETE CASCADE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

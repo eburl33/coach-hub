@@ -42,3 +42,19 @@ class CreateWorkout(BaseModel):
 
 class DeleteStatus(BaseModel):
     success: bool
+
+
+class UpdateClient(BaseModel):
+    name: str
+    email: str
+    trainer_id: int
+    notes: str
+
+
+class UpdateTrainer(BaseModel):
+    name: str
+    email: str
+
+
+class UpdateWorkout(BaseModel):
+    description: str

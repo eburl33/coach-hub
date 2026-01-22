@@ -8,7 +8,11 @@ from schemas import (
     CreateClient,
     CreateTrainer,
     CreateWorkout,
-    DeleteStatus)
+    DeleteStatus,
+    UpdateClient,
+    UpdateTrainer,
+    UpdateWorkout
+)
 
 app = FastAPI()
 
@@ -42,7 +46,7 @@ def get_all_workouts_endpoint() -> list[WorkoutOut]:
 
 
 # get client
-@app.get("/api/clients/${client_id}")
+@app.get("/api/clients/{client_id}")
 def get_client_endpoint(client_id: int) -> ClientOut:
     client = db.get_client(client_id)
     if not client:
@@ -51,7 +55,7 @@ def get_client_endpoint(client_id: int) -> ClientOut:
 
 
 # get trainer
-@app.get("/api/trainers/${trainer_id}")
+@app.get("/api/trainers/{trainer_id}")
 def get_trainer_endpoint(trainer_id: int) -> TrainerOut:
     trainer = db.get_trainer(trainer_id)
     if not trainer:
@@ -60,7 +64,7 @@ def get_trainer_endpoint(trainer_id: int) -> TrainerOut:
 
 
 # get workout
-@app.get("/api/workouts/${workout_id}")
+@app.get("/api/workouts/{workout_id}")
 def get_workout_endpoint(workout_id: int) -> WorkoutOut:
     workout = db.get_workout(workout_id)
     if not workout:
@@ -96,7 +100,7 @@ def create_workout_endpoint(workout: CreateWorkout) -> WorkoutOut:
 
 
 # delete client
-@app.delete("/api/clients/${client_id}")
+@app.delete("/api/clients/{client_id}")
 def delete_client_endpoint(client_id: int) -> DeleteStatus:
     client = db.delete_client(client_id=client_id)
     if not client:
@@ -105,30 +109,45 @@ def delete_client_endpoint(client_id: int) -> DeleteStatus:
 
 
 # delete trainer
-@app.delete("/api/trainers/${trainer_id}")
-def delete_trainer_endpoint():
-    return db.delete_trainer()
+@app.delete("/api/trainers/{trainer_id}")
+def delete_trainer_endpoint(trainer_id: int) -> DeleteStatus:
+    trainer = db.delete_trainer(trainer_id=trainer_id)
+    if not trainer:
+        raise HTTPException(status_code=404, detail="Trainer not found")
+    return trainer
 
 
 # delete workout
-@app.delete("/api/workouts/${workout_id}")
-def delete_workout_endpoint():
-    return db.delete_workout()
+@app.delete("/api/workouts/{workout_id}")
+def delete_workout_endpoint(workout_id: int) -> DeleteStatus:
+    workout = db.delete_workout(workout_id=workout_id)
+    if not workout:
+        raise HTTPException(status_code=404, detail="Workout not found")
+    return workout
 
 
 # update client
-@app.put("/api/clients/${client_id}")
-def update_client_endpoint():
-    return db.update_client()
+@app.put("/api/clients/{client_id}")
+def update_client_endpoint(client_id: int, update_client: UpdateClient) -> ClientOut:
+    updated = db.update_client(client_id=client_id, update_client=update_client)
+    if not updated:
+        raise HTTPException(status_code=404, detail="Client not found")
+    return updated
 
 
 # update trainer
-@app.put("/api/trainers/${trainer_id}")
-def update_trainer_endpoint():
-    return db.update_trainer()
+@app.put("/api/trainers/{trainer_id}")
+def update_trainer_endpoint(trainer_id: int, update_trainer: UpdateTrainer) -> TrainerOut:
+    updated = db.update_trainer(trainer_id=trainer_id, update_trainer=update_trainer)
+    if not updated:
+        raise HTTPException(status_code=404, detail="Trainer not found")
+    return updated
 
 
 # update workout
-@app.put("/api/workouts/${workout_id}")
-def update_workout_endpoint():
-    return db.update_workout()
+@app.put("/api/workouts/{workout_id}")
+def update_workout_endpoint(workout_id: int, update_workout: UpdateWorkout) -> WorkoutOut:
+    updated = db.update_workout(workout_id=workout_id, update_workout=update_workout)
+    if not updated:
+        raise HTTPException(status_code=404, detail="Workout not found")
+    return updated

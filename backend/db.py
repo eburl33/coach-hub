@@ -9,6 +9,9 @@ from schemas import (
     CreateTrainer,
     CreateWorkout,
     DeleteStatus,
+    UpdateClient,
+    UpdateTrainer,
+    UpdateWorkout
 )
 
 DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5432/coachhub"
@@ -21,13 +24,6 @@ class Base(DeclarativeBase):
     pass
 
 
-class DBTrainer(Base):
-    __tablename__ = "trainers"
-    trainer_id: Mapped[int] = mapped_column(primary_key=True, index=True)
-    name: Mapped[str] = mapped_column()
-    email: Mapped[str] = mapped_column()
-
-
 class DBClient(Base):
     __tablename__ = "clients"
     client_id: Mapped[int] = mapped_column(primary_key=True, index=True)
@@ -35,6 +31,13 @@ class DBClient(Base):
     email: Mapped[str] = mapped_column()
     trainer_id: Mapped[int] = mapped_column()
     notes: Mapped[str] = mapped_column()
+
+
+class DBTrainer(Base):
+    __tablename__ = "trainers"
+    trainer_id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    name: Mapped[str] = mapped_column()
+    email: Mapped[str] = mapped_column()
 
 
 class DBWorkout(Base):
@@ -199,21 +202,81 @@ def delete_client(client_id: int) -> DeleteStatus | None:
         return DeleteStatus(success=True)
 
 
-def delete_trainer():
-    pass
+def delete_trainer(trainer_id: int) -> DeleteStatus | None:
+    with SessionLocal() as db:
+        stmt = select(DBTrainer).where(DBTrainer.trainer_id == trainer_id)
+        trainer = db.scalar(stmt)
+        if not trainer:
+            return None
+        db.delete(trainer)
+        db.commit()
+        return DeleteStatus(success=True)
 
 
-def delete_workout():
-    pass
+def delete_workout(workout_id: int) -> DeleteStatus | None:
+    with SessionLocal() as db:
+        stmt = select(DBWorkout).where(DBWorkout.workout_id == workout_id)
+        workout = db.scalar(stmt)
+        if not workout:
+            return None
+        db.delete(workout)
+        db.commit()
+        return DeleteStatus(success=True)
 
 
-def update_client():
-    pass
+def update_client(client_id: int, update_client: UpdateClient) -> ClientOut | None:
+    with SessionLocal() as db:
+        stmt = select(DBClient).where(DBClient.client_id == client_id)
+        db_client = db.scalar(stmt)
+        if not db_client:
+            return None
+        db_client.name = update_client.name
+        db_client.email = update_client.email
+        db_client.trainer_id = update_client.trainer_id
+        db_client.notes = update_client.notes
+        db.commit()
+        db.refresh(db_client)
+
+        return ClientOut(
+            client_id=db_client.client_id,
+            name=db_client.name,
+            email=db_client.email,
+            trainer_id=db_client.trainer_id,
+            notes=db_client.notes,
+        )
 
 
-def update_trainer():
-    pass
+def update_trainer(trainer_id: int, update_trainer: UpdateTrainer) -> TrainerOut | None:
+    with SessionLocal() as db:
+        stmt = select(DBTrainer).where(DBTrainer.trainer_id == trainer_id)
+        db_trainer = db.scalar(stmt)
+        if not db_trainer:
+            return None
+        db_trainer.name = update_trainer.name
+        db_trainer.email = update_trainer.email
+        db.commit()
+        db.refresh(db_trainer)
+
+        return TrainerOut(
+            trainer_id=db_trainer.trainer_id,
+            name=db_trainer.name,
+            email=db_trainer.email,
+        )
 
 
-def update_workout():
-    pass
+def update_workout(workout_id: int, update_workout: UpdateWorkout) -> WorkoutOut | None:
+    with SessionLocal() as db:
+        stmt = select(DBWorkout).where(DBWorkout.workout_id == workout_id)
+        db_workout = db.scalar(stmt)
+        if not db_workout:
+            return None
+        db_workout.description = update_workout.description
+        db.commit()
+        db.refresh(db_workout)
+
+        return WorkoutOut(
+            workout_id=db_workout.workout_id,
+            description=db_workout.description,
+            client_id=db_workout.client_id,
+            created_at=db_workout.created_at,
+        )

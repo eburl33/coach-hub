@@ -1,8 +1,134 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+import db
+from schemas import (
+    ClientOut,
+    TrainerOut,
+    WorkoutOut,
+    CreateClient,
+    CreateTrainer,
+    CreateWorkout,
+    DeleteStatus)
 
 app = FastAPI()
 
+origins = ['http://localhost:5173']
 
-@app.get("/test")
-def test():
-    return
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# get all clients
+@app.get("/api/clients")
+def get_all_clients_endpoint() -> list[ClientOut]:
+    return db.get_all_clients()
+
+
+# get all trainers
+@app.get("/api/trainers")
+def get_all_trainers_endpoint() -> list[TrainerOut]:
+    return db.get_all_trainers()
+
+
+# get all workouts
+@app.get("/api/workouts")
+def get_all_workouts_endpoint() -> list[WorkoutOut]:
+    return db.get_all_workouts()
+
+
+# get client
+@app.get("/api/clients/${client_id}")
+def get_client_endpoint(client_id: int) -> ClientOut:
+    client = db.get_client(client_id)
+    if not client:
+        raise HTTPException(status_code=404, detail="Client not found")
+    return client
+
+
+# get trainer
+@app.get("/api/trainers/${trainer_id}")
+def get_trainer_endpoint(trainer_id: int) -> TrainerOut:
+    trainer = db.get_trainer(trainer_id)
+    if not trainer:
+        raise HTTPException(status_code=404, detail="Trainer not found")
+    return trainer
+
+
+# get workout
+@app.get("/api/workouts/${workout_id}")
+def get_workout_endpoint(workout_id: int) -> WorkoutOut:
+    workout = db.get_workout(workout_id)
+    if not workout:
+        raise HTTPException(status_code=404, detail="Workout not found")
+    return workout
+
+
+# create client
+@app.post("/api/clients")
+def create_client_endpoint(client: CreateClient) -> ClientOut:
+    client_in = db.create_client(client)
+    if not client_in:
+        raise HTTPException(status_code=404, detail="Failed to create client")
+    return client_in
+
+
+# create trainer
+@app.post("/api/trainers")
+def create_trainer_endpoint(trainer: CreateTrainer) -> TrainerOut:
+    trainer_in = db.create_trainer(trainer)
+    if not trainer_in:
+        raise HTTPException(status_code=404, detail="Failed to create trainer")
+    return trainer_in
+
+
+# create workout
+@app.post("/api/workouts")
+def create_workout_endpoint(workout: CreateWorkout) -> WorkoutOut:
+    workout_in = db.create_workout(workout)
+    if not workout_in:
+        raise HTTPException(status_code=404, detail="Failed to create workout")
+    return workout_in
+
+
+# delete client
+@app.delete("/api/clients/${client_id}")
+def delete_client_endpoint(client_id: int) -> DeleteStatus:
+    client = db.delete_client(client_id=client_id)
+    if not client:
+        raise HTTPException(status_code=404, detail="Client not found")
+    return client
+
+
+# delete trainer
+@app.delete("/api/trainers/${trainer_id}")
+def delete_trainer_endpoint():
+    return db.delete_trainer()
+
+
+# delete workout
+@app.delete("/api/workouts/${workout_id}")
+def delete_workout_endpoint():
+    return db.delete_workout()
+
+
+# update client
+@app.put("/api/clients/${client_id}")
+def update_client_endpoint():
+    return db.update_client()
+
+
+# update trainer
+@app.put("/api/trainers/${trainer_id}")
+def update_trainer_endpoint():
+    return db.update_trainer()
+
+
+# update workout
+@app.put("/api/workouts/${workout_id}")
+def update_workout_endpoint():
+    return db.update_workout()

@@ -1,20 +1,17 @@
-import { Link } from "react-router-dom"
-import ToDoList from "../components/ToDoList"
+import { Link } from "react-router-dom";
+import ToDoList from "../components/ToDoList";
+import NavBar from "../components/NavBar";
 
 function Homepage() {
-    return (
-        <>
-            <nav className="navbar">
-                <ul>
-                    <li><Link to={`/dashboard`}>Dashboard</Link></li>
-                </ul>
-            </nav>
-            <h1>Welcome to CoachHub</h1>
-            <div>
-                <ToDoList />
-            </div>
-        </>
-    )
+  return (
+    <>
+      <NavBar />
+      <h1>Welcome to CoachHub</h1>
+      <div>
+        <ToDoList />
+      </div>
+    </>
+  );
 }
 
-export default Homepage
+export default Homepage;

@@ -1,17 +1,13 @@
-import { Link } from "react-router-dom"
+import { Link } from "react-router-dom";
+import NavBar from "../components/NavBar";
 
 function Dashboard() {
-    return (
-        <>
-            <nav className="navbar">
-                <ul>
-                    <li><Link to={`/`}>Home</Link></li>
-                </ul>
-            </nav>
-            <h1>Welcome to the Dashboard</h1>
-        </>
-    )
+  return (
+    <>
+      <NavBar />
+      <h1>Welcome to the Dashboard</h1>
+    </>
+  );
 }
 
-
-export default Dashboard
+export default Dashboard;

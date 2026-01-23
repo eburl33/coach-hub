@@ -11,12 +11,15 @@ from schemas import (
     DeleteStatus,
     UpdateClient,
     UpdateTrainer,
-    UpdateWorkout
+    UpdateWorkout,
+    CreateTask,
+    TaskOut,
+    UpdateTask,
 )
 
 app = FastAPI()
 
-origins = ['http://localhost:5173']
+origins = ["http://localhost:5173"]
 
 app.add_middleware(
     CORSMiddleware,
@@ -137,7 +140,9 @@ def update_client_endpoint(client_id: int, update_client: UpdateClient) -> Clien
 
 # update trainer
 @app.patch("/api/trainers/{trainer_id}")
-def update_trainer_endpoint(trainer_id: int, update_trainer: UpdateTrainer) -> TrainerOut:
+def update_trainer_endpoint(
+    trainer_id: int, update_trainer: UpdateTrainer
+) -> TrainerOut:
     updated = db.update_trainer(trainer_id=trainer_id, update_trainer=update_trainer)
     if not updated:
         raise HTTPException(status_code=404, detail="Trainer not found")
@@ -146,8 +151,52 @@ def update_trainer_endpoint(trainer_id: int, update_trainer: UpdateTrainer) -> T
 
 # update workout
 @app.patch("/api/workouts/{workout_id}")
-def update_workout_endpoint(workout_id: int, update_workout: UpdateWorkout) -> WorkoutOut:
+def update_workout_endpoint(
+    workout_id: int, update_workout: UpdateWorkout
+) -> WorkoutOut:
     updated = db.update_workout(workout_id=workout_id, update_workout=update_workout)
     if not updated:
         raise HTTPException(status_code=404, detail="Workout not found")
+    return updated
+
+
+# get all tasks
+@app.get("/api/tasks")
+def get_all_tasks_endpoint() -> list[TaskOut]:
+    return db.get_all_tasks()
+
+
+# get task
+@app.get("/api/tasks/{task_id}")
+def get_task_endpoint(task_id: int) -> TaskOut:
+    task = db.get_task(task_id)
+    if not task:
+        raise HTTPException(status_code=404, detail="task not found")
+    return task
+
+
+# create task
+@app.post("/api/tasks")
+def create_task_endpoint(task: CreateTask) -> TaskOut:
+    task_in = db.create_task(task)
+    if not task_in:
+        raise HTTPException(status_code=404, detail="Failed to create task")
+    return task_in
+
+
+# delete task
+@app.delete("/api/tasks/{task_id}")
+def delete_task_endpoint(task_id: int) -> DeleteStatus:
+    task = db.delete_task(task_id=task_id)
+    if not task:
+        raise HTTPException(status_code=404, detail="task not found")
+    return task
+
+
+# update task
+@app.patch("/api/tasks/{task_id}")
+def update_task_endpoint(task_id: int, update_task: UpdateTask) -> TaskOut:
+    updated = db.update_task(task_id=task_id, update_task=update_task)
+    if not updated:
+        raise HTTPException(status_code=404, detail="task not found")
     return updated

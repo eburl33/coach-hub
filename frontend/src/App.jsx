@@ -1,8 +1,8 @@
 import "./App.css";
 import { Route, Routes } from 'react-router-dom'
-import Homepage from "./Homepage";
-import Dashboard from "./Dashboard";
-import ClientPage from "./ClientPage";
+import Homepage from "./Pages/Homepage";
+import Dashboard from "./Pages/Dashboard";
+import ClientPage from "./Pages/ClientPage";
 
 function App() {
   return (

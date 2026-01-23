@@ -39,3 +39,18 @@ VALUES
 ('Run 2 miles', 2),
 ('Cardio 1 hour', 3),
 ('Squat 3x12', 1);
+
+
+CREATE TABLE IF NOT EXISTS tasks (
+task_id SERIAL PRIMARY KEY,
+description VARCHAR(100),
+is_complete BOOLEAN DEFAULT FALSE
+);
+
+INSERT INTO tasks (description, is_complete) VALUES
+('Take out the trash', false),
+('Walk the dogs', false),
+('Join writing meeting', false),
+('Finish react project', false),
+('clean the kitchen', false),
+('Do the laundry', false);

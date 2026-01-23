@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import ToDoList from "../components/ToDoList"
 
 function Homepage() {
     return (
@@ -9,6 +10,9 @@ function Homepage() {
                 </ul>
             </nav>
             <h1>Welcome to CoachHub</h1>
+            <div>
+                <ToDoList />
+            </div>
         </>
     )
 }

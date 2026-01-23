@@ -58,3 +58,19 @@ class UpdateTrainer(BaseModel):
 
 class UpdateWorkout(BaseModel):
     description: str | None = None
+
+
+class TaskOut(BaseModel):
+    task_id: int
+    description: str
+    is_complete: bool
+
+
+class CreateTask(BaseModel):
+    description: str
+    is_complete: bool = False
+
+
+class UpdateTask(BaseModel):
+    description: str | None = None
+    is_complete: bool | None = None

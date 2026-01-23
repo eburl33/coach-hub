@@ -11,7 +11,10 @@ from schemas import (
     DeleteStatus,
     UpdateClient,
     UpdateTrainer,
-    UpdateWorkout
+    UpdateWorkout,
+    TaskOut,
+    CreateTask,
+    UpdateTask,
 )
 
 DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5432/coachhub"
@@ -48,6 +51,13 @@ class DBWorkout(Base):
     created_at: Mapped[datetime] = mapped_column(
         server_default=func.now(), nullable=False
     )
+
+
+class DBTask(Base):
+    __tablename__ = "tasks"
+    task_id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    description: Mapped[str] = mapped_column()
+    is_complete: Mapped[bool] = mapped_column()
 
 
 def get_all_clients() -> list[ClientOut]:
@@ -287,3 +297,78 @@ def update_workout(workout_id: int, update_workout: UpdateWorkout) -> WorkoutOut
             client_id=db_workout.client_id,
             created_at=db_workout.created_at,
         )
+
+
+def get_all_tasks() -> list[TaskOut]:
+    with SessionLocal() as db:
+        stmt = select(DBTask)
+        db_tasks = db.scalars(stmt).all()
+        tasks = []
+        for db_task in db_tasks:
+            tasks.append(
+                TaskOut(
+                    task_id=db_task.task_id,
+                    description=db_task.description,
+                    is_complete=db_task.is_complete,
+                )
+            )
+        return tasks
+
+
+def get_task(task_id: int) -> TaskOut | None:
+    with SessionLocal() as db:
+        stmt = select(DBTask).where(DBTask.task_id == task_id)
+        db_task = db.scalar(stmt)
+        if db_task is None:
+            return None
+        task = TaskOut(
+            task_id=db_task.task_id,
+            description=db_task.description,
+            is_complete=db_task.is_complete,
+        )
+        return task
+
+
+def create_task(task: CreateTask) -> TaskOut:
+    with SessionLocal() as db:
+        db_task = DBTask(**task.model_dump())
+        db.add(db_task)
+        db.commit()
+        db.refresh(db_task)
+        task_out = TaskOut(
+            task_id=db_task.task_id,
+            description=db_task.description,
+            is_complete=db_task.is_complete,
+        )
+    return task_out
+
+
+def update_task(task_id: int, update_task: UpdateTask) -> TaskOut | None:
+    with SessionLocal() as db:
+        stmt = select(DBTask).where(DBTask.task_id == task_id)
+        db_task = db.scalar(stmt)
+        if not db_task:
+            return None
+        if update_task.description is not None:
+            db_task.description = update_task.description
+        if update_task.is_complete is not None:
+            db_task.is_complete = update_task.is_complete
+        db.commit()
+        db.refresh(db_task)
+
+        return TaskOut(
+            task_id=db_task.task_id,
+            description=db_task.description,
+            is_complete=db_task.is_complete,
+        )
+
+
+def delete_task(task_id: int) -> DeleteStatus | None:
+    with SessionLocal() as db:
+        stmt = select(DBTask).where(DBTask.task_id == task_id)
+        task = db.scalar(stmt)
+        if not task:
+            return None
+        db.delete(task)
+        db.commit()
+        return DeleteStatus(success=True)

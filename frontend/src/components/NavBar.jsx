@@ -11,7 +11,7 @@ function NavBar() {
       {/* CENTER: App name (Home) + Dashboard */}
       <div>
         <NavLink to="/" end>
-          Coachhub
+          Home
         </NavLink>
         {" | "}
         <NavLink to="/dashboard">Dashboard</NavLink>

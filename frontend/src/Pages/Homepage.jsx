@@ -1,16 +1,25 @@
-import { Link } from "react-router-dom";
+import Layout from "../components/Layout";
 import ToDoList from "../components/ToDoList";
-import NavBar from "../components/NavBar";
+import DaySchedule from "../components/DaySchedule";
 
 function Homepage() {
   return (
-    <>
-      <NavBar />
-      <h1>Welcome to CoachHub</h1>
-      <div>
-        <ToDoList />
+    <Layout>
+      <h1 className="pageTitle">Welcome to CoachHub</h1>
+
+      <div className="homeGrid">
+        <div className="panel">
+          <div className="panelHeader">
+            <h2>Quick Add</h2>
+            <span className="muted">Add schedule items</span>
+          </div>
+          <ToDoList />
+        </div>
+
+        {/* ✅ Daily view goes here */}
+        <DaySchedule />
       </div>
-    </>
+    </Layout>
   );
 }
 

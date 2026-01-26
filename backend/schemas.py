@@ -26,7 +26,7 @@ class WorkoutOut(BaseModel):
 class CreateClient(BaseModel):
     name: str
     email: str
-    trainer_id: int
+    trainer_id: int | None = 1
     notes: str | None = None
 
 

@@ -8,6 +8,7 @@ export default function ClientListModal({
   setClients,
 }) {
   const [newClientName, setNewClientName] = useState("");
+  const [newEmail, setNewEmail] = useState("");
   const [error, setError] = useState("");
 
   if (!open) return null;
@@ -17,12 +18,15 @@ export default function ClientListModal({
     setError("");
 
     const name = newClientName.trim();
+    const email = newEmail.trim();
     if (!name) return;
+    if (!email) return;
 
     try {
-      const created = await apiPost("/api/clients", { name });
+      const created = await apiPost("/api/clients", { name, email });
       setClients((prev) => [created, ...prev]);
       setNewClientName("");
+      setNewEmail("");
     } catch (err) {
       console.error(err);
       setError("Failed to add client. Check backend schema for CreateClient.");
@@ -65,6 +69,14 @@ export default function ClientListModal({
             value={newClientName}
             onChange={(e) => setNewClientName(e.target.value)}
           />
+          <input
+            type="text"
+            placeholder="Add email here..."
+            value={newEmail}
+            // create setEmail function and input
+            onChange={(e) => setNewEmail(e.target.value)}
+          />
+
 
           {/* orange primary button */}
           <button type="submit" className="primary">

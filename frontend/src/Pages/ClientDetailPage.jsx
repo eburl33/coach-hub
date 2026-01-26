@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Layout from "../components/Layout";
-import { apiGet, apiPatch } from "../api";
+import { apiGet, apiPatch, apiPost } from "../api";
 
 function ClientDetailPage() {
   const { id } = useParams();
   const [client, setClient] = useState(null);
   const [workouts, setWorkouts] = useState([]);
+  const [goals, setGoals] = useState([]);
+  const [newGoal, setNewGoal] = useState("");
   const [notes, setNotes] = useState();
   const [loading, setLoading] = useState(true);
 
@@ -24,6 +26,12 @@ function ClientDetailPage() {
           (w) => String(w.client_id) === String(id),
         );
         setWorkouts(filtered);
+         // goals (backend doesn’t support filtering yet)
+        const allGoals = await apiGet("/api/goals");
+        const found = allGoals.filter(
+          (g) => String(g.client_id) === String(id),
+        );
+        setGoals(found);
       } catch (err) {
         console.error("Failed to load client page data", err);
       } finally {
@@ -35,7 +43,6 @@ function ClientDetailPage() {
   }, [id]);
 
   const updateText = async () => {
-    // const [newNotes, setNewNotes] = useState();
     try {
       await apiPatch(`/api/clients/${id}`, { notes: notes });
     } catch (error) {
@@ -43,9 +50,43 @@ function ClientDetailPage() {
     }
   };
 
+  async function addGoal() {
+      if (newGoal.trim() === "") return;
+      try {
+        const createGoal = await apiPost("/api/goals");
+
+        // update this post to match the apiPost function in api.js file
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            goal_type: newGoal
+          }),
+        });
+        if (!response.ok) {
+          throw new Error("Failed to create task");
+        }
+        const createdGoal = await response.json();
+        setGoals((goals) => [...goals, createdGoal]);
+        setNewGoal("");
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
   const handleChange = (e) => {
     setNotes(e.target.value);
   };
+
+    function handleSubmit(e) {
+    e.preventDefault();
+    addGoal();
+  }
+
+    function handleGoalUpdate(e) {
+    setNewGoal(e.target.value);
+  }
+
 
   return (
     <Layout>
@@ -62,6 +103,17 @@ function ClientDetailPage() {
             <section className="panel">
               <div className="panelHeader">
                 <h2>Progress</h2>
+                <form onSubmit={handleSubmit} className="formRow">
+                  <input
+                    type="text"
+                    placeholder="Add a Goal..."
+                    value={newGoal}
+                    onChange={handleGoalUpdate}
+                  />
+                  <button type="submit" className="task-button">
+                    Add Goal
+                  </button>
+                </form>
               </div>
 
               <p className="muted">
@@ -70,10 +122,17 @@ function ClientDetailPage() {
 
               {/* placeholders for wireframe */}
               <div className="progressRows">
-                <div className="progressRow">Weight Goal (placeholder)</div>
-                <div className="progressRow">Bench Goal (placeholder)</div>
-                <div className="progressRow">Squat Goal (placeholder)</div>
-                <div className="progressRow">Mile Goal (placeholder)</div>
+                {goals.length === 0 ? (
+                <p className="muted">No goals yet.</p>
+              ) : (
+                <ul className="list">
+                  {goals.map((g) => (
+                    <li key={g.goal_id} className="listItem">
+                      {g.goal_type}
+                    </li>
+                  ))}
+                </ul>
+              )}
               </div>
             </section>
 

@@ -2,15 +2,18 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Layout from "../components/Layout";
 import { apiGet, apiPatch, apiPost } from "../api";
+import ClientProgressList from "../components/ClientProgressList";
 
 function ClientDetailPage() {
   const { id } = useParams();
   const [client, setClient] = useState(null);
   const [workouts, setWorkouts] = useState([]);
-  const [goals, setGoals] = useState([]);
-  const [newGoal, setNewGoal] = useState("");
+
   const [notes, setNotes] = useState();
   const [loading, setLoading] = useState(true);
+
+  const [goals, setGoals] = useState([]);
+  const [newGoal, setNewGoal] = useState("");
 
   useEffect(() => {
     const loadClient = async () => {
@@ -26,7 +29,7 @@ function ClientDetailPage() {
           (w) => String(w.client_id) === String(id),
         );
         setWorkouts(filtered);
-         // goals (backend doesn’t support filtering yet)
+        // goals (backend doesn’t support filtering yet)
         const allGoals = await apiGet("/api/goals");
         const found = allGoals.filter(
           (g) => String(g.client_id) === String(id),
@@ -51,42 +54,33 @@ function ClientDetailPage() {
   };
 
   async function addGoal() {
-      if (newGoal.trim() === "") return;
-      try {
-        const createGoal = await apiPost("/api/goals");
+    if (newGoal.trim() === "") return;
 
-        // update this post to match the apiPost function in api.js file
-        const response = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            goal_type: newGoal
-          }),
-        });
-        if (!response.ok) {
-          throw new Error("Failed to create task");
-        }
-        const createdGoal = await response.json();
-        setGoals((goals) => [...goals, createdGoal]);
-        setNewGoal("");
-      } catch (error) {
-        console.error(error);
-      }
+    try {
+      const createdGoal = await apiPost("/api/goals", {
+        goal_type: newGoal,
+        client_id: id,
+      });
+
+      setGoals((goals) => [...goals, createdGoal]);
+      setNewGoal("");
+    } catch (error) {
+      console.error("Failed to create goal:", error);
     }
+  }
 
   const handleChange = (e) => {
     setNotes(e.target.value);
   };
 
-    function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
     addGoal();
   }
 
-    function handleGoalUpdate(e) {
+  function handleGoalUpdate(e) {
     setNewGoal(e.target.value);
   }
-
 
   return (
     <Layout>
@@ -100,41 +94,12 @@ function ClientDetailPage() {
 
           <div className="clientGrid">
             {/* PROGRESS PANEL */}
-            <section className="panel">
-              <div className="panelHeader">
-                <h2>Progress</h2>
-                <form onSubmit={handleSubmit} className="formRow">
-                  <input
-                    type="text"
-                    placeholder="Add a Goal..."
-                    value={newGoal}
-                    onChange={handleGoalUpdate}
-                  />
-                  <button type="submit" className="task-button">
-                    Add Goal
-                  </button>
-                </form>
-              </div>
-
-              <p className="muted">
-                Progress tracker UI goes here (weight, squat, bench, mile, etc.)
-              </p>
-
-              {/* placeholders for wireframe */}
-              <div className="progressRows">
-                {goals.length === 0 ? (
-                <p className="muted">No goals yet.</p>
-              ) : (
-                <ul className="list">
-                  {goals.map((g) => (
-                    <li key={g.goal_id} className="listItem">
-                      {g.goal_type}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              </div>
-            </section>
+            <ClientProgressList
+              goals={goals}
+              newGoal={newGoal}
+              handleGoalUpdate={handleGoalUpdate}
+              handleSubmit={handleSubmit}
+            />
 
             {/* WORKOUTS PANEL */}
             <section className="panel">
@@ -167,15 +132,8 @@ function ClientDetailPage() {
               {/* alter textarea className and CSS styling  */}
               <textarea
                 className="listItem"
-                value={
-                  !notes === "" ? (
-                    <p className="muted">
-                      Notes display/edit will go here (trainer-only notes).
-                    </p>
-                  ) : (
-                    notes
-                  )
-                }
+                value={notes ?? ""}
+                placeholder="Notes display/edit will go here (trainer-only notes)."
                 onChange={handleChange}
                 onBlur={updateText}
               ></textarea>

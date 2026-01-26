@@ -19,7 +19,18 @@ CREATE TABLE IF NOT EXISTS workouts (
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS goals (
+    goal_id SERIAL PRIMARY KEY,
+    goal_type VARCHAR(20),
+    client_id INT REFERENCES clients(client_id) ON DELETE CASCADE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 
+CREATE TABLE IF NOT EXISTS tasks (
+task_id SERIAL PRIMARY KEY,
+description VARCHAR(100),
+is_complete BOOLEAN DEFAULT FALSE
+);
 
 INSERT INTO trainers (name, email)
 VALUES
@@ -40,12 +51,13 @@ VALUES
 ('Cardio 1 hour', 3),
 ('Squat 3x12', 1);
 
+INSERT INTO goals (goal_type, client_id)
+VALUES
+('test', 1),
+('test2', 2),
+('test3', 3),
+('another test', 1);
 
-CREATE TABLE IF NOT EXISTS tasks (
-task_id SERIAL PRIMARY KEY,
-description VARCHAR(100),
-is_complete BOOLEAN DEFAULT FALSE
-);
 
 INSERT INTO tasks (description, is_complete) VALUES
 ('Take out the trash', false),

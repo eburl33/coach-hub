@@ -74,3 +74,19 @@ class CreateTask(BaseModel):
 class UpdateTask(BaseModel):
     description: str | None = None
     is_complete: bool | None = None
+
+
+class GoalOut(BaseModel):
+    goal_id: int
+    goal_type: str
+    client_id: int
+    created_at: datetime
+
+
+class CreateGoal(BaseModel):
+    goal_type: str
+    client_id: int
+
+
+class UpdateGoal(BaseModel):
+    goal_type: str | None = None

@@ -31,24 +31,21 @@ function ClientDetailPage() {
       }
     };
 
-
     loadClient();
   }, [id]);
 
-const updateText = async () => {
-  // const [newNotes, setNewNotes] = useState();
-  try {
-    await apiPatch(`/api/clients/${id}`, {notes:notes});
+  const updateText = async () => {
+    // const [newNotes, setNewNotes] = useState();
+    try {
+      await apiPatch(`/api/clients/${id}`, { notes: notes });
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
-
-  } catch (error) {
-    console.log(error)
-  }
-}
-
-const handleChange = (e) => {
-  setNotes(e.target.value)
-}
+  const handleChange = (e) => {
+    setNotes(e.target.value);
+  };
 
   return (
     <Layout>
@@ -109,12 +106,20 @@ const handleChange = (e) => {
                 <h2>Notes</h2>
               </div>
               {/* alter textarea className and CSS styling  */}
-              <textarea className="listItem" value=
-              {!notes === "" ? (
-              <p className="muted">
-                Notes display/edit will go here (trainer-only notes).
-              </p> ) : (notes)} onChange={handleChange} onBlur={updateText}>
-              </textarea>
+              <textarea
+                className="listItem"
+                value={
+                  !notes === "" ? (
+                    <p className="muted">
+                      Notes display/edit will go here (trainer-only notes).
+                    </p>
+                  ) : (
+                    notes
+                  )
+                }
+                onChange={handleChange}
+                onBlur={updateText}
+              ></textarea>
             </section>
           </div>
         </>

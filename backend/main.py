@@ -15,6 +15,9 @@ from schemas import (
     CreateTask,
     TaskOut,
     UpdateTask,
+    GoalOut,
+    CreateGoal,
+    UpdateGoal
 )
 
 app = FastAPI()
@@ -48,6 +51,12 @@ def get_all_workouts_endpoint() -> list[WorkoutOut]:
     return db.get_all_workouts()
 
 
+# get all goals
+@app.get("/api/goals")
+def get_all_goals_endpoint() -> list[GoalOut]:
+    return db.get_all_goals()
+
+
 # get client
 @app.get("/api/clients/{client_id}")
 def get_client_endpoint(client_id: int) -> ClientOut:
@@ -73,6 +82,15 @@ def get_workout_endpoint(workout_id: int) -> WorkoutOut:
     if not workout:
         raise HTTPException(status_code=404, detail="Workout not found")
     return workout
+
+
+# get goal
+@app.get("/api/goals/{goal_id}")
+def get_goal_endpoint(goal_id: int) -> GoalOut:
+    goal = db.get_goal(goal_id)
+    if not goal:
+        raise HTTPException(status_code=404, detail="goal not found")
+    return goal
 
 
 # create client
@@ -102,6 +120,15 @@ def create_workout_endpoint(workout: CreateWorkout) -> WorkoutOut:
     return workout_in
 
 
+# create goal
+@app.post("/api/goals")
+def create_goal_endpoint(goal: CreateGoal) -> GoalOut:
+    goal_in = db.create_goal(goal)
+    if not goal_in:
+        raise HTTPException(status_code=404, detail="Failed to create goal")
+    return goal_in
+
+
 # delete client
 @app.delete("/api/clients/{client_id}")
 def delete_client_endpoint(client_id: int) -> DeleteStatus:
@@ -127,6 +154,15 @@ def delete_workout_endpoint(workout_id: int) -> DeleteStatus:
     if not workout:
         raise HTTPException(status_code=404, detail="Workout not found")
     return workout
+
+
+# delete goal
+@app.delete("/api/goals/{goal_id}")
+def delete_goal_endpoint(goal_id: int) -> DeleteStatus:
+    goal = db.delete_goal(goal_id=goal_id)
+    if not goal:
+        raise HTTPException(status_code=404, detail="goal not found")
+    return goal
 
 
 # update client
@@ -157,6 +193,17 @@ def update_workout_endpoint(
     updated = db.update_workout(workout_id=workout_id, update_workout=update_workout)
     if not updated:
         raise HTTPException(status_code=404, detail="Workout not found")
+    return updated
+
+
+# update goal
+@app.patch("/api/goals/{goal_id}")
+def update_goal_endpoint(
+    goal_id: int, update_goal: UpdateGoal
+) -> GoalOut:
+    updated = db.update_goal(goal_id=goal_id, update_goal=update_goal)
+    if not updated:
+        raise HTTPException(status_code=404, detail="goal not found")
     return updated
 
 

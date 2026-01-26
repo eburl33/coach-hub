@@ -15,6 +15,9 @@ from schemas import (
     TaskOut,
     CreateTask,
     UpdateTask,
+    GoalOut,
+    CreateGoal,
+    UpdateGoal
 )
 
 DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5432/coachhub"
@@ -58,6 +61,16 @@ class DBTask(Base):
     task_id: Mapped[int] = mapped_column(primary_key=True, index=True)
     description: Mapped[str] = mapped_column()
     is_complete: Mapped[bool] = mapped_column()
+
+
+class DBGoal(Base):
+    __tablename__ = "goals"
+    goal_id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    goal_type: Mapped[str] = mapped_column()
+    client_id: Mapped[int] = mapped_column()
+    created_at: Mapped[datetime] = mapped_column(
+        server_default=func.now(), nullable=False
+    )
 
 
 def get_all_clients() -> list[ClientOut]:
@@ -111,6 +124,23 @@ def get_all_workouts() -> list[WorkoutOut]:
         return workouts
 
 
+def get_all_goals() -> list[GoalOut]:
+    with SessionLocal() as db:
+        stmt = select(DBGoal)
+        db_goals = db.scalars(stmt).all()
+        goals = []
+        for db_goal in db_goals:
+            goals.append(
+                GoalOut(
+                    goal_id=db_goal.goal_id,
+                    goal_type=db_goal.goal_type,
+                    client_id=db_goal.client_id,
+                    created_at=db_goal.created_at,
+                )
+            )
+        return goals
+
+
 def get_client(client_id: int) -> ClientOut | None:
     with SessionLocal() as db:
         stmt = select(DBClient).where(DBClient.client_id == client_id)
@@ -154,6 +184,21 @@ def get_workout(workout_id: int) -> WorkoutOut | None:
             created_at=db_workout.created_at,
         )
         return workout
+
+
+def get_goal(goal_id: int) -> GoalOut | None:
+    with SessionLocal() as db:
+        stmt = select(DBGoal).where(DBGoal.goal_id == goal_id)
+        db_goal = db.scalar(stmt)
+        if db_goal is None:
+            return None
+        goal = GoalOut(
+                goal_id=db_goal.goal_id,
+                goal_type=db_goal.goal_type,
+                client_id=db_goal.client_id,
+                created_at=db_goal.created_at,
+            )
+        return goal
 
 
 def create_client(client: CreateClient) -> ClientOut:
@@ -201,6 +246,21 @@ def create_workout(workout: CreateWorkout) -> WorkoutOut:
     return workout_out
 
 
+def create_goal(goal: CreateGoal) -> GoalOut:
+    with SessionLocal() as db:
+        db_goal = DBGoal(**goal.model_dump())
+        db.add(db_goal)
+        db.commit()
+        db.refresh(db_goal)
+        goal_out = GoalOut(
+            goal_id=db_goal.goal_id,
+            goal_type=db_goal.goal_type,
+            client_id=db_goal.client_id,
+            created_at=db_goal.created_at,
+        )
+    return goal_out
+
+
 def delete_client(client_id: int) -> DeleteStatus | None:
     with SessionLocal() as db:
         stmt = select(DBClient).where(DBClient.client_id == client_id)
@@ -230,6 +290,17 @@ def delete_workout(workout_id: int) -> DeleteStatus | None:
         if not workout:
             return None
         db.delete(workout)
+        db.commit()
+        return DeleteStatus(success=True)
+
+
+def delete_goal(goal_id: int) -> DeleteStatus | None:
+    with SessionLocal() as db:
+        stmt = select(DBGoal).where(DBGoal.goal_id == goal_id)
+        goal = db.scalar(stmt)
+        if not goal:
+            return None
+        db.delete(goal)
         db.commit()
         return DeleteStatus(success=True)
 
@@ -296,6 +367,24 @@ def update_workout(workout_id: int, update_workout: UpdateWorkout) -> WorkoutOut
             description=db_workout.description,
             client_id=db_workout.client_id,
             created_at=db_workout.created_at,
+        )
+
+
+def update_goal(goal_id: int, update_goal: UpdateGoal) -> GoalOut | None:
+    with SessionLocal() as db:
+        stmt = select(DBGoal).where(DBGoal.goal_id == goal_id)
+        db_goal = db.scalar(stmt)
+        if not db_goal:
+            return None
+        if update_goal.goal_type is not None:
+            db_goal.goal_type = update_goal.goal_type
+        db.commit()
+        db.refresh(db_goal)
+        return GoalOut(
+            goal_id=db_goal.goal_id,
+            goal_type=db_goal.goal_type,
+            client_id=db_goal.client_id,
+            created_at=db_goal.created_at,
         )
 
 

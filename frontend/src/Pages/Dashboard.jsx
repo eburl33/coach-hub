@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import Layout from "../components/Layout";
 import ClientListModal from "../components/ClientListModal";
 import { apiGet } from "../api";
-import { Link } from "react-router-dom";
 import { NavLink } from "react-router-dom";
 import Calendar from "../components/Calendar";
 
@@ -25,8 +24,6 @@ function Dashboard() {
 
     fetchClients();
   }, []);
-
-
 
   return (
     <Layout>

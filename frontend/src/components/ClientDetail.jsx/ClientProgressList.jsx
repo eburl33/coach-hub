@@ -22,10 +22,6 @@ export default function ClientProgressList({
         </form>
       </div>
 
-      <p className="muted">
-        Progress tracker UI goes here (weight, squat, bench, mile, etc.)
-      </p>
-
       <div className="progressRows">
         {goals.length === 0 ? (
           <p className="muted">No goals yet.</p>

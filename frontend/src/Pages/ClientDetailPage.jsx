@@ -102,6 +102,7 @@ function ClientDetailPage() {
               newGoal={newGoal}
               handleGoalUpdate={handleGoalUpdate}
               handleSubmit={handleGoalSubmit}
+              setGoals={setGoals}
             />
 
             {/* WORKOUTS PANEL */}

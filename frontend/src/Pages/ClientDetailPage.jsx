@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Layout from "../components/Layout";
-import { apiGet } from "../api";
+import { apiGet, apiPatch } from "../api";
 
 function ClientDetailPage() {
   const { id } = useParams();
-
   const [client, setClient] = useState(null);
   const [workouts, setWorkouts] = useState([]);
+  const [notes, setNotes] = useState();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -16,6 +16,7 @@ function ClientDetailPage() {
         // client details
         const clientData = await apiGet(`/api/clients/${id}`);
         setClient(clientData);
+        setNotes(clientData.notes);
 
         // workouts (backend doesn’t support filtering yet)
         const allWorkouts = await apiGet("/api/workouts");
@@ -30,8 +31,24 @@ function ClientDetailPage() {
       }
     };
 
+
     loadClient();
   }, [id]);
+
+const updateText = async () => {
+  // const [newNotes, setNewNotes] = useState();
+  try {
+    await apiPatch(`/api/clients/${id}`, {notes:notes});
+
+
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+const handleChange = (e) => {
+  setNotes(e.target.value)
+}
 
   return (
     <Layout>
@@ -91,14 +108,13 @@ function ClientDetailPage() {
               <div className="panelHeader">
                 <h2>Notes</h2>
               </div>
-
+              {/* alter textarea className and CSS styling  */}
+              <textarea className="listItem" value=
+              {!notes === "" ? (
               <p className="muted">
                 Notes display/edit will go here (trainer-only notes).
-              </p>
-
-              <button type="button" className="btn">
-                Add a note
-              </button>
+              </p> ) : (notes)} onChange={handleChange} onBlur={updateText}>
+              </textarea>
             </section>
           </div>
         </>

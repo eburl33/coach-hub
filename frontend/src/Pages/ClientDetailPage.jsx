@@ -2,10 +2,13 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Layout from "../components/Layout";
 import { apiGet, apiPatch, apiPost } from "../api";
-import ClientProgressList from "../components/ClientProgressList";
+import ClientProgressList from "../components/ClientDetail.jsx/ClientProgressList";
+import ClientNotes from "../components/ClientDetail.jsx/ClientNotes";
+import ClientWorkouts from "../components/ClientDetail.jsx/ClientWorkouts";
 
 function ClientDetailPage() {
   const { id } = useParams();
+
   const [client, setClient] = useState(null);
   const [workouts, setWorkouts] = useState([]);
 
@@ -69,11 +72,11 @@ function ClientDetailPage() {
     }
   }
 
-  const handleChange = (e) => {
+  const handleNoteChange = (e) => {
     setNotes(e.target.value);
   };
 
-  function handleSubmit(e) {
+  function handleGoalSubmit(e) {
     e.preventDefault();
     addGoal();
   }
@@ -98,46 +101,18 @@ function ClientDetailPage() {
               goals={goals}
               newGoal={newGoal}
               handleGoalUpdate={handleGoalUpdate}
-              handleSubmit={handleSubmit}
+              handleSubmit={handleGoalSubmit}
             />
 
             {/* WORKOUTS PANEL */}
-            <section className="panel">
-              <div className="panelHeader">
-                <h2>Workouts</h2>
-              </div>
-
-              {workouts.length === 0 ? (
-                <p className="muted">No workouts yet.</p>
-              ) : (
-                <ul className="list">
-                  {workouts.map((w) => (
-                    <li key={w.workout_id} className="listItem">
-                      {w.description}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <button type="button" className="btn">
-                Add a workout
-              </button>
-            </section>
+            <ClientWorkouts workouts={workouts} />
 
             {/* NOTES PANEL */}
-            <section className="panel">
-              <div className="panelHeader">
-                <h2>Notes</h2>
-              </div>
-              {/* alter textarea className and CSS styling  */}
-              <textarea
-                className="listItem"
-                value={notes ?? ""}
-                placeholder="Notes display/edit will go here (trainer-only notes)."
-                onChange={handleChange}
-                onBlur={updateText}
-              ></textarea>
-            </section>
+            <ClientNotes
+              notes={notes}
+              handleChange={handleNoteChange}
+              updateText={updateText}
+            />
           </div>
         </>
       )}

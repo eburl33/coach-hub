@@ -7,7 +7,7 @@ class ClientOut(BaseModel):
     name: str
     email: str
     trainer_id: int
-    notes: str
+    notes: str | None = None
 
 
 class TrainerOut(BaseModel):

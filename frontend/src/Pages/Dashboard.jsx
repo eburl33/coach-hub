@@ -1,12 +1,92 @@
+import { useEffect, useState } from "react";
+import Layout from "../components/Layout";
+import ClientListModal from "../components/ClientListModal";
+import { apiGet } from "../api";
 import { Link } from "react-router-dom";
-import NavBar from "../components/NavBar";
+import { NavLink } from "react-router-dom";
+import Calendar from "../components/Calendar";
 
 function Dashboard() {
+  const [clients, setClients] = useState([]);
+  const [isClientModalOpen, setIsClientModalOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchClients = async () => {
+      try {
+        const data = await apiGet("/api/clients");
+        setClients(data);
+      } catch (err) {
+        console.error("Failed to load clients", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchClients();
+  }, []);
+
   return (
-    <>
-      <NavBar />
-      <h1>Welcome to the Dashboard</h1>
-    </>
+    <Layout>
+      <h1>Dashboard</h1>
+
+      <div className="dash">
+        {/* LEFT COLUMN */}
+        <aside className="dashLeft">
+          {/* Clients Panel */}
+          <div className="panel">
+            <div className="panelHeader">
+              <h2>Clients</h2>
+              <button
+                type="button"
+                className="iconBtn"
+                onClick={() => setIsClientModalOpen(true)}
+              >
+                +
+              </button>
+            </div>
+
+            {loading ? (
+              <p className="muted">Loading clients…</p>
+            ) : clients.length === 0 ? (
+              <p className="muted">No clients yet</p>
+            ) : (
+              <ul className="list">
+                {clients.map((client) => (
+                  <li key={client.client_id} className="listItem">
+                    <NavLink to={`/clients/${client.client_id}`}>
+                      {client.name}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          {/* Availability Placeholder */}
+          <div className="panel">
+            <div className="panelHeader">
+              <h2>Availability</h2>
+            </div>
+            <p className="muted">Availability settings coming soon</p>
+          </div>
+        </aside>
+
+        {/* RIGHT COLUMN */}
+        <section className="dashRight">
+          {/* Full Calendar (Month View) */}
+          <Calendar />
+        </section>
+      </div>
+
+      {/* Client List Modal */}
+      <ClientListModal
+        open={isClientModalOpen}
+        onClose={() => setIsClientModalOpen(false)}
+        clients={clients}
+        setClients={setClients}
+      />
+    </Layout>
   );
 }
 

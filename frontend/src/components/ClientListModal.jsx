@@ -38,7 +38,7 @@ export default function ClientListModal({
       setNewEmail("");
     } catch (err) {
       console.error(err);
-      setError("Failed to add client. Check backend schema for CreateClient.");
+      setError("Failed to add client.");
     }
   }
 

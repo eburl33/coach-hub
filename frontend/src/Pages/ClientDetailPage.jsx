@@ -6,6 +6,7 @@ import ClientProgressList from "../components/ClientDetail.jsx/ClientProgressLis
 import ClientNotes from "../components/ClientDetail.jsx/ClientNotes";
 import ClientWorkouts from "../components/ClientDetail.jsx/ClientWorkouts";
 
+
 function ClientDetailPage() {
   const { id } = useParams();
 
@@ -14,7 +15,7 @@ function ClientDetailPage() {
 
   const [notes, setNotes] = useState();
   const [loading, setLoading] = useState(true);
-
+  const [isGoalCreateModalOpen, setIsGoalCreateModalOpen] = useState(false);
   const [goals, setGoals] = useState([]);
   const [newGoal, setNewGoal] = useState("");
 
@@ -25,6 +26,7 @@ function ClientDetailPage() {
         const clientData = await apiGet(`/api/clients/${id}`);
         setClient(clientData);
         setNotes(clientData.notes);
+        setGoals(clientData.goals);
 
         // workouts (backend doesn’t support filtering yet)
         const allWorkouts = await apiGet("/api/workouts");
@@ -103,6 +105,7 @@ function ClientDetailPage() {
               handleGoalUpdate={handleGoalUpdate}
               handleSubmit={handleGoalSubmit}
               setGoals={setGoals}
+              setIsGoalCreateModalOpen={isGoalCreateModalOpen}
             />
 
             {/* WORKOUTS PANEL */}

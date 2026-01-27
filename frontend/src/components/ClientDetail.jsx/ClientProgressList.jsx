@@ -1,8 +1,14 @@
+import GoalCreateModal from "../GoalCreateModal";
+
+
 export default function ClientProgressList({
   goals,
   newGoal,
   handleGoalUpdate,
   handleSubmit,
+  isGoalCreateModalOpen,
+  setIsGoalCreateModalOpen,
+  setGoals
 }) {
   return (
     <section className="panel">
@@ -16,9 +22,16 @@ export default function ClientProgressList({
             value={newGoal}
             onChange={handleGoalUpdate}
           /> */}
-          <button type="submit" className="task-button">
+          <button type="button" className="iconBtn" onClick={() => setIsGoalCreateModalOpen(true)}>
             +
           </button>
+          <GoalCreateModal
+            open={isGoalCreateModalOpen}
+            onClose={() => setIsGoalCreateModalOpen(false)}
+            goals={goals}
+            setGoals={setGoals}
+
+          />
         </form>
       </div>
 

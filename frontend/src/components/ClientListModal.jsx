@@ -42,6 +42,7 @@ export default function ClientListModal({
     }
   }
 
+  // move removeClient out of modal and put it somewhere else
   async function removeClient(clientId) {
     setError("");
     try {

@@ -10,7 +10,7 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import { useParams } from "react-router-dom";
-// import RemoveIcon from "@mui/icons-material/Remove";
+import RemoveIcon from "@mui/icons-material/Remove";
 
 export default function GoalCreateModal({
   open,
@@ -20,9 +20,9 @@ export default function GoalCreateModal({
 }) {
   const { id } = useParams();
   const [newGoalType, setNewGoalType] = useState("");
-  const [startingValue, setStartingValue] = useState(0);
-  const [currentValue, setCurrentValue] = useState(0);
-  const [goalValue, setGoalValue] = useState(0);
+  const [startingValue, setStartingValue] = useState("");
+  const [currentValue, setCurrentValue] = useState("");
+  const [goalValue, setGoalValue] = useState("");
   const [error, setError] = useState("");
 
   async function addGoal(e) {

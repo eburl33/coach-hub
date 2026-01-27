@@ -1,13 +1,14 @@
 import GoalCreateModal from "../GoalCreateModal";
+import GoalUpdateModal from "../GoalUpdateModal";
 import GoalPercent from "./GoalPercent";
 
 export default function ClientProgressList({
   goals,
-  newGoal,
-  handleGoalUpdate,
   handleSubmit,
   isGoalCreateModalOpen,
   setIsGoalCreateModalOpen,
+  isGoalUpdateModalOpen,
+  setIsGoalUpdateModalOpen,
   setGoals
 }) {
   return (
@@ -39,7 +40,15 @@ export default function ClientProgressList({
             {goals.map((g) => {
               const percent = GoalPercent(g)
             return (
-              <li key={g.goal_id} className="listItem">
+              <li key={g.goal_id} className="listItem" onClick={(e) => {
+                e.currentTarget.blur()
+                setIsGoalUpdateModalOpen(true)}}>
+                  <GoalUpdateModal
+                    open={isGoalUpdateModalOpen}
+                    onClose={() => setIsGoalUpdateModalOpen(false)}
+                    goals={goals}
+                    setGoals={setGoals}
+                  />
                 <span>{g.starting_value}</span>
                 <span>{g.goal_type}</span>
                 <span>{percent}%</span>

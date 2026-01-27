@@ -16,6 +16,7 @@ function ClientDetailPage() {
   const [notes, setNotes] = useState();
   const [loading, setLoading] = useState(true);
   const [isGoalCreateModalOpen, setIsGoalCreateModalOpen] = useState(false);
+  const [isGoalUpdateModalOpen, setIsGoalUpdateModalOpen] = useState(false);
   const [goals, setGoals] = useState([]);
   const [newGoal, setNewGoal] = useState("");
 
@@ -107,6 +108,8 @@ function ClientDetailPage() {
               setGoals={setGoals}
               isGoalCreateModalOpen={isGoalCreateModalOpen}
               setIsGoalCreateModalOpen={setIsGoalCreateModalOpen}
+              isGoalUpdateModalOpen={isGoalUpdateModalOpen}
+              setIsGoalUpdateModalOpen={setIsGoalUpdateModalOpen}
             />
 
             {/* WORKOUTS PANEL */}

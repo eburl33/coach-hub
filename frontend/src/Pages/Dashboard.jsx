@@ -54,11 +54,11 @@ function Dashboard() {
             ) : (
               <ul className="list">
                 {clients.map((client) => (
-                  <li key={client.client_id} className="listItem">
-                    <NavLink to={`/clients/${client.client_id}`}>
-                      {client.name}
+                  <NavLink to={`/clients/${client.client_id}`} key={client.client_id}>
+                    <li className="listItem">
+                        {client.name}
+                    </li>
                     </NavLink>
-                  </li>
                 ))}
               </ul>
             )}

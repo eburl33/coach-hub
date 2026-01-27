@@ -22,9 +22,9 @@ CREATE TABLE IF NOT EXISTS workouts (
 CREATE TABLE IF NOT EXISTS goals (
     goal_id SERIAL PRIMARY KEY,
     goal_type VARCHAR(20),
-    -- starting value
-    -- current value
-    -- goal value
+    starting_value INT,
+    current_value INT,
+    goal_value INT,
     client_id INT REFERENCES clients(client_id) ON DELETE CASCADE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -54,12 +54,20 @@ VALUES
 ('Cardio 1 hour', 3),
 ('Squat 3x12', 1);
 
-INSERT INTO goals (goal_type, client_id)
+INSERT INTO goals (goal_type, starting_value, current_value, goal_value, client_id)
 VALUES
-('test', 1),
-('test2', 2),
-('test3', 3),
-('another test', 1);
+('Bench', 100, 120, 200, 1),
+('Squat', 100, 120, 200, 1),
+('Weight', 200, 120, 100, 1),
+('Deadlift', 100, 120, 200, 1),
+('Bench', 100, 120, 200, 2),
+('Squat', 100, 120, 200, 2),
+('Weight', 200, 120, 100, 2),
+('Deadlift', 100, 120, 200, 2),
+('Bench', 100, 120, 200, 3),
+('Squat', 100, 120, 200, 3),
+('Weight', 200, 120, 100, 3),
+('Deadlift', 100, 120, 200, 3);
 
 
 INSERT INTO tasks (description, is_complete) VALUES

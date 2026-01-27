@@ -17,7 +17,7 @@ from schemas import (
     UpdateTask,
     GoalOut,
     CreateGoal,
-    UpdateGoal
+    UpdateGoal,
 )
 
 app = FastAPI()
@@ -198,9 +198,7 @@ def update_workout_endpoint(
 
 # update goal
 @app.patch("/api/goals/{goal_id}")
-def update_goal_endpoint(
-    goal_id: int, update_goal: UpdateGoal
-) -> GoalOut:
+def update_goal_endpoint(goal_id: int, update_goal: UpdateGoal) -> GoalOut:
     updated = db.update_goal(goal_id=goal_id, update_goal=update_goal)
     if not updated:
         raise HTTPException(status_code=404, detail="goal not found")

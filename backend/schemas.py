@@ -79,14 +79,23 @@ class UpdateTask(BaseModel):
 class GoalOut(BaseModel):
     goal_id: int
     goal_type: str
+    starting_value: int
+    current_value: int
+    goal_value: int
     client_id: int
     created_at: datetime
 
 
 class CreateGoal(BaseModel):
     goal_type: str
+    starting_value: int
+    current_value: int
+    goal_value: int
     client_id: int
 
 
 class UpdateGoal(BaseModel):
     goal_type: str | None = None
+    starting_value: int | None = None
+    current_value: int | None = None
+    goal_value: int | None = None

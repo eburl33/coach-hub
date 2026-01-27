@@ -29,9 +29,9 @@ export default function ClientProgressList({
           <ul className="list">
             {goals.map((g) => (
               <li key={g.goal_id} className="listItem">
+                {g.starting_value}
                 {g.goal_type}
-                {/* g.starting_value */}
-                {/* g.goal_value */}
+                {g.goal_value}
               </li>
             ))}
           </ul>

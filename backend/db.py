@@ -17,7 +17,7 @@ from schemas import (
     UpdateTask,
     GoalOut,
     CreateGoal,
-    UpdateGoal
+    UpdateGoal,
 )
 
 DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5432/coachhub"
@@ -67,6 +67,9 @@ class DBGoal(Base):
     __tablename__ = "goals"
     goal_id: Mapped[int] = mapped_column(primary_key=True, index=True)
     goal_type: Mapped[str] = mapped_column()
+    starting_value: Mapped[int] = mapped_column()
+    current_value: Mapped[int] = mapped_column()
+    goal_value: Mapped[int] = mapped_column()
     client_id: Mapped[int] = mapped_column()
     created_at: Mapped[datetime] = mapped_column(
         server_default=func.now(), nullable=False
@@ -134,6 +137,9 @@ def get_all_goals() -> list[GoalOut]:
                 GoalOut(
                     goal_id=db_goal.goal_id,
                     goal_type=db_goal.goal_type,
+                    starting_value=db_goal.starting_value,
+                    current_value=db_goal.current_value,
+                    goal_value=db_goal.goal_value,
                     client_id=db_goal.client_id,
                     created_at=db_goal.created_at,
                 )
@@ -193,11 +199,14 @@ def get_goal(goal_id: int) -> GoalOut | None:
         if db_goal is None:
             return None
         goal = GoalOut(
-                goal_id=db_goal.goal_id,
-                goal_type=db_goal.goal_type,
-                client_id=db_goal.client_id,
-                created_at=db_goal.created_at,
-            )
+            goal_id=db_goal.goal_id,
+            goal_type=db_goal.goal_type,
+            starting_value=db_goal.starting_value,
+            current_value=db_goal.current_value,
+            goal_value=db_goal.goal_value,
+            client_id=db_goal.client_id,
+            created_at=db_goal.created_at,
+        )
         return goal
 
 
@@ -255,6 +264,9 @@ def create_goal(goal: CreateGoal) -> GoalOut:
         goal_out = GoalOut(
             goal_id=db_goal.goal_id,
             goal_type=db_goal.goal_type,
+            starting_value=db_goal.starting_value,
+            current_value=db_goal.current_value,
+            goal_value=db_goal.goal_value,
             client_id=db_goal.client_id,
             created_at=db_goal.created_at,
         )
@@ -383,6 +395,9 @@ def update_goal(goal_id: int, update_goal: UpdateGoal) -> GoalOut | None:
         return GoalOut(
             goal_id=db_goal.goal_id,
             goal_type=db_goal.goal_type,
+            starting_value=db_goal.starting_value,
+            current_value=db_goal.current_value,
+            goal_value=db_goal.goal_value,
             client_id=db_goal.client_id,
             created_at=db_goal.created_at,
         )

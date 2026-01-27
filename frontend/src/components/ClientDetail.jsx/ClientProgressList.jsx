@@ -7,17 +7,17 @@ export default function ClientProgressList({
   return (
     <section className="panel">
       <div className="panelHeader">
-        <h2>Progress</h2>
+        <h2>Client Goals</h2>
 
         <form onSubmit={handleSubmit} className="formRow">
-          <input
+          {/* <input
             type="text"
             placeholder="Add a Goal..."
             value={newGoal}
             onChange={handleGoalUpdate}
-          />
+          /> */}
           <button type="submit" className="task-button">
-            Add Goal
+            +
           </button>
         </form>
       </div>
@@ -30,6 +30,8 @@ export default function ClientProgressList({
             {goals.map((g) => (
               <li key={g.goal_id} className="listItem">
                 {g.goal_type}
+                {/* g.starting_value */}
+                {/* g.goal_value */}
               </li>
             ))}
           </ul>

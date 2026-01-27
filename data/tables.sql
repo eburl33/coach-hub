@@ -22,6 +22,9 @@ CREATE TABLE IF NOT EXISTS workouts (
 CREATE TABLE IF NOT EXISTS goals (
     goal_id SERIAL PRIMARY KEY,
     goal_type VARCHAR(20),
+    -- starting value
+    -- current value
+    -- goal value
     client_id INT REFERENCES clients(client_id) ON DELETE CASCADE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

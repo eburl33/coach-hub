@@ -1,27 +1,71 @@
 import { NavLink } from "react-router-dom";
 
+import AppBar from "@mui/material/AppBar";
+import Toolbar from "@mui/material/Toolbar";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+
 function NavBar() {
+  const linkStyle = ({ isActive }) => ({
+    textTransform: "none",
+    fontWeight: isActive ? 800 : 700,
+    color: isActive ? "var(--accent)" : "rgba(255,255,255,0.92)",
+    background: isActive ? "rgba(255,255,255,0.14)" : "transparent",
+    borderRadius: 10,
+    padding: "6px 10px",
+    textDecoration: "none",
+  });
+
   return (
-    <nav>
-      {/* LEFT: PT Account info */}
-      <div>
-        <span>PT Account: Nate</span>
-      </div>
+    <AppBar
+      position="sticky"
+      elevation={0}
+      sx={{
+        bgcolor: "#0b1020",
+        borderBottom: "1px solid rgba(255,255,255,0.08)",
+      }}
+    >
+      <Toolbar sx={{ maxWidth: 1100, width: "100%", mx: "auto", px: 2 }}>
+        {/* LEFT */}
+        <Typography
+          variant="body2"
+          sx={{ fontWeight: 600, opacity: 0.9, flex: 1, color: "white" }}
+        >
+          PT Account: Nate
+        </Typography>
 
-      {/* CENTER: App name (Home) + Dashboard */}
-      <div>
-        <NavLink to="/" end>
-          Home
-        </NavLink>
-        {" | "}
-        <NavLink to="/dashboard">Dashboard</NavLink>
-      </div>
+        {/* CENTER */}
+        <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
+          <NavLink to="/" end style={linkStyle}>
+            Home
+          </NavLink>
+          <Typography sx={{ opacity: 0.35 }}>|</Typography>
+          <NavLink to="/dashboard" style={linkStyle}>
+            Dashboard
+          </NavLink>
+        </Box>
 
-      {/* RIGHT: Log out */}
-      <div>
-        <button type="button">Log out</button>
-      </div>
-    </nav>
+        {/* RIGHT */}
+        <Box sx={{ flex: 1, display: "flex", justifyContent: "flex-end" }}>
+          <Button
+            variant="outlined"
+            size="small"
+            sx={{
+              textTransform: "none",
+              borderRadius: 2,
+              borderColor: "rgba(255,255,255,0.16)",
+              color: "white",
+              bgcolor: "rgba(255,255,255,0.1)",
+              "&:hover": { bgcolor: "rgba(255,255,255,0.16)" },
+            }}
+            type="button"
+          >
+            Log out
+          </Button>
+        </Box>
+      </Toolbar>
+    </AppBar>
   );
 }
 

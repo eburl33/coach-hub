@@ -1,5 +1,6 @@
-import GoalCreateModal from "../GoalCreateModal";
-import GoalUpdateModal from "../GoalUpdateModal";
+import { useState } from "react";
+import GoalCreateModal from "./GoalCreateModal";
+import GoalUpdateModal from "./GoalUpdateModal";
 import GoalPercent from "./GoalPercent";
 
 export default function ClientProgressList({
@@ -11,6 +12,7 @@ export default function ClientProgressList({
   setIsGoalUpdateModalOpen,
   setGoals,
 }) {
+  const [selectedGoal, setSelectedGoal] = useState(null);
   return (
     <section className="panel">
       <div className="panelHeader">
@@ -49,15 +51,10 @@ export default function ClientProgressList({
                   className="listItem"
                   onClick={(e) => {
                     e.currentTarget.blur();
+                    setSelectedGoal(g);
                     setIsGoalUpdateModalOpen(true);
                   }}
                 >
-                  <GoalUpdateModal
-                    open={isGoalUpdateModalOpen}
-                    onClose={() => setIsGoalUpdateModalOpen(false)}
-                    goals={goals}
-                    setGoals={setGoals}
-                  />
                   <span>{g.starting_value}</span>
                   <span>{g.goal_type}</span>
                   <span>{percent}%</span>
@@ -68,6 +65,13 @@ export default function ClientProgressList({
           </ul>
         )}
       </div>
+
+      <GoalUpdateModal
+        open={isGoalUpdateModalOpen}
+        onClose={() => setIsGoalUpdateModalOpen(false)}
+        goal={selectedGoal}
+        setGoals={setGoals}
+      />
     </section>
   );
 }

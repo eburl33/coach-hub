@@ -390,6 +390,12 @@ def update_goal(goal_id: int, update_goal: UpdateGoal) -> GoalOut | None:
             return None
         if update_goal.goal_type is not None:
             db_goal.goal_type = update_goal.goal_type
+        if update_goal.starting_value is not None:
+            db_goal.starting_value = update_goal.starting_value
+        if update_goal.current_value is not None:
+            db_goal.current_value = update_goal.current_value
+        if update_goal.goal_value is not None:
+            db_goal.goal_value = update_goal.goal_value
         db.commit()
         db.refresh(db_goal)
         return GoalOut(

@@ -9,7 +9,7 @@ export default function ClientProgressList({
   setIsGoalCreateModalOpen,
   isGoalUpdateModalOpen,
   setIsGoalUpdateModalOpen,
-  setGoals
+  setGoals,
 }) {
   return (
     <section className="panel">
@@ -17,9 +17,14 @@ export default function ClientProgressList({
         <h2>Client Goals</h2>
 
         <form onSubmit={handleSubmit} className="formRow">
-          <button type="button" className="iconBtn" onClick={(e) => {
-            e.currentTarget.blur()
-            setIsGoalCreateModalOpen(true)}}>
+          <button
+            type="button"
+            className="iconBtn"
+            onClick={(e) => {
+              e.currentTarget.blur();
+              setIsGoalCreateModalOpen(true);
+            }}
+          >
             +
           </button>
           <GoalCreateModal
@@ -27,7 +32,6 @@ export default function ClientProgressList({
             onClose={() => setIsGoalCreateModalOpen(false)}
             goals={goals}
             setGoals={setGoals}
-
           />
         </form>
       </div>
@@ -38,26 +42,29 @@ export default function ClientProgressList({
         ) : (
           <ul className="list">
             {goals.map((g) => {
-              const percent = GoalPercent(g)
-            return (
-              <li key={g.goal_id} className="listItem" onClick={(e) => {
-                e.currentTarget.blur()
-                setIsGoalUpdateModalOpen(true)}}>
+              const percent = GoalPercent(g);
+              return (
+                <li
+                  key={g.goal_id}
+                  className="listItem"
+                  onClick={(e) => {
+                    e.currentTarget.blur();
+                    setIsGoalUpdateModalOpen(true);
+                  }}
+                >
                   <GoalUpdateModal
                     open={isGoalUpdateModalOpen}
                     onClose={() => setIsGoalUpdateModalOpen(false)}
                     goals={goals}
                     setGoals={setGoals}
                   />
-                <span>{g.starting_value}</span>
-                <span>{g.goal_type}</span>
-                <span>{percent}%</span>
-                <span>{g.goal_value}</span>
-              </li>
-            )
-          }
-        )
-      }
+                  <span>{g.starting_value}</span>
+                  <span>{g.goal_type}</span>
+                  <span>{percent}%</span>
+                  <span>{g.goal_value}</span>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>

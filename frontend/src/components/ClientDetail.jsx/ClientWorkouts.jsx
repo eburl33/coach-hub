@@ -1,4 +1,13 @@
-export default function ClientWorkouts({ workouts }) {
+import Stack from "@mui/material/Stack";
+import TextField from "@mui/material/TextField";
+import Button from "@mui/material/Button";
+
+export default function ClientWorkouts({
+  workouts,
+  description,
+  setDescription,
+  addNewWorkout,
+}) {
   return (
     <section className="panel">
       <div className="panelHeader">
@@ -16,10 +25,31 @@ export default function ClientWorkouts({ workouts }) {
           ))}
         </ul>
       )}
+      <form onSubmit={addNewWorkout}>
+        <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25}>
+          <TextField
+            label="Add Workout"
+            placeholder="Add Workout..."
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            size="small"
+            fullWidth
+          />
 
-      <button type="button" className="btn">
-        Add a workout
-      </button>
+          <Button
+            type="submit"
+            variant="contained"
+            sx={{
+              bgcolor: "var(--accent)",
+              "&:hover": { bgcolor: "var(--accent)" },
+              fontWeight: 700,
+              whiteSpace: "nowrap",
+            }}
+          >
+            Add Workout
+          </Button>
+        </Stack>
+      </form>
     </section>
   );
 }

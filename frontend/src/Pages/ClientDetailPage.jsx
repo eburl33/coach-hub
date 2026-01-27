@@ -6,12 +6,13 @@ import ClientProgressList from "../components/ClientDetail.jsx/ClientProgressLis
 import ClientNotes from "../components/ClientDetail.jsx/ClientNotes";
 import ClientWorkouts from "../components/ClientDetail.jsx/ClientWorkouts";
 
-
 function ClientDetailPage() {
   const { id } = useParams();
 
   const [client, setClient] = useState(null);
+
   const [workouts, setWorkouts] = useState([]);
+  const [description, setDescription] = useState("");
 
   const [notes, setNotes] = useState();
   const [loading, setLoading] = useState(true);
@@ -28,7 +29,6 @@ function ClientDetailPage() {
         setClient(clientData);
         setNotes(clientData.notes);
         setGoals(clientData.goals);
-
         // workouts (backend doesn’t support filtering yet)
         const allWorkouts = await apiGet("/api/workouts");
         const filtered = allWorkouts.filter(
@@ -50,6 +50,19 @@ function ClientDetailPage() {
 
     loadClient();
   }, [id]);
+
+  async function addNewWorkout(e) {
+    e.preventDefault();
+    if (!description.trim()) return;
+
+    const created = await apiPost("/api/workouts", {
+      description,
+      client_id: id,
+    });
+
+    setWorkouts((prev) => [...prev, created]);
+    setDescription("");
+  }
 
   const updateText = async () => {
     try {
@@ -113,7 +126,12 @@ function ClientDetailPage() {
             />
 
             {/* WORKOUTS PANEL */}
-            <ClientWorkouts workouts={workouts} />
+            <ClientWorkouts
+              workouts={workouts}
+              description={description}
+              setDescription={setDescription}
+              addNewWorkout={addNewWorkout}
+            />
 
             {/* NOTES PANEL */}
             <ClientNotes

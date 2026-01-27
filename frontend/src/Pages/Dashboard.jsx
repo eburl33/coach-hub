@@ -39,7 +39,9 @@ function Dashboard() {
               <button
                 type="button"
                 className="iconBtn"
-                onClick={() => setIsClientModalOpen(true)}
+                onClick={(e) => {
+                  e.currentTarget.blur()
+                  setIsClientModalOpen(true)}}
               >
                 +
               </button>

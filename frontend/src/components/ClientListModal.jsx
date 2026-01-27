@@ -1,6 +1,17 @@
 import { useState } from "react";
 import { apiPost, apiDelete } from "../api";
 
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogActions from "@mui/material/DialogActions";
+import TextField from "@mui/material/TextField";
+import Button from "@mui/material/Button";
+import IconButton from "@mui/material/IconButton";
+import Stack from "@mui/material/Stack";
+import CloseIcon from "@mui/icons-material/Close";
+import RemoveIcon from "@mui/icons-material/Remove";
+
 export default function ClientListModal({
   open,
   onClose,
@@ -10,8 +21,6 @@ export default function ClientListModal({
   const [newClientName, setNewClientName] = useState("");
   const [newEmail, setNewEmail] = useState("");
   const [error, setError] = useState("");
-
-  if (!open) return null;
 
   async function addClient(e) {
     e.preventDefault();
@@ -45,46 +54,57 @@ export default function ClientListModal({
   }
 
   return (
-    <div className="modalOverlay" onClick={onClose}>
-      <div className="modalCard" onClick={(e) => e.stopPropagation()}>
-        <div className="modalHeader">
-          <h2 style={{ margin: 0 }}>Clients</h2>
+    <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
+      <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+        <span style={{ flex: 1 }}>Clients</span>
+        <IconButton onClick={onClose} aria-label="Close">
+          <CloseIcon />
+        </IconButton>
+      </DialogTitle>
 
-          <button
-            type="button"
-            className="iconBtn"
-            onClick={onClose}
-            aria-label="Close"
-          >
-            ✕
-          </button>
-        </div>
+      <DialogContent dividers>
+        {error && (
+          <p className="muted" style={{ marginTop: 0 }}>
+            {error}
+          </p>
+        )}
 
-        {error && <p className="muted">{error}</p>}
+        <form onSubmit={addClient}>
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25}>
+            <TextField
+              label="Client name"
+              placeholder="Add client name..."
+              value={newClientName}
+              onChange={(e) => setNewClientName(e.target.value)}
+              size="small"
+              fullWidth
+            />
 
-        <form onSubmit={addClient} className="modalForm">
-          <input
-            type="text"
-            placeholder="Add client name..."
-            value={newClientName}
-            onChange={(e) => setNewClientName(e.target.value)}
-          />
-          <input
-            type="text"
-            placeholder="Add email here..."
-            value={newEmail}
-            // create setEmail function and input
-            onChange={(e) => setNewEmail(e.target.value)}
-          />
+            <TextField
+              label="Email"
+              placeholder="Add email here..."
+              value={newEmail}
+              onChange={(e) => setNewEmail(e.target.value)}
+              size="small"
+              fullWidth
+            />
 
-
-          {/* orange primary button */}
-          <button type="submit" className="primary">
-            Add
-          </button>
+            <Button
+              type="submit"
+              variant="contained"
+              sx={{
+                bgcolor: "var(--accent)",
+                "&:hover": { bgcolor: "var(--accent)" },
+                fontWeight: 700,
+                whiteSpace: "nowrap",
+              }}
+            >
+              Add
+            </Button>
+          </Stack>
         </form>
 
-        <ul className="list">
+        <ul className="list" style={{ marginTop: 16 }}>
           {clients.map((c) => (
             <li key={c.client_id} className="listItem">
               <div
@@ -106,18 +126,22 @@ export default function ClientListModal({
                   {c.name}
                 </span>
 
-                <button
-                  type="button"
-                  className="iconBtn"
+                <IconButton
+                  size="small"
+                  aria-label={`Remove ${c.name}`}
                   onClick={() => removeClient(c.client_id)}
                 >
-                  –
-                </button>
+                  <RemoveIcon />
+                </IconButton>
               </div>
             </li>
           ))}
         </ul>
-      </div>
-    </div>
+      </DialogContent>
+
+      <DialogActions>
+        <Button onClick={onClose}>Close</Button>
+      </DialogActions>
+    </Dialog>
   );
 }

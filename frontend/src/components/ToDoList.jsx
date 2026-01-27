@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
 import { BASE_URL } from "../api";
 
+import TextField from "@mui/material/TextField";
+import Button from "@mui/material/Button";
+import Checkbox from "@mui/material/Checkbox";
+import IconButton from "@mui/material/IconButton";
+import Stack from "@mui/material/Stack";
+
+import CloseIcon from "@mui/icons-material/Close";
+
 function ToDoList() {
   const [tasks, setTasks] = useState([]);
   const [newTask, setNewTask] = useState("");
@@ -70,7 +78,7 @@ function ToDoList() {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          description: task.description, // fixed typo
+          description: task.description,
           is_complete: nextIsComplete,
         }),
       });
@@ -116,55 +124,64 @@ function ToDoList() {
 
   return (
     <>
-      <div>
-        <form onSubmit={handleSubmit} className="formRow">
-          <input
-            type="text"
+      <form onSubmit={handleSubmit}>
+        <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25}>
+          <TextField
+            label="Add task"
             placeholder="Add To do List..."
             value={newTask}
             onChange={handleInputChange}
+            size="small"
+            fullWidth
           />
-          <button type="submit" className="task-button">
+
+          <Button
+            type="submit"
+            variant="contained"
+            sx={{
+              bgcolor: "var(--accent)",
+              "&:hover": { bgcolor: "var(--accent)" },
+              fontWeight: 700,
+              whiteSpace: "nowrap",
+            }}
+          >
             Add Task
-          </button>
-        </form>
-      </div>
+          </Button>
+        </Stack>
+      </form>
 
-      <div>
-        {/*ToDoList-specific classes so we can control wrapping */}
-        <ul className="todoList">
-          {tasks.map((task) => (
-            <li
-              key={task.task_id}
-              className={`todoItem ${task.is_complete ? "completed" : ""}`}
+      <ul className="todoList">
+        {tasks.map((task) => (
+          <li
+            key={task.task_id}
+            className={`todoItem ${task.is_complete ? "completed" : ""}`}
+          >
+            <span
+              className="todoText"
+              title={task.description ?? "(no description)"}
             >
-              <span
-                className="todoText"
-                title={task.description ?? "(no description)"}
-              >
-                {task.description ?? "(no description)"}
-              </span>
+              {task.description ?? "(no description)"}
+            </span>
 
-              <input
-                className="taskCheck"
-                type="checkbox"
-                checked={!!task.is_complete}
-                onChange={() => ToggleComplete(task)}
-              />
+            <Checkbox
+              checked={!!task.is_complete}
+              onChange={() => ToggleComplete(task)}
+              size="small"
+              inputProps={{ "aria-label": "Toggle complete" }}
+              sx={{ padding: 0.5 }}
+            />
 
-              <button
-                type="button"
-                className="taskDelete"
-                onClick={() => deleteTask(task.task_id)}
-                aria-label="Delete task"
-                title="Delete"
-              >
-                ✕
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
+            <IconButton
+              size="small"
+              onClick={() => deleteTask(task.task_id)}
+              aria-label="Delete task"
+              title="Delete"
+            >
+              <CloseIcon fontSize="small" />
+            </IconButton>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

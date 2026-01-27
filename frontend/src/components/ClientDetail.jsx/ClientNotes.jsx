@@ -4,7 +4,7 @@ export default function ClientNotes({ notes, handleChange, updateText }) {
       <div className="panelHeader">
         <h2>Notes</h2>
       </div>
-      {/* alter textarea className and CSS styling  */}
+      {/* alters text area className and CSS styling  */}
       <textarea
         className="listItem"
         value={notes ?? ""}

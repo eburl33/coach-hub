@@ -16,7 +16,7 @@ function Homepage() {
           <ToDoList />
         </div>
 
-        {/* ✅ Daily view goes here */}
+        {/* Daily view goes here */}
         <DaySchedule />
       </div>
     </Layout>

@@ -1,5 +1,5 @@
 import GoalCreateModal from "../GoalCreateModal";
-import GoalPercent  from "./GoalPercent";
+import GoalPercent from "./GoalPercent";
 
 export default function ClientProgressList({
   goals,
@@ -36,14 +36,19 @@ export default function ClientProgressList({
           <p className="muted">No goals yet.</p>
         ) : (
           <ul className="list">
-            {goals.map((g) => (
+            {goals.map((g) => {
+              const percent = GoalPercent(g)
+            return (
               <li key={g.goal_id} className="listItem">
                 <span>{g.starting_value}</span>
                 <span>{g.goal_type}</span>
-                <span><GoalPercent /></span>
+                <span>{percent}%</span>
                 <span>{g.goal_value}</span>
               </li>
-            ))}
+            )
+          }
+        )
+      }
           </ul>
         )}
       </div>

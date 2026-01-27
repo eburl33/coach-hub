@@ -8,7 +8,6 @@ import DialogActions from "@mui/material/DialogActions";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
-import Stack from "@mui/material/Stack";
 import CloseIcon from "@mui/icons-material/Close";
 import { useParams } from "react-router-dom";
 // import RemoveIcon from "@mui/icons-material/Remove";
@@ -21,9 +20,9 @@ export default function GoalCreateModal({
 }) {
   const { id } = useParams();
   const [newGoalType, setNewGoalType] = useState("");
-  const [startingValue, setStartingValue] = useState("");
-  const [currentValue, setCurrentValue] = useState("");
-  const [goalValue, setGoalValue] = useState("");
+  const [startingValue, setStartingValue] = useState(0);
+  const [currentValue, setCurrentValue] = useState(0);
+  const [goalValue, setGoalValue] = useState(0);
   const [error, setError] = useState("");
 
   async function addGoal(e) {

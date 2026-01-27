@@ -10,6 +10,7 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import CloseIcon from "@mui/icons-material/Close";
+import { useParams } from "react-router-dom";
 // import RemoveIcon from "@mui/icons-material/Remove";
 
 export default function GoalCreateModal({
@@ -18,6 +19,7 @@ export default function GoalCreateModal({
   goals,
   setGoals,
 }) {
+  const { id } = useParams();
   const [newGoalType, setNewGoalType] = useState("");
   const [startingValue, setStartingValue] = useState("");
   const [currentValue, setCurrentValue] = useState("");
@@ -28,17 +30,17 @@ export default function GoalCreateModal({
     e.preventDefault();
     setError("");
 
-    const goal = newGoalType.trim();
+    const goal_type = newGoalType.trim();
     const starting_value = startingValue.trim();
     const current_value = currentValue.trim();
     const goal_value = goalValue.trim();
-    if (!goal) return;
+    if (!goal_type) return;
     if (!starting_value) return;
     if (!current_value) return;
     if (!goal_value) return;
 
     try {
-        const created = await apiPost("/api/goals", {goal, starting_value, current_value, goal_value});
+        const created = await apiPost("/api/goals", {goal_type, starting_value, current_value, goal_value, client_id: id});
         setGoals((prev) => [created, ...prev]);
         setNewGoalType("");
         setStartingValue("");
@@ -67,7 +69,6 @@ return (
         )}
 
         <form onSubmit={addGoal}>
-          <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25}>
             <TextField
               label="Goal Type"
               placeholder="Add goal..."
@@ -116,29 +117,11 @@ return (
             >
               Add Goal
             </Button>
-          </Stack>
         </form>
-
-        <ul className="list" style={{ marginTop: 16 }}>
-          {goals.map((g) => (
-            <li key={g.goal_id} className="listItem">
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 12,
-                }}
-              >
-              </div>
-            </li>
-          ))}
-        </ul>
       </DialogContent>
 
       <DialogActions>
         <Button onClick={onClose}>Close</Button>
       </DialogActions>
     </Dialog>
-  );
-}
+)};

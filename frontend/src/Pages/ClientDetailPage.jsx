@@ -105,7 +105,8 @@ function ClientDetailPage() {
               handleGoalUpdate={handleGoalUpdate}
               handleSubmit={handleGoalSubmit}
               setGoals={setGoals}
-              setIsGoalCreateModalOpen={isGoalCreateModalOpen}
+              isGoalCreateModalOpen={isGoalCreateModalOpen}
+              setIsGoalCreateModalOpen={setIsGoalCreateModalOpen}
             />
 
             {/* WORKOUTS PANEL */}

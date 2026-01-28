@@ -4,6 +4,8 @@ import ClientListModal from "../Dashboard/ClientListModal";
 import { apiGet } from "../api";
 import { NavLink } from "react-router-dom";
 import Calendar from "../components/Calendar";
+import IconButton from "@mui/material/IconButton";
+import AddIcon from "@mui/icons-material/Add";
 
 function Dashboard() {
   const [clients, setClients] = useState([]);
@@ -44,7 +46,14 @@ function Dashboard() {
                   setIsClientModalOpen(true);
                 }}
               >
-                +
+                <IconButton
+                  className="iconAction"
+                  size="small"
+                  aria-label="Add client"
+                  onClick={() => setIsClientModalOpen(true)}
+                >
+                  <AddIcon fontSize="small" />
+                </IconButton>
               </button>
             </div>
 

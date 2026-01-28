@@ -10,7 +10,7 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import CloseIcon from "@mui/icons-material/Close";
-import RemoveIcon from "@mui/icons-material/Remove";
+// import RemoveIcon from "@mui/icons-material/Remove";
 
 export default function ClientListModal({
   open,
@@ -108,16 +108,10 @@ export default function ClientListModal({
         <ul className="list" style={{ marginTop: 16 }}>
           {clients.map((c) => (
             <li key={c.client_id} className="listItem">
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 12,
-                }}
-              >
+              <div style={{ display: "grid", gap: 2, minWidth: 0 }}>
                 <span
                   style={{
+                    fontWeight: 600,
                     minWidth: 0,
                     overflow: "hidden",
                     textOverflow: "ellipsis",
@@ -127,13 +121,17 @@ export default function ClientListModal({
                   {c.name}
                 </span>
 
-                <IconButton
-                  size="small"
-                  aria-label={`Remove ${c.name}`}
-                  onClick={() => removeClient(c.client_id)}
+                <span
+                  className="muted"
+                  style={{
+                    minWidth: 0,
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                  }}
                 >
-                  <RemoveIcon />
-                </IconButton>
+                  {c.email || ""}
+                </span>
               </div>
             </li>
           ))}

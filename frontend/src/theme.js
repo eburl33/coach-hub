@@ -11,7 +11,11 @@ const theme = createTheme({
   },
   typography: {
     fontFamily:
-      "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+      'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"',
+    button: {
+      textTransform: "none",
+      fontWeight: 700,
+    },
   },
 });
 

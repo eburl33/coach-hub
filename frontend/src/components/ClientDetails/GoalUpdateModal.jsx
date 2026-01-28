@@ -10,6 +10,7 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import RemoveIcon from "@mui/icons-material/Remove";
+import Stack from "@mui/material/Stack";
 
 export default function GoalUpdateModal({ open, onClose, goal, setGoals }) {
   const [goalType, setGoalType] = useState("");
@@ -17,6 +18,8 @@ export default function GoalUpdateModal({ open, onClose, goal, setGoals }) {
   const [currentValue, setCurrentValue] = useState("");
   const [goalValue, setGoalValue] = useState("");
   const [error, setError] = useState("");
+
+  console.log("GoalUpdateModal props:", { open, goal });
 
   useEffect(() => {
     if (!goal) return;
@@ -67,54 +70,55 @@ export default function GoalUpdateModal({ open, onClose, goal, setGoals }) {
         )}
 
         <form onSubmit={handleSave}>
-          <TextField
-            label="Goal Type"
-            type="text"
-            value={goalType}
-            onChange={(e) => setGoalType(e.target.value)}
-            size="small"
-            fullWidth
-          />
+          <Stack spacing={2} sx={{ mt: 1 }}>
+            <TextField
+              label="Goal Type"
+              value={goalType}
+              onChange={(e) => setGoalType(e.target.value)}
+              size="small"
+              fullWidth
+            />
 
-          <TextField
-            label="Starting Value"
-            type="number"
-            value={startingValue}
-            onChange={(e) => setStartingValue(e.target.value)}
-            size="small"
-            fullWidth
-          />
+            <TextField
+              label="Starting Value"
+              type="number"
+              value={startingValue}
+              onChange={(e) => setStartingValue(e.target.value)}
+              size="small"
+              fullWidth
+            />
 
-          <TextField
-            label="Current Value"
-            type="number"
-            value={currentValue}
-            onChange={(e) => setCurrentValue(e.target.value)}
-            size="small"
-            fullWidth
-          />
+            <TextField
+              label="Current Value"
+              type="number"
+              value={currentValue}
+              onChange={(e) => setCurrentValue(e.target.value)}
+              size="small"
+              fullWidth
+            />
 
-          <TextField
-            label="Goal Value"
-            type="number"
-            value={goalValue}
-            onChange={(e) => setGoalValue(e.target.value)}
-            size="small"
-            fullWidth
-          />
+            <TextField
+              label="Goal Value"
+              type="number"
+              value={goalValue}
+              onChange={(e) => setGoalValue(e.target.value)}
+              size="small"
+              fullWidth
+            />
 
-          <Button
-            type="submit"
-            variant="contained"
-            sx={{
-              bgcolor: "var(--accent)",
-              "&:hover": { bgcolor: "var(--accent)" },
-              fontWeight: 700,
-              whiteSpace: "nowrap",
-            }}
-          >
-            Save
-          </Button>
+            <Button
+              type="submit"
+              variant="contained"
+              sx={{
+                alignSelf: "flex-start",
+                bgcolor: "var(--accent)",
+                "&:hover": { bgcolor: "var(--accent-hover)" },
+                fontWeight: 700,
+              }}
+            >
+              Add Goal
+            </Button>
+          </Stack>
         </form>
       </DialogContent>
 

@@ -3,6 +3,12 @@ import GoalCreateModal from "./GoalCreateModal";
 import GoalUpdateModal from "./GoalUpdateModal";
 import GoalPercent from "./GoalPercent";
 
+import LinearProgress from "@mui/material/LinearProgress";
+import Stack from "@mui/material/Stack";
+import IconButton from "@mui/material/IconButton";
+import EditIcon from "@mui/icons-material/Edit";
+import AddIcon from "@mui/icons-material/Add";
+
 export default function ClientProgressList({
   goals,
   handleSubmit,
@@ -13,6 +19,11 @@ export default function ClientProgressList({
   setGoals,
 }) {
   const [selectedGoal, setSelectedGoal] = useState(null);
+  const openUpdate = (g) => {
+    setSelectedGoal(g);
+    setIsGoalUpdateModalOpen(true);
+  };
+
   return (
     <section className="panel">
       <div className="panelHeader">
@@ -27,7 +38,14 @@ export default function ClientProgressList({
               setIsGoalCreateModalOpen(true);
             }}
           >
-            +
+            <IconButton
+              className="iconAction"
+              size="small"
+              aria-label="Add client"
+              onClick={() => setIsClientModalOpen(true)}
+            >
+              <AddIcon fontSize="small" />
+            </IconButton>
           </button>
           <GoalCreateModal
             open={isGoalCreateModalOpen}
@@ -48,17 +66,65 @@ export default function ClientProgressList({
               return (
                 <li
                   key={g.goal_id}
-                  className="listItem"
-                  onClick={(e) => {
-                    e.currentTarget.blur();
-                    setSelectedGoal(g);
-                    setIsGoalUpdateModalOpen(true);
-                  }}
+                  className="goalRow"
+                  onClick={() => openUpdate(g)}
                 >
-                  <span>{g.starting_value}</span>
-                  <span>{g.goal_type}</span>
-                  <span>{percent}%</span>
-                  <span>{g.goal_value}</span>
+                  {/* header row */}
+                  <div className="goalRowTop">
+                    <div className="goalTitle">{g.goal_type}</div>
+
+                    {/* optional edit button (still opens modal, but doesn’t require clicking the whole row we can change if we prefer ...) */}
+                    <IconButton
+                      size="small"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openUpdate(g);
+                      }}
+                      aria-label="Update goal"
+                    >
+                      <EditIcon fontSize="small" />
+                    </IconButton>
+                  </div>
+
+                  {/* progress */}
+                  <Stack spacing={0.75}>
+                    <LinearProgress
+                      variant="determinate"
+                      value={percent}
+                      sx={{
+                        height: 10,
+                        borderRadius: 999,
+                        backgroundColor: "rgba(16, 24, 40, 0.08)",
+                        "& .MuiLinearProgress-bar": {
+                          backgroundColor: "var(--accent)",
+                          borderRadius: 999,
+                        },
+                      }}
+                    />
+
+                    {/* numbers */}
+                    <div className="goalMeta">
+                      <span className="goalMetaItem">
+                        <strong>{g.starting_value}</strong>
+                        <span className="muted">Start</span>
+                      </span>
+
+                      <span className="goalMetaCenter">
+                        <strong>{percent}%</strong>
+                        <span className="muted">Progress</span>
+                      </span>
+
+                      <span className="goalMetaItem">
+                        <strong>{g.goal_value}</strong>
+                        <span className="muted">Goal</span>
+                      </span>
+                    </div>
+
+                    {/* current value */}
+                    <div className="goalCurrent">
+                      Current: <strong>{g.current_value}</strong>
+                    </div>
+                  </Stack>
                 </li>
               );
             })}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { apiPost } from "../../api";
+import { useParams } from "react-router-dom";
 
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -8,12 +9,12 @@ import DialogActions from "@mui/material/DialogActions";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
+import Stack from "@mui/material/Stack";
 import CloseIcon from "@mui/icons-material/Close";
-import { useParams } from "react-router-dom";
-import RemoveIcon from "@mui/icons-material/Remove";
 
 export default function GoalCreateModal({ open, onClose, goals, setGoals }) {
   const { id } = useParams();
+
   const [newGoalType, setNewGoalType] = useState("");
   const [startingValue, setStartingValue] = useState("");
   const [currentValue, setCurrentValue] = useState("");
@@ -28,10 +29,8 @@ export default function GoalCreateModal({ open, onClose, goals, setGoals }) {
     const starting_value = startingValue.trim();
     const current_value = currentValue.trim();
     const goal_value = goalValue.trim();
-    if (!goal_type) return;
-    if (!starting_value) return;
-    if (!current_value) return;
-    if (!goal_value) return;
+
+    if (!goal_type || !starting_value || !current_value || !goal_value) return;
 
     try {
       const created = await apiPost("/api/goals", {
@@ -41,14 +40,16 @@ export default function GoalCreateModal({ open, onClose, goals, setGoals }) {
         goal_value,
         client_id: id,
       });
+
       setGoals((prev) => [created, ...prev]);
       setNewGoalType("");
       setStartingValue("");
       setCurrentValue("");
       setGoalValue("");
+      onClose();
     } catch (err) {
       console.error(err);
-      setError("Falied to add goal.");
+      setError("Failed to add goal.");
     }
   }
 
@@ -61,7 +62,7 @@ export default function GoalCreateModal({ open, onClose, goals, setGoals }) {
         </IconButton>
       </DialogTitle>
 
-      <DialogContent dividers>
+      <DialogContent dividers sx={{ pt: 2 }}>
         {error && (
           <p className="muted" style={{ marginTop: 0 }}>
             {error}
@@ -69,54 +70,60 @@ export default function GoalCreateModal({ open, onClose, goals, setGoals }) {
         )}
 
         <form onSubmit={addGoal}>
-          <TextField
-            label="Goal Type"
-            placeholder="Add goal..."
-            value={newGoalType}
-            onChange={(e) => setNewGoalType(e.target.value)}
-            size="small"
-            fullWidth
-          />
+          <Stack spacing={2}>
+            <TextField
+              label="Goal Type"
+              value={newGoalType}
+              onChange={(e) => setNewGoalType(e.target.value)}
+              size="small"
+              margin="dense"
+              fullWidth
+            />
 
-          <TextField
-            label="Starting Value"
-            placeholder="Add starting value..."
-            value={startingValue}
-            onChange={(e) => setStartingValue(e.target.value)}
-            size="small"
-            fullWidth
-          />
+            <TextField
+              label="Starting Value"
+              type="number"
+              value={startingValue}
+              onChange={(e) => setStartingValue(e.target.value)}
+              size="small"
+              margin="dense"
+              fullWidth
+            />
 
-          <TextField
-            label="Current Value"
-            placeholder="Add current value..."
-            value={currentValue}
-            onChange={(e) => setCurrentValue(e.target.value)}
-            size="small"
-            fullWidth
-          />
+            <TextField
+              label="Current Value"
+              type="number"
+              value={currentValue}
+              onChange={(e) => setCurrentValue(e.target.value)}
+              size="small"
+              margin="dense"
+              fullWidth
+            />
 
-          <TextField
-            label="Goal Value"
-            placeholder="Add Goal value..."
-            value={goalValue}
-            onChange={(e) => setGoalValue(e.target.value)}
-            size="small"
-            fullWidth
-          />
+            <TextField
+              label="Goal Value"
+              type="number"
+              value={goalValue}
+              onChange={(e) => setGoalValue(e.target.value)}
+              size="small"
+              margin="dense"
+              fullWidth
+            />
 
-          <Button
-            type="submit"
-            variant="contained"
-            sx={{
-              bgcolor: "var(--accent)",
-              "&:hover": { bgcolor: "var(--accent)" },
-              fontWeight: 700,
-              whiteSpace: "nowrap",
-            }}
-          >
-            Add Goal
-          </Button>
+            <Button
+              type="submit"
+              variant="contained"
+              sx={{
+                alignSelf: "flex-start",
+                bgcolor: "var(--accent)",
+                "&:hover": { bgcolor: "var(--accent-hover)" },
+                fontWeight: 700,
+                whiteSpace: "nowrap",
+              }}
+            >
+              Add Goal
+            </Button>
+          </Stack>
         </form>
       </DialogContent>
 

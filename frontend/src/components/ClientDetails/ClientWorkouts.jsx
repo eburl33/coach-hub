@@ -26,7 +26,12 @@ export default function ClientWorkouts({
         </ul>
       )}
       <form onSubmit={addNewWorkout}>
-        <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25}>
+        <Stack
+          direction="row"
+          spacing={1.25}
+          alignItems="stretch"
+          sx={{ mt: 1 }}
+        >
           <TextField
             label="Add Workout"
             placeholder="Add Workout..."
@@ -41,9 +46,10 @@ export default function ClientWorkouts({
             variant="contained"
             sx={{
               bgcolor: "var(--accent)",
-              "&:hover": { bgcolor: "var(--accent)" },
+              "&:hover": { bgcolor: "var(--accent-hover)" },
               fontWeight: 700,
               whiteSpace: "nowrap",
+              minWidth: 140,
             }}
           >
             Add Workout

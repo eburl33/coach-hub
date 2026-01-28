@@ -75,6 +75,7 @@ def get_appointments_by_date_range(
     end: date | None = Query(default=None),
     trainer_id: int | None = Query(default=None),
 ) -> list[AppointmentOut]:
+
     if day is None and (start is None or end is None):
         raise HTTPException(
             status_code=400,
@@ -94,7 +95,9 @@ def get_appointments_by_date_range(
         range_start = datetime.combine(start, datetime.min.time())
         range_end = datetime.combine(end, datetime.min.time()) + timedelta(days=1)
 
-    return get_appointments_by_date_range(range_start, range_end, trainer_id=trainer_id)
+    return db.get_appointments_by_date_range(
+        range_start, range_end, trainer_id=trainer_id
+    )
 
 
 # get client
@@ -172,9 +175,9 @@ def create_goal_endpoint(goal: CreateGoal) -> GoalOut:
 # create appointment
 @app.post("/api/appointments")
 def create_appointment_endpoint(payload: CreateAppointment) -> AppointmentOut:
-    appointment_in = db.create_appointment(payload)
     if payload.end_at <= payload.start_at:
         raise HTTPException(status_code=400, detail="End time must be after start time")
+    appointment_in = db.create_appointment(payload)
     return appointment_in
 
 

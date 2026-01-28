@@ -89,10 +89,10 @@ class DBAppointment(Base):
     end_at: Mapped[datetime] = mapped_column()
     status: Mapped[str] = mapped_column(default="scheduled")
     created_at: Mapped[datetime] = mapped_column(
-        service_default=func.now(), nullable=False
+        server_default=func.now(), nullable=False
     )
     updated_at: Mapped[datetime] = mapped_column(
-        service_default=func.now(), nullable=False
+        server_default=func.now(), nullable=False
     )
 
 

@@ -118,8 +118,8 @@ class CreateAppointment(BaseModel):
     client_id: int
     trainer_id: int
     service_type: str | None = None
-    start_at: datetime
-    end_at: datetime
+    start_at: datetime | None = None
+    end_at: datetime | None = None
     status: Literal["scheduled", "completed", "canceled"] | None = None
 
 

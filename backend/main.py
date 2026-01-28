@@ -1,4 +1,5 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
+from datetime import date, datetime, timedelta
 from fastapi.middleware.cors import CORSMiddleware
 import db
 from schemas import (
@@ -18,6 +19,9 @@ from schemas import (
     GoalOut,
     CreateGoal,
     UpdateGoal,
+    AppointmentOut,
+    CreateAppointment,
+    UpdateAppointment,
 )
 
 app = FastAPI()
@@ -57,12 +61,48 @@ def get_all_goals_endpoint() -> list[GoalOut]:
     return db.get_all_goals()
 
 
+# get all appointments
+@app.get("/api/appointments")
+def get_all_appointments_endpoint() -> list[AppointmentOut]:
+    return db.get_all_appointments()
+
+
+# get appointments by date range
+@app.get("/api/appointments/range")
+def get_appointments_by_date_range(
+    day: date | None = Query(default=None),
+    start: date | None = Query(default=None),
+    end: date | None = Query(default=None),
+    trainer_id: int | None = Query(default=None),
+) -> list[AppointmentOut]:
+    if day is None and (start is None or end is None):
+        raise HTTPException(
+            status_code=400,
+            detail="Provide either day=YYYY-MM-DD or start=YYYY-MM-DD&end=YYYY-MM-DD",
+        )
+    if day is not None and (start is not None or end is not None):
+        raise HTTPException(
+            status_code=400, detail="Use either day OR start/end, not both"
+        )
+    if day is not None:
+        range_start = datetime.combine(day, datetime.min.time())
+        range_end = range_start + timedelta(days=1)
+    else:
+        assert start is not None
+        assert end is not None
+
+        range_start = datetime.combine(start, datetime.min.time())
+        range_end = datetime.combine(end, datetime.min.time()) + timedelta(days=1)
+
+    return get_appointments_by_date_range(range_start, range_end, trainer_id=trainer_id)
+
+
 # get client
 @app.get("/api/clients/{client_id}")
 def get_client_endpoint(client_id: int) -> ClientOut:
     client = db.get_client(client_id)
     if not client:
-        raise HTTPException(status_code=404, detail="Client not found")
+        raise HTTPException(status_code=400, detail="Client not found")
     return client
 
 
@@ -71,7 +111,7 @@ def get_client_endpoint(client_id: int) -> ClientOut:
 def get_trainer_endpoint(trainer_id: int) -> TrainerOut:
     trainer = db.get_trainer(trainer_id)
     if not trainer:
-        raise HTTPException(status_code=404, detail="Trainer not found")
+        raise HTTPException(status_code=400, detail="Trainer not found")
     return trainer
 
 
@@ -80,7 +120,7 @@ def get_trainer_endpoint(trainer_id: int) -> TrainerOut:
 def get_workout_endpoint(workout_id: int) -> WorkoutOut:
     workout = db.get_workout(workout_id)
     if not workout:
-        raise HTTPException(status_code=404, detail="Workout not found")
+        raise HTTPException(status_code=400, detail="Workout not found")
     return workout
 
 
@@ -89,7 +129,7 @@ def get_workout_endpoint(workout_id: int) -> WorkoutOut:
 def get_goal_endpoint(goal_id: int) -> GoalOut:
     goal = db.get_goal(goal_id)
     if not goal:
-        raise HTTPException(status_code=404, detail="goal not found")
+        raise HTTPException(status_code=400, detail="goal not found")
     return goal
 
 
@@ -98,7 +138,7 @@ def get_goal_endpoint(goal_id: int) -> GoalOut:
 def create_client_endpoint(client: CreateClient) -> ClientOut:
     client_in = db.create_client(client)
     if not client_in:
-        raise HTTPException(status_code=404, detail="Failed to create client")
+        raise HTTPException(status_code=400, detail="Failed to create client")
     return client_in
 
 
@@ -107,7 +147,7 @@ def create_client_endpoint(client: CreateClient) -> ClientOut:
 def create_trainer_endpoint(trainer: CreateTrainer) -> TrainerOut:
     trainer_in = db.create_trainer(trainer)
     if not trainer_in:
-        raise HTTPException(status_code=404, detail="Failed to create trainer")
+        raise HTTPException(status_code=400, detail="Failed to create trainer")
     return trainer_in
 
 
@@ -116,7 +156,7 @@ def create_trainer_endpoint(trainer: CreateTrainer) -> TrainerOut:
 def create_workout_endpoint(workout: CreateWorkout) -> WorkoutOut:
     workout_in = db.create_workout(workout)
     if not workout_in:
-        raise HTTPException(status_code=404, detail="Failed to create workout")
+        raise HTTPException(status_code=400, detail="Failed to create workout")
     return workout_in
 
 
@@ -125,8 +165,17 @@ def create_workout_endpoint(workout: CreateWorkout) -> WorkoutOut:
 def create_goal_endpoint(goal: CreateGoal) -> GoalOut:
     goal_in = db.create_goal(goal)
     if not goal_in:
-        raise HTTPException(status_code=404, detail="Failed to create goal")
+        raise HTTPException(status_code=400, detail="Failed to create goal")
     return goal_in
+
+
+# create appointment
+@app.post("/api/appointments")
+def create_appointment_endpoint(payload: CreateAppointment) -> AppointmentOut:
+    appointment_in = db.create_appointment(payload)
+    if payload.end_at <= payload.start_at:
+        raise HTTPException(status_code=400, detail="End time must be after start time")
+    return appointment_in
 
 
 # delete client
@@ -134,7 +183,7 @@ def create_goal_endpoint(goal: CreateGoal) -> GoalOut:
 def delete_client_endpoint(client_id: int) -> DeleteStatus:
     client = db.delete_client(client_id=client_id)
     if not client:
-        raise HTTPException(status_code=404, detail="Client not found")
+        raise HTTPException(status_code=400, detail="Client not found")
     return client
 
 
@@ -143,7 +192,7 @@ def delete_client_endpoint(client_id: int) -> DeleteStatus:
 def delete_trainer_endpoint(trainer_id: int) -> DeleteStatus:
     trainer = db.delete_trainer(trainer_id=trainer_id)
     if not trainer:
-        raise HTTPException(status_code=404, detail="Trainer not found")
+        raise HTTPException(status_code=400, detail="Trainer not found")
     return trainer
 
 
@@ -152,7 +201,7 @@ def delete_trainer_endpoint(trainer_id: int) -> DeleteStatus:
 def delete_workout_endpoint(workout_id: int) -> DeleteStatus:
     workout = db.delete_workout(workout_id=workout_id)
     if not workout:
-        raise HTTPException(status_code=404, detail="Workout not found")
+        raise HTTPException(status_code=400, detail="Workout not found")
     return workout
 
 
@@ -161,8 +210,17 @@ def delete_workout_endpoint(workout_id: int) -> DeleteStatus:
 def delete_goal_endpoint(goal_id: int) -> DeleteStatus:
     goal = db.delete_goal(goal_id=goal_id)
     if not goal:
-        raise HTTPException(status_code=404, detail="goal not found")
+        raise HTTPException(status_code=400, detail="goal not found")
     return goal
+
+
+# delete appointment
+@app.delete("/api/appointments/{appointment_id}")
+def delete_appointment_endpoint(appointment_id: int) -> DeleteStatus:
+    appointment = db.delete_appointment(appointment_id=appointment_id)
+    if not appointment:
+        raise HTTPException(status_code=400, detail="Appointment not found")
+    return appointment
 
 
 # update client
@@ -170,7 +228,7 @@ def delete_goal_endpoint(goal_id: int) -> DeleteStatus:
 def update_client_endpoint(client_id: int, update_client: UpdateClient) -> ClientOut:
     updated = db.update_client(client_id=client_id, update_client=update_client)
     if not updated:
-        raise HTTPException(status_code=404, detail="Client not found")
+        raise HTTPException(status_code=400, detail="Client not found")
     return updated
 
 
@@ -181,7 +239,7 @@ def update_trainer_endpoint(
 ) -> TrainerOut:
     updated = db.update_trainer(trainer_id=trainer_id, update_trainer=update_trainer)
     if not updated:
-        raise HTTPException(status_code=404, detail="Trainer not found")
+        raise HTTPException(status_code=400, detail="Trainer not found")
     return updated
 
 
@@ -192,7 +250,7 @@ def update_workout_endpoint(
 ) -> WorkoutOut:
     updated = db.update_workout(workout_id=workout_id, update_workout=update_workout)
     if not updated:
-        raise HTTPException(status_code=404, detail="Workout not found")
+        raise HTTPException(status_code=400, detail="Workout not found")
     return updated
 
 
@@ -201,7 +259,20 @@ def update_workout_endpoint(
 def update_goal_endpoint(goal_id: int, update_goal: UpdateGoal) -> GoalOut:
     updated = db.update_goal(goal_id=goal_id, update_goal=update_goal)
     if not updated:
-        raise HTTPException(status_code=404, detail="goal not found")
+        raise HTTPException(status_code=400, detail="goal not found")
+    return updated
+
+
+# update appointment
+@app.patch("/api/appointments/{appointment_id}")
+def update_appointment_endpoint(
+    appointment_id: int, payload: UpdateAppointment
+) -> AppointmentOut:
+    updated = db.update_appointment(
+        appointment_id=appointment_id, update_appointment=payload
+    )
+    if not updated:
+        raise HTTPException(status_code=400, detail="appointment not found")
     return updated
 
 
@@ -216,7 +287,7 @@ def get_all_tasks_endpoint() -> list[TaskOut]:
 def get_task_endpoint(task_id: int) -> TaskOut:
     task = db.get_task(task_id)
     if not task:
-        raise HTTPException(status_code=404, detail="task not found")
+        raise HTTPException(status_code=400, detail="task not found")
     return task
 
 
@@ -225,7 +296,7 @@ def get_task_endpoint(task_id: int) -> TaskOut:
 def create_task_endpoint(task: CreateTask) -> TaskOut:
     task_in = db.create_task(task)
     if not task_in:
-        raise HTTPException(status_code=404, detail="Failed to create task")
+        raise HTTPException(status_code=400, detail="Failed to create task")
     return task_in
 
 
@@ -234,7 +305,7 @@ def create_task_endpoint(task: CreateTask) -> TaskOut:
 def delete_task_endpoint(task_id: int) -> DeleteStatus:
     task = db.delete_task(task_id=task_id)
     if not task:
-        raise HTTPException(status_code=404, detail="task not found")
+        raise HTTPException(status_code=400, detail="task not found")
     return task
 
 
@@ -243,5 +314,5 @@ def delete_task_endpoint(task_id: int) -> DeleteStatus:
 def update_task_endpoint(task_id: int, update_task: UpdateTask) -> TaskOut:
     updated = db.update_task(task_id=task_id, update_task=update_task)
     if not updated:
-        raise HTTPException(status_code=404, detail="task not found")
+        raise HTTPException(status_code=400, detail="task not found")
     return updated

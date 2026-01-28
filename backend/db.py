@@ -18,6 +18,9 @@ from schemas import (
     GoalOut,
     CreateGoal,
     UpdateGoal,
+    AppointmentOut,
+    CreateAppointment,
+    UpdateAppointment,
 )
 
 DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5432/coachhub"
@@ -73,6 +76,23 @@ class DBGoal(Base):
     client_id: Mapped[int] = mapped_column()
     created_at: Mapped[datetime] = mapped_column(
         server_default=func.now(), nullable=False
+    )
+
+
+class DBAppointment(Base):
+    __tablename__ = "appointments"
+    appointment_id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    client_id: Mapped[int] = mapped_column()
+    trainer_id: Mapped[int] = mapped_column()
+    service_type: Mapped[str | None] = mapped_column()
+    start_at: Mapped[datetime] = mapped_column()
+    end_at: Mapped[datetime] = mapped_column()
+    status: Mapped[str] = mapped_column(default="scheduled")
+    created_at: Mapped[datetime] = mapped_column(
+        service_default=func.now(), nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        service_default=func.now(), nullable=False
     )
 
 
@@ -145,6 +165,58 @@ def get_all_goals() -> list[GoalOut]:
                 )
             )
         return goals
+
+
+def get_all_appointments() -> list[AppointmentOut]:
+    with SessionLocal() as db:
+        stmt = select(DBAppointment)
+        db_appointments = db.scalars(stmt).all()
+        appointments = []
+        for db_appointment in db_appointments:
+            appointments.append(
+                AppointmentOut(
+                    appointment_id=db_appointment.appointment_id,
+                    client_id=db_appointment.client_id,
+                    trainer_id=db_appointment.trainer_id,
+                    service_type=db_appointment.service_type,
+                    start_at=db_appointment.start_at,
+                    end_at=db_appointment.end_at,
+                    status=db_appointment.status,
+                    created_at=db_appointment.created_at,
+                    updated_at=db_appointment.updated_at,
+                )
+            )
+        return appointments
+
+
+def get_appointments_by_date_range(
+    start_at: datetime,
+    end_at: datetime,
+    trainer_id: int | None = None,
+) -> list[AppointmentOut]:
+    with SessionLocal() as db:
+        stmt = select(DBAppointment).where(
+            DBAppointment.start_at >= start_at, DBAppointment.start_at < end_at
+        )
+        if trainer_id is not None:
+            stmt = stmt.where(DBAppointment.trainer_id == trainer_id)
+
+        stmt = stmt.order_by(DBAppointment.start_at)
+        db_apts = db.scalars(stmt).all()
+        return [
+            AppointmentOut(
+                appointment_id=db_apt.appointment_id,
+                client_id=db_apt.client_id,
+                trainer_id=db_apt.trainer_id,
+                service_type=db_apt.service_type,
+                start_at=db_apt.start_at,
+                end_at=db_apt.end_at,
+                status=db_apt.status,
+                created_at=db_apt.created_at,
+                updated_at=db_apt.updated_at,
+            )
+            for db_apt in db_apts
+        ]
 
 
 def get_client(client_id: int) -> ClientOut | None:
@@ -273,6 +345,26 @@ def create_goal(goal: CreateGoal) -> GoalOut:
     return goal_out
 
 
+def create_appointment(payload: CreateAppointment) -> AppointmentOut:
+    with SessionLocal() as db:
+        db_appointment = DBAppointment(**payload.model_dump())
+        db.add(db_appointment)
+        db.commit()
+        db.refresh(db_appointment)
+        appointment_out = AppointmentOut(
+            appointment_id=db_appointment.appointment_id,
+            client_id=db_appointment.client_id,
+            trainer_id=db_appointment.trainer_id,
+            service_type=db_appointment.service_type,
+            start_at=db_appointment.start_at,
+            end_at=db_appointment.end_at,
+            status=db_appointment.status,
+            created_at=db_appointment.created_at,
+            updated_at=db_appointment.updated_at,
+        )
+    return appointment_out
+
+
 def delete_client(client_id: int) -> DeleteStatus | None:
     with SessionLocal() as db:
         stmt = select(DBClient).where(DBClient.client_id == client_id)
@@ -313,6 +405,19 @@ def delete_goal(goal_id: int) -> DeleteStatus | None:
         if not goal:
             return None
         db.delete(goal)
+        db.commit()
+        return DeleteStatus(success=True)
+
+
+def delete_appointment(appointment_id: int) -> DeleteStatus | None:
+    with SessionLocal() as db:
+        stmt = select(DBAppointment).where(
+            DBAppointment.appointment_id == appointment_id
+        )
+        appointment = db.scalar(stmt)
+        if not appointment:
+            return None
+        db.delete(appointment)
         db.commit()
         return DeleteStatus(success=True)
 
@@ -406,6 +511,43 @@ def update_goal(goal_id: int, update_goal: UpdateGoal) -> GoalOut | None:
             goal_value=db_goal.goal_value,
             client_id=db_goal.client_id,
             created_at=db_goal.created_at,
+        )
+
+
+def update_appointment(
+    appointment_id: int, update_appointment: UpdateAppointment
+) -> AppointmentOut | None:
+    with SessionLocal() as db:
+        stmt = select(DBAppointment).where(
+            DBAppointment.appointment_id == appointment_id
+        )
+        db_appointment = db.scalar(stmt)
+        if not db_appointment:
+            return None
+        if update_appointment.client_id is not None:
+            db_appointment.client_id = update_appointment.client_id
+        if update_appointment.trainer_id is not None:
+            db_appointment.trainer_id = update_appointment.trainer_id
+        if update_appointment.service_type is not None:
+            db_appointment.service_type = update_appointment.service_type
+        if update_appointment.start_at is not None:
+            db_appointment.start_at = update_appointment.start_at
+        if update_appointment.end_at is not None:
+            db_appointment.end_at = update_appointment.end_at
+        if update_appointment.status is not None:
+            db_appointment.status = update_appointment.status
+        db.commit()
+        db.refresh(db_appointment)
+        return AppointmentOut(
+            appointment_id=db_appointment.appointment_id,
+            client_id=db_appointment.client_id,
+            trainer_id=db_appointment.trainer_id,
+            service_type=db_appointment.service_type,
+            start_at=db_appointment.start_at,
+            end_at=db_appointment.end_at,
+            status=db_appointment.status,
+            created_at=db_appointment.created_at,
+            updated_at=db_appointment.updated_at,
         )
 
 

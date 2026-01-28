@@ -1,5 +1,6 @@
 from datetime import datetime
 from pydantic import BaseModel
+from typing import Literal
 
 
 class ClientOut(BaseModel):
@@ -99,3 +100,33 @@ class UpdateGoal(BaseModel):
     starting_value: int | None = None
     current_value: int | None = None
     goal_value: int | None = None
+
+
+class AppointmentOut(BaseModel):
+    appointment_id: int
+    client_id: int
+    trainer_id: int
+    service_type: str | None = None
+    start_at: datetime
+    end_at: datetime
+    status: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class CreateAppointment(BaseModel):
+    client_id: int
+    trainer_id: int
+    service_type: str | None = None
+    start_at: datetime
+    end_at: datetime
+    status: Literal["scheduled", "completed", "canceled"] | None = None
+
+
+class UpdateAppointment(BaseModel):
+    client_id: int | None = None
+    trainer_id: int | None = None
+    service_type: str | None = None
+    start_at: datetime | None = None
+    end_at: datetime | None = None
+    status: Literal["scheduled", "completed", "canceled"] | None = None

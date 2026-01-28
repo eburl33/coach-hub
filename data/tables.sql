@@ -35,6 +35,23 @@ description VARCHAR(100),
 is_complete BOOLEAN DEFAULT FALSE
 );
 
+
+CREATE TABLE IF NOT EXISTS appointments (
+    appointment_id SERIAL PRIMARY KEY,
+    client_id INT NOT NULL REFERENCES clients(client_id) ON DELETE CASCADE,
+    trainer_id INT NOT NULL REFERENCES trainers(trainer_id) ON DELETE RESTRICT,
+    service_type VARCHAR(50),
+    start_at TIMESTAMPTZ NOT NULL,
+    end_at TIMESTAMPTZ NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'scheduled',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT end_after_start CHECK (end_at > start_at)
+);
+
+CREATE INDEX IF NOT EXISTS idx_appointments_start_at ON appointments(start_at);
+CREATE INDEX IF NOT EXISTS idx_appointments_trainer_start ON appointments(trainer_id, start_at);
+
 INSERT INTO trainers (name, email)
 VALUES
 ('Riley Dallas', 'rileydallas@gmail.com');
@@ -77,3 +94,12 @@ INSERT INTO tasks (description, is_complete) VALUES
 ('Finish react project', false),
 ('clean the kitchen', false),
 ('Do the laundry', false);
+
+
+INSERT INTO appointments (client_id, trainer_id, service_type, start_at, end_at, status) VALUES
+(1, 1, 'Strength', '2026-01-28T09:15:00.000000Z', '2026-01-28T09:45:00.000000Z', 'completed'),
+(2, 1, 'Strength', '2026-01-28T02:15:00.000000Z', '2026-01-28T02:45:00.000000Z', 'canceled'),
+(3, 1, 'Strength', '2026-01-29T02:15:00.000000Z', '2026-01-29T02:45:00.000000Z', 'scheduled'),
+(1, 1, 'Cardio', '2026-01-28T03:15:00.000000Z', '2026-01-28T03:45:00.000000Z', 'canceled'),
+(2, 1, 'Cardio', '2026-01-28T10:15:00.000000Z', '2026-01-28T10:45:00.000000Z', 'completed'),
+(3, 1, 'Cardio', '2026-01-30T04:15:00.000000Z', '2026-01-30T04:45:00.000000Z', 'scheduled');

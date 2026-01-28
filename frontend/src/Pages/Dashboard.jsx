@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Layout from "../components/Layout";
-import ClientListModal from "../components/ClientListModal";
+import ClientListModal from "../Dashboard/ClientListModal";
 import { apiGet } from "../api";
 import { NavLink } from "react-router-dom";
 import Calendar from "../components/Calendar";
@@ -40,8 +40,9 @@ function Dashboard() {
                 type="button"
                 className="iconBtn"
                 onClick={(e) => {
-                  e.currentTarget.blur()
-                  setIsClientModalOpen(true)}}
+                  e.currentTarget.blur();
+                  setIsClientModalOpen(true);
+                }}
               >
                 +
               </button>
@@ -54,11 +55,12 @@ function Dashboard() {
             ) : (
               <ul className="list">
                 {clients.map((client) => (
-                  <NavLink to={`/clients/${client.client_id}`} key={client.client_id}>
-                    <li className="listItem">
-                        {client.name}
-                    </li>
-                    </NavLink>
+                  <NavLink
+                    to={`/clients/${client.client_id}`}
+                    key={client.client_id}
+                  >
+                    <li className="listItem">{client.name}</li>
+                  </NavLink>
                 ))}
               </ul>
             )}

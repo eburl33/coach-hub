@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BASE_URL } from "../api";
+import { BASE_URL } from "../../api";
 
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";

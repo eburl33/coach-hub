@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Layout from "../components/Layout";
 import { apiGet, apiPatch, apiPost } from "../api";
-import ClientProgressList from "../components/ClientDetail.jsx/ClientProgressList";
-import ClientNotes from "../components/ClientDetail.jsx/ClientNotes";
-import ClientWorkouts from "../components/ClientDetail.jsx/ClientWorkouts";
+import ClientProgressList from "../components/ClientDetails/ClientProgressList";
+import ClientNotes from "../components/ClientDetails/ClientNotes";
+import ClientWorkouts from "../components/ClientDetails/ClientWorkouts";
 
 function ClientDetailPage() {
   const { id } = useParams();

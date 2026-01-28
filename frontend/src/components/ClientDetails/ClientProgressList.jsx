@@ -30,23 +30,18 @@ export default function ClientProgressList({
         <h2>Client Goals</h2>
 
         <form onSubmit={handleSubmit} className="formRow">
-          <button
-            type="button"
-            className="iconBtn"
+          <IconButton
+            className="iconAction"
+            size="small"
+            aria-label="Add client"
             onClick={(e) => {
               e.currentTarget.blur();
               setIsGoalCreateModalOpen(true);
             }}
           >
-            <IconButton
-              className="iconAction"
-              size="small"
-              aria-label="Add client"
-              onClick={() => setIsClientModalOpen(true)}
-            >
-              <AddIcon fontSize="small" />
-            </IconButton>
-          </button>
+            <AddIcon fontSize="small" />
+          </IconButton>
+
           <GoalCreateModal
             open={isGoalCreateModalOpen}
             onClose={() => setIsGoalCreateModalOpen(false)}

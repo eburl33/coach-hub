@@ -19,8 +19,6 @@ export default function GoalUpdateModal({ open, onClose, goal, setGoals }) {
   const [goalValue, setGoalValue] = useState("");
   const [error, setError] = useState("");
 
-  console.log("GoalUpdateModal props:", { open, goal });
-
   useEffect(() => {
     if (!goal) return;
     setGoalType(goal.goal_type);

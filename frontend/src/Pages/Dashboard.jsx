@@ -38,23 +38,18 @@ function Dashboard() {
           <div className="panel">
             <div className="panelHeader">
               <h2>Clients</h2>
-              <button
-                type="button"
-                className="iconBtn"
+
+              <IconButton
+                className="iconAction"
+                size="small"
+                aria-label="Add client"
                 onClick={(e) => {
                   e.currentTarget.blur();
                   setIsClientModalOpen(true);
                 }}
               >
-                <IconButton
-                  className="iconAction"
-                  size="small"
-                  aria-label="Add client"
-                  onClick={() => setIsClientModalOpen(true)}
-                >
-                  <AddIcon fontSize="small" />
-                </IconButton>
-              </button>
+                <AddIcon fontSize="small" />
+              </IconButton>
             </div>
 
             {loading ? (

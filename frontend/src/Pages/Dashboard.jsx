@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Layout from "../components/Layout";
-import ClientListModal from "../components/Dashboard/ClientListModal";
+import ClientListModal from "../components/dashboard/ClientListModal";
 import { apiGet } from "../api";
 import { NavLink } from "react-router-dom";
 import Calendar from "../components/Calendar";

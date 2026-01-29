@@ -1,5 +1,5 @@
 import Layout from "../components/Layout";
-import ToDoList from "../components/Home/ToDoList";
+import ToDoList from "../components/home/ToDoList";
 import DaySchedule from "../components/DaySchedule";
 
 function Homepage() {

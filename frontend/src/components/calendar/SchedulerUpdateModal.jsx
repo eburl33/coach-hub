@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { apiPatch } from "../../api";
+import { apiPatch, apiGet } from "../../api";
 
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -27,7 +27,8 @@ export default function SchedulerUpdateModal({
   const [endAt, setEndAt] = useState("");
 
   const [appointmentType, setAppointmentType] = useState("");
-  const [client, setClient] = useState("");
+  const [clients, setClients] = useState([]);
+  const [selectedClientId, setSelectedClientId] = useState("");
 
   const [error, setError] = useState("");
 
@@ -37,10 +38,22 @@ export default function SchedulerUpdateModal({
     setAppointmentType(appointment.service_type ?? "");
     setStartAt(appointment.start.toISOString().slice(0, 16));
     setEndAt(appointment.end.toISOString().slice(0, 16));
-    setClient(appointment.client_id);
+    setSelectedClientId(appointment.client_id ?? "");
 
     setError("");
   }, [appointment]);
+
+  useEffect(() => {
+    const fetchClients = async () => {
+      try {
+        const data = await apiGet("/api/clients");
+        setClients(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fetchClients();
+  }, []);
 
   async function handleSave(e) {
     e.preventDefault();
@@ -50,7 +63,7 @@ export default function SchedulerUpdateModal({
       service_type: appointmentType.trim(),
       start_at: new Date(startAt).toISOString(),
       end_at: new Date(endAt).toISOString(),
-      status: client,
+      client_id: Number(selectedClientId),
     };
 
     try {
@@ -87,24 +100,21 @@ export default function SchedulerUpdateModal({
 
         <form onSubmit={handleSave}>
           <Stack spacing={2} sx={{ mt: 1 }}>
-            {/* <FormControl fullWidth size="small">
-              <InputLabel id="status-label">Client Name</InputLabel>
+            <FormControl fullWidth size="small">
+              <InputLabel id="client-label">Client Name</InputLabel>
               <Select
                 labelId="client-label"
                 label="Client Name"
-                value={client}
-                onChange={(e) => setClient(e.target.value)}
+                value={selectedClientId}
+                onChange={(e) => setSelectedClientId(e.target.value)}
               >
-                {appointment.map(a) => (
-                <MenuItem key={a.client_id}>
-
-                </MenuItem>
-                )}
-
-
-
+                {clients.map((c) => (
+                  <MenuItem key={c.client_id} value={c.client_id}>
+                    {c.name}
+                  </MenuItem>
+                ))}
               </Select>
-            </FormControl> */}
+            </FormControl>
 
             <FormControl fullWidth size="small">
               <InputLabel id="status-label">Appointment Type</InputLabel>
@@ -114,8 +124,9 @@ export default function SchedulerUpdateModal({
                 value={appointmentType}
                 onChange={(e) => setAppointmentType(e.target.value)}
               >
-                <MenuItem value="scheduled">Cardio</MenuItem>
-                <MenuItem value="completed">Strength</MenuItem>
+                <MenuItem value="Cardio">Cardio</MenuItem>
+                <MenuItem value="Strength">Strength</MenuItem>
+                <MenuItem value="Mobility">Mobility</MenuItem>
               </Select>
             </FormControl>
 

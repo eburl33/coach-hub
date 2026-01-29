@@ -97,9 +97,9 @@ INSERT INTO tasks (description, is_complete) VALUES
 
 
 INSERT INTO appointments (client_id, trainer_id, service_type, start_at, end_at, status) VALUES
-(1, 1, 'Nate - Strength', '2026-01-28T09:15:00', '2026-01-28T09:45:00', 'completed'),
-(2, 1, 'Dannielle - Strength', '2026-01-28T12:15:00', '2026-01-28T12:45:00', 'canceled'),
-(3, 1, 'Eric - Strength', '2026-01-29T12:15:00', '2026-01-29T12:45:00', 'scheduled'),
-(1, 1, 'Nate - Cardio', '2026-01-28T15:15:00', '2026-01-28T15:45:00', 'canceled'),
-(2, 1, 'Dannielle - Cardio', '2026-01-28T10:15:00', '2026-01-28T10:45:00', 'completed'),
-(3, 1, 'Eric - Cardio', '2026-01-30T16:15:00', '2026-01-30T16:45:00', 'scheduled');
+(1, 1, 'Strength', '2026-01-28T09:15:00', '2026-01-28T09:45:00', 'completed'),
+(2, 1, 'Strength', '2026-01-28T12:15:00', '2026-01-28T12:45:00', 'canceled'),
+(3, 1, 'Strength', '2026-01-29T12:15:00', '2026-01-29T12:45:00', 'scheduled'),
+(1, 1, 'Cardio', '2026-01-28T15:15:00', '2026-01-28T15:45:00', 'canceled'),
+(2, 1, 'Cardio', '2026-01-28T10:15:00', '2026-01-28T10:45:00', 'completed'),
+(3, 1, 'Cardio', '2026-01-30T16:15:00', '2026-01-30T16:45:00', 'scheduled');

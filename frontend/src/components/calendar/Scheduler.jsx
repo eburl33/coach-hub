@@ -50,6 +50,7 @@ export default function Scheduler() {
     const fetchAppointments = async () => {
       try {
         const data = await apiGet("/api/appointments");
+
         setAppointments(data);
       } catch (error) {
         console.error(error);

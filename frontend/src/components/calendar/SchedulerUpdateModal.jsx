@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import moment from "moment";
 
 import { apiPatch, apiGet } from "../../api";
 
@@ -35,9 +36,9 @@ export default function SchedulerUpdateModal({
   useEffect(() => {
     if (!appointment) return;
 
-    setAppointmentType(appointment.service_type ?? "");
-    setStartAt(appointment.start.toISOString().slice(0, 16));
-    setEndAt(appointment.end.toISOString().slice(0, 16));
+    setAppointmentType((appointment.service_type ?? "").trim());
+    setStartAt(moment(appointment.start).format("YYYY-MM-DDTHH:mm"));
+    setEndAt(moment(appointment.end).format("YYYY-MM-DDTHH:mm"));
     setSelectedClientId(appointment.client_id ?? "");
 
     setError("");

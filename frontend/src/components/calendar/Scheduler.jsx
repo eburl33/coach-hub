@@ -66,6 +66,7 @@ export default function Scheduler() {
     end: new Date(a.end_at),
     service_type: a.service_type,
     status: a.status,
+    client_id: a.client_id,
   }));
 
   return (

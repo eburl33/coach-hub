@@ -114,7 +114,7 @@ export default function GoalUpdateModal({ open, onClose, goal, setGoals }) {
                 fontWeight: 700,
               }}
             >
-              Add Goal
+              Update Goal
             </Button>
           </Stack>
         </form>

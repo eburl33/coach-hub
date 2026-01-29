@@ -1,0 +1,159 @@
+import { useEffect, useState } from "react";
+
+import { apiPatch } from "../../api";
+
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogActions from "@mui/material/DialogActions";
+import TextField from "@mui/material/TextField";
+import Button from "@mui/material/Button";
+import IconButton from "@mui/material/IconButton";
+import CloseIcon from "@mui/icons-material/Close";
+import RemoveIcon from "@mui/icons-material/Remove";
+import Stack from "@mui/material/Stack";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import Select from "@mui/material/Select";
+import MenuItem from "@mui/material/MenuItem";
+
+export default function SchedulerUpdateModal({
+  open,
+  onClose,
+  appointment,
+  setAppointments,
+}) {
+  const [startAt, setStartAt] = useState("");
+  const [endAt, setEndAt] = useState("");
+
+  const [appointmentType, setAppointmentType] = useState("");
+  const [client, setClient] = useState("");
+
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!appointment) return;
+
+    setAppointmentType(appointment.service_type ?? "");
+    setStartAt(appointment.start.toISOString().slice(0, 16));
+    setEndAt(appointment.end.toISOString().slice(0, 16));
+    setClient(appointment.client_id);
+
+    setError("");
+  }, [appointment]);
+
+  async function handleSave(e) {
+    e.preventDefault();
+    if (!appointment) return;
+
+    const updates = {
+      service_type: appointmentType.trim(),
+      start_at: new Date(startAt).toISOString(),
+      end_at: new Date(endAt).toISOString(),
+      status: client,
+    };
+
+    try {
+      const updatedAppointment = await apiPatch(
+        `/api/appointments/${appointment.id}`,
+        updates,
+      );
+      setAppointments((prev) =>
+        prev.map((a) =>
+          a.appointment_id === appointment.id ? updatedAppointment : a,
+        ),
+      );
+      onClose();
+    } catch (err) {
+      console.error(err);
+      setError("Failed to update appointment.");
+    }
+  }
+
+  return (
+    <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
+      <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+        <span style={{ flex: 1 }}>Update Appointment</span>
+        <IconButton onClick={onClose} aria-label="Close">
+          <CloseIcon />
+        </IconButton>
+      </DialogTitle>
+      <DialogContent dividers>
+        {error && (
+          <p className="muted" style={{ marginTop: 0 }}>
+            {error}
+          </p>
+        )}
+
+        <form onSubmit={handleSave}>
+          <Stack spacing={2} sx={{ mt: 1 }}>
+            {/* <FormControl fullWidth size="small">
+              <InputLabel id="status-label">Client Name</InputLabel>
+              <Select
+                labelId="client-label"
+                label="Client Name"
+                value={client}
+                onChange={(e) => setClient(e.target.value)}
+              >
+                {appointment.map(a) => (
+                <MenuItem key={a.client_id}>
+
+                </MenuItem>
+                )}
+
+
+
+              </Select>
+            </FormControl> */}
+
+            <FormControl fullWidth size="small">
+              <InputLabel id="status-label">Appointment Type</InputLabel>
+              <Select
+                labelId="status-label"
+                label="Appointment Type"
+                value={appointmentType}
+                onChange={(e) => setAppointmentType(e.target.value)}
+              >
+                <MenuItem value="scheduled">Cardio</MenuItem>
+                <MenuItem value="completed">Strength</MenuItem>
+              </Select>
+            </FormControl>
+
+            <TextField
+              type="datetime-local"
+              value={startAt}
+              onChange={(e) => setStartAt(e.target.value)}
+              size="small"
+              fullWidth
+            />
+
+            <TextField
+              type="datetime-local"
+              value={endAt}
+              onChange={(e) => setEndAt(e.target.value)}
+              size="small"
+              fullWidth
+            />
+
+            <Button
+              type="submit"
+              variant="contained"
+              sx={{
+                alignSelf: "flex-start",
+                bgcolor: "var(--accent)",
+                "&:hover": { bgcolor: "var(--accent-hover)" },
+                fontWeight: 700,
+              }}
+            >
+              Save
+            </Button>
+          </Stack>
+        </form>
+      </DialogContent>
+
+      <DialogActions>
+        <Button onClick={onClose}>Close</Button>
+      </DialogActions>
+    </Dialog>
+  );
+}

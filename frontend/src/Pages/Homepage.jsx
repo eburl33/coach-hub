@@ -1,7 +1,7 @@
 import Layout from "../components/Layout";
 import ToDoList from "../components/home/ToDoList";
-import DaySchedule from "../components/DaySchedule";
-
+// import DaySchedule from "../components/DaySchedule";
+import Scheduler from "../components/calendar/Scheduler";
 function Homepage() {
   return (
     <Layout>
@@ -17,7 +17,8 @@ function Homepage() {
         </div>
 
         {/* Daily view goes here */}
-        <DaySchedule />
+        {/* <DaySchedule /> */}
+        <Scheduler />
       </div>
     </Layout>
   );

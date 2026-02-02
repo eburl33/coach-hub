@@ -59,17 +59,38 @@ VALUES
 
 INSERT INTO clients (name, email, trainer_id, notes)
 VALUES
-('Nate Brungardt', 'natebrungardt15@gmail.com', 1, 'notes for Nate'),
-('Dannielle Swain', 'dannielleswain@gmail.com', 1, 'notes for Dannielle'),
-('Eric Burleson', 'eburl33@gmail.com', 1, 'notes for Eric');
+('Nate Brungardt', 'natebrungardt15@gmail.com', 1, 'Right shoulder surgery. Tight hamstrings. Has a tendency to push himself too hard. Dislikes cardio.'),
+('Dannielle Swain', 'dannielleswain@gmail.com', 1, 'Focuses heavily on establishing proper form.'),
+('Eric Burleson', 'eburl33@gmail.com', 1, 'Knee injury last summer. Needs gamified routines. Frequently reschedules.'),
+('Ethan Castro', 'ethancastro@gmail.com', 1, 'Requires insentives. Has a bad back after an undetermined injury.'),
+('Roman Moore', 'romanmoore@gmail.com', 1, 'Full of energy. Loves cardio.'),
+('Danielle Mierzejewski', 'daniellemierzejewski@gmail.com', 1, 'Likes to have it all planned out. Loves routine completion.'),
+('Rushan Husain', 'rushanhusain@gmail.com', 1, 'Concussion two months ago. Needs time to recover.');
 
 
 INSERT INTO workouts (description, client_id)
 VALUES
 ('Bench Press 3x12', 1),
+('Run 2 miles', 1),
+('Squat 3x12', 1),
+('Squat 3x12', 2),
+('Bench Press 3x12', 2),
 ('Run 2 miles', 2),
+('Squat 3x12', 3),
 ('Cardio 1 hour', 3),
-('Squat 3x12', 1);
+('Bench 3x12', 3),
+('Bench Press 3x12', 4),
+('Run 2 miles', 4),
+('Squat 3x12', 4),
+('Squat 3x12', 5),
+('Bench Press 3x12', 5),
+('Run 2 miles', 5),
+('Cardio 1 hour', 6),
+('Squat 3x12', 6),
+('Bench Press 3x12', 6),
+('Bench Press 3x12', 7),
+('Cardio 1 hour', 7),
+('Squat 3x12', 7);
 
 INSERT INTO goals (goal_type, starting_value, current_value, goal_value, client_id)
 VALUES
@@ -84,22 +105,56 @@ VALUES
 ('Bench', 100, 120, 200, 3),
 ('Squat', 100, 120, 200, 3),
 ('Weight', 200, 120, 100, 3),
-('Deadlift', 100, 120, 200, 3);
+('Deadlift', 100, 120, 200, 3),
+('Bench', 100, 120, 200, 4),
+('Squat', 100, 120, 200, 4),
+('Weight', 200, 120, 100, 4),
+('Deadlift', 100, 120, 200, 4),
+('Bench', 100, 120, 200, 5),
+('Squat', 100, 120, 200, 5),
+('Weight', 200, 120, 100, 5),
+('Deadlift', 100, 120, 200, 5),
+('Bench', 100, 120, 200, 6),
+('Squat', 100, 120, 200, 6),
+('Weight', 200, 120, 100, 6),
+('Deadlift', 100, 120, 200, 6),
+('Bench', 100, 120, 200, 7),
+('Squat', 100, 120, 200, 7),
+('Weight', 200, 120, 100, 7),
+('Deadlift', 100, 120, 200, 7);
 
 
 INSERT INTO tasks (description, is_complete) VALUES
-('Take out the trash', false),
-('Walk the dogs', false),
-('Join writing meeting', false),
-('Finish react project', false),
-('clean the kitchen', false),
-('Do the laundry', false);
+('Stretch Nate hamstrings', false),
+('Create routine for Danielle M', false),
+('Increase Bench goal for Ethan', false),
+('Time Roman during mile run', false),
+('Add jump rope to Dannielle S cardio', false),
+('Meet with manager about schedule updates', false),
+('Have Rushan study new workout plan', false),
+('decrease Eric weight goal', false),
+('Call Nate about reschedule for 2/15', false);
 
 
 INSERT INTO appointments (client_id, trainer_id, service_type, start_at, end_at, status) VALUES
-(1, 1, 'Strength', '2026-01-28T09:15:00', '2026-01-28T09:45:00', 'completed'),
-(2, 1, 'Strength', '2026-01-28T12:15:00', '2026-01-28T12:45:00', 'canceled'),
-(3, 1, 'Strength', '2026-01-29T12:15:00', '2026-01-29T12:45:00', 'scheduled'),
-(1, 1, 'Cardio', '2026-01-28T15:15:00', '2026-01-28T15:45:00', 'canceled'),
-(2, 1, 'Cardio', '2026-01-28T10:15:00', '2026-01-28T10:45:00', 'completed'),
-(3, 1, 'Cardio', '2026-01-30T16:15:00', '2026-01-30T16:45:00', 'scheduled');
+(1, 1, 'Strength - Nate', '2026-02-09T11:15:00', '2026-02-09T11:45:00', 'scheduled'),
+(2, 1, 'Strength - Dannielle', '2026-02-09T12:15:00', '2026-02-09T12:45:00', 'scheduled'),
+(3, 1, 'Strength - Eric', '2026-02-10T12:15:00', '2026-02-10T12:45:00', 'scheduled'),
+(4, 1, 'Strength - Ethan', '2026-02-09T15:15:00', '2026-02-09T15:45:00', 'scheduled'),
+(5, 1, 'Strength - Roman', '2026-02-09T10:15:00', '2026-02-09T10:45:00', 'scheduled'),
+(6, 1, 'Strength - Danielle', '2026-02-13T12:15:00', '2026-02-13T12:45:00', 'scheduled'),
+(7, 1, 'Strength - Rushan', '2026-02-12T09:15:00', '2026-02-12T09:45:00', 'scheduled'),
+(1, 1, 'Cardio - Nate', '2026-02-12T12:15:00', '2026-02-12T12:45:00', 'scheduled'),
+(2, 1, 'Cardio - Dannielle', '2026-02-11T12:15:00', '2026-02-11T12:45:00', 'scheduled'),
+(3, 1, 'Cardio - Eric', '2026-02-14T15:15:00', '2026-02-14T15:45:00', 'scheduled'),
+(4, 1, 'Cardio - Ethan', '2026-02-14T10:15:00', '2026-02-14T10:45:00', 'scheduled'),
+(5, 1, 'Cardio - Roman', '2026-02-15T16:15:00', '2026-02-15T16:45:00', 'scheduled'),
+(6, 1, 'Cardio - Danielle', '2026-02-15T15:15:00', '2026-02-15T15:45:00', 'scheduled'),
+(7, 1, 'Cardio - Rushan', '2026-02-09T14:15:00', '2026-02-09T14:45:00', 'scheduled'),
+(1, 1, 'Mobility - Nate', '2026-02-11T10:15:00', '2026-02-11T10:45:00', 'scheduled'),
+(2, 1, 'Mobility - Dannielle', '2026-02-10T15:15:00', '2026-02-10T15:45:00', 'scheduled'),
+(3, 1, 'Mobility - Eric', '2026-02-10T10:15:00', '2026-02-10T10:45:00', 'scheduled'),
+(4, 1, 'Mobility - Ethan', '2026-02-15T12:15:00', '2026-02-15T12:45:00', 'scheduled'),
+(5, 1, 'Mobility - Roman', '2026-02-09T09:15:00', '2026-02-09T09:45:00', 'scheduled'),
+(6, 1, 'Mobility - Danielle', '2026-02-09T13:15:00', '2026-02-09T13:45:00', 'scheduled'),
+(7, 1, 'Mobility - Rushan', '2026-02-13T11:15:00', '2026-02-13T11:45:00', 'scheduled');

@@ -1,95 +1,218 @@
-import { useState, useEffect } from "react";
+// Scheduler.jsx
+import { useEffect, useMemo, useState } from "react";
 import { Calendar, momentLocalizer } from "react-big-calendar";
+import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import "react-big-calendar/lib/addons/dragAndDrop/styles.css";
 import moment from "moment";
 import "react-big-calendar/lib/css/react-big-calendar.css";
-import { apiGet } from "../../api";
+import { apiGet, apiPatch } from "../../api";
 import SchedulerUpdateModal from "./SchedulerUpdateModal";
+import SchedulerCreateModal from "./SchedulerCreateModal";
+
 const localizer = momentLocalizer(moment);
+const DnDCalendar = withDragAndDrop(Calendar);
 
 const minTime = new Date();
 minTime.setHours(7, 0, 0, 0);
+
 const maxTime = new Date();
 maxTime.setHours(21, 0, 0, 0);
 
 const CLIENT_COLORS = [
-  "#2563EB", // blue
-  "#1D4ED8", // deep blue
-  "#15803D", // deep green
-  "#A16207", // amber-brown
-  "#EA580C", // orange
-  "#F97316", // brand-orange vibe
-  "#C2410C", // burnt orange
-  "#DC2626", // red
-  "#B91C1C", // deep red
-  "#DB2777", // pink
-  "#A21CAF", // magenta
-  "#7C3AED", // purple
-  "#6D28D9", // deep purple
-  "#4B5563", // slate
-  "#334155", // deep slate
+  "#2563EB",
+  "#1D4ED8",
+  "#15803D",
+  "#A16207",
+  "#EA580C",
+  "#F97316",
+  "#C2410C",
+  "#DC2626",
+  "#B91C1C",
+  "#DB2777",
+  "#A21CAF",
+  "#7C3AED",
+  "#6D28D9",
+  "#4B5563",
+  "#334155",
 ];
 
 function colorForClient(clientId) {
-  return CLIENT_COLORS[clientId % CLIENT_COLORS.length];
+  return CLIENT_COLORS[Math.abs(Number(clientId) || 0) % CLIENT_COLORS.length];
 }
 
-export default function Scheduler() {
+function EventPill({ event }) {
+  if (event.__view === "month") {
+    return <span className="evtTitle">{event.clientName}</span>;
+  }
+
+  const start = moment(event.start).format("h:mm A");
+  const end = moment(event.end).format("h:mm A");
+
+  return (
+    <div className="evtWrap">
+      <div className="evtTitle">
+        {event.clientName} — {event.type}
+      </div>
+      <div className="evtTime">
+        {start} – {end}
+      </div>
+    </div>
+  );
+}
+
+export default function Scheduler({
+  defaultView = "day",
+  views = ["month", "week", "day", "agenda"],
+}) {
   const [appointments, setAppointments] = useState([]);
-  const [view, setView] = useState("day");
+  const [clients, setClients] = useState([]);
+
+  const [view, setView] = useState(defaultView);
   const [date, setDate] = useState(new Date());
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [pendingSlot, setPendingSlot] = useState(null);
+
   const [selectedAppointment, setSelectedAppointment] = useState(null);
   const [isSchedulerUpdateModalOpen, setIsSchedulerUpdateModalOpen] =
     useState(false);
 
-  const openUpdate = (a) => {
-    setSelectedAppointment(a);
+  // If parent changes defaultView (rare), keep in sync
+  useEffect(() => {
+    setView(defaultView);
+  }, [defaultView]);
+
+  const openUpdate = (event) => {
+    setSelectedAppointment(event);
     setIsSchedulerUpdateModalOpen(true);
   };
 
   useEffect(() => {
-    const fetchAppointments = async () => {
+    (async () => {
       try {
         const data = await apiGet("/api/appointments");
-
         setAppointments(data);
-      } catch (error) {
-        console.error(error);
+      } catch (err) {
+        console.error("Failed to load appointments", err);
       }
-    };
-
-    fetchAppointments();
+    })();
   }, []);
 
-  const events = appointments.map((a) => ({
-    id: a.appointment_id,
-    title: `${a.service_type ?? "Session"}`,
-    start: new Date(a.start_at),
-    end: new Date(a.end_at),
-    service_type: a.service_type,
-    status: a.status,
-    client_id: a.client_id,
-  }));
+  useEffect(() => {
+    (async () => {
+      try {
+        const data = await apiGet("/api/clients");
+        setClients(data);
+      } catch (err) {
+        console.error("Failed to load clients", err);
+      }
+    })();
+  }, []);
+
+  const clientNameById = useMemo(() => {
+    return new Map(clients.map((c) => [c.client_id, c.name]));
+  }, [clients]);
+
+  const events = useMemo(() => {
+    return appointments.map((a) => {
+      const clientName = clientNameById.get(a.client_id) ?? "Client";
+      const type = a.service_type ?? "Strength";
+
+      return {
+        id: a.appointment_id,
+        title: `${clientName} • ${type}`,
+        clientName,
+        type,
+        start: new Date(a.start_at),
+        end: new Date(a.end_at),
+        client_id: a.client_id,
+        status: a.status,
+        service_type: a.service_type,
+      };
+    });
+  }, [appointments, clientNameById]);
+
+  const eventsWithView = useMemo(
+    () => events.map((e) => ({ ...e, __view: view })),
+    [events, view],
+  );
+
+  const handleSelectSlot = ({ start, end }) => {
+    if (view === "month") return;
+
+    if (!clients?.length) {
+      alert("Add a client first, then you can schedule sessions.");
+      return;
+    }
+
+    setPendingSlot({ start, end });
+    setIsCreateOpen(true);
+  };
+
+  const handleViewChange = (nextView) => {
+    setView(nextView);
+    if (nextView === "agenda") setDate(new Date());
+  };
+
+  const moveEvent = async ({ event, start, end }) => {
+    setAppointments((prev) =>
+      prev.map((a) =>
+        a.appointment_id === event.id
+          ? { ...a, start_at: start.toISOString(), end_at: end.toISOString() }
+          : a,
+      ),
+    );
+
+    try {
+      await apiPatch(`/api/appointments/${event.id}`, {
+        start_at: start.toISOString(),
+        end_at: end.toISOString(),
+      });
+    } catch (err) {
+      console.error("Failed to move appointment", err);
+    }
+  };
+
+  const resizeEvent = async ({ event, start, end }) => {
+    setAppointments((prev) =>
+      prev.map((a) =>
+        a.appointment_id === event.id
+          ? { ...a, start_at: start.toISOString(), end_at: end.toISOString() }
+          : a,
+      ),
+    );
+
+    try {
+      await apiPatch(`/api/appointments/${event.id}`, {
+        start_at: start.toISOString(),
+        end_at: end.toISOString(),
+      });
+    } catch (err) {
+      console.error("Failed to resize appointment", err);
+    }
+  };
 
   return (
-    <section>
-      <div>
-        <h1>Schedule</h1>
-      </div>
-      <div style={{ height: 520 }}>
-        <Calendar
+    <>
+      <div className="schedulerCard">
+        <DnDCalendar
           localizer={localizer}
-          events={events}
+          events={eventsWithView}
           date={date}
           onNavigate={setDate}
-          onSelectEvent={openUpdate}
           view={view}
-          onView={setView}
-          views={["month", "week", "day", "agenda"]}
+          onView={handleViewChange}
+          views={views}
           min={minTime}
           max={maxTime}
-          selectable
           startAccessor="start"
           endAccessor="end"
+          selectable
+          onSelectSlot={handleSelectSlot}
+          onSelectEvent={openUpdate}
+          resizable
+          onEventDrop={moveEvent}
+          onEventResize={resizeEvent}
+          components={{ event: EventPill }}
           eventPropGetter={(event) => {
             const bg = colorForClient(event.client_id);
             return {
@@ -97,19 +220,28 @@ export default function Scheduler() {
                 backgroundColor: bg,
                 border: "none",
                 color: "white",
-                borderRadius: "6px",
-                opacity: 0.95,
+                borderRadius: "12px",
               },
             };
           }}
         />
       </div>
+
       <SchedulerUpdateModal
         open={isSchedulerUpdateModalOpen}
         onClose={() => setIsSchedulerUpdateModalOpen(false)}
         appointment={selectedAppointment}
         setAppointments={setAppointments}
+        clients={clients}
       />
-    </section>
+
+      <SchedulerCreateModal
+        open={isCreateOpen}
+        onClose={() => setIsCreateOpen(false)}
+        slot={pendingSlot}
+        clients={clients}
+        setAppointments={setAppointments}
+      />
+    </>
   );
 }

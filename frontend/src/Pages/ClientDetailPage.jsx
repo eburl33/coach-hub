@@ -128,6 +128,7 @@ function ClientDetailPage() {
             {/* WORKOUTS PANEL */}
             <ClientWorkouts
               workouts={workouts}
+              setWorkouts={setWorkouts}
               description={description}
               setDescription={setDescription}
               addNewWorkout={addNewWorkout}

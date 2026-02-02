@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import moment from "moment";
 
-import { apiPatch, apiGet } from "../../api";
+import { apiPatch, apiGet, apiDelete } from "../../api";
 
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -83,6 +83,27 @@ export default function SchedulerUpdateModal({
       setError("Failed to update appointment.");
     }
   }
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+
+  async function handleDeleteConfirmed() {
+    if (!appointment?.id) return;
+
+    try {
+      await apiDelete(`/api/appointments/${appointment.id}`);
+      setAppointments((prev) =>
+        prev.filter((a) => a.appointment_id !== appointment.id),
+      );
+      setIsDeleteConfirmOpen(false);
+      onClose();
+    } catch (err) {
+      console.error("Delete failed", err);
+      alert("Could not delete appointment.");
+    }
+  }
+
+  function openDeleteConfirm() {
+    setIsDeleteConfirmOpen(true);
+  }
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
@@ -125,6 +146,7 @@ export default function SchedulerUpdateModal({
                 value={appointmentType}
                 onChange={(e) => setAppointmentType(e.target.value)}
               >
+                <MenuItem value="Session">Session</MenuItem>
                 <MenuItem value="Cardio">Cardio</MenuItem>
                 <MenuItem value="Strength">Strength</MenuItem>
                 <MenuItem value="Mobility">Mobility</MenuItem>
@@ -163,9 +185,42 @@ export default function SchedulerUpdateModal({
         </form>
       </DialogContent>
 
-      <DialogActions>
-        <Button onClick={onClose}>Close</Button>
+      <DialogActions sx={{ justifyContent: "space-between" }}>
+        <Button
+          onClick={openDeleteConfirm}
+          variant="outlined"
+          color="error"
+          sx={{ fontWeight: 700 }}
+        >
+          Delete
+        </Button>
+
+        <div>
+          <Button onClick={onClose}>Close</Button>
+        </div>
       </DialogActions>
+      <Dialog
+        open={isDeleteConfirmOpen}
+        onClose={() => setIsDeleteConfirmOpen(false)}
+      >
+        <DialogTitle>Delete appointment?</DialogTitle>
+        <DialogContent>
+          <p className="muted" style={{ marginTop: 0 }}>
+            This cannot be undone.
+          </p>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setIsDeleteConfirmOpen(false)}>Cancel</Button>
+          <Button
+            onClick={handleDeleteConfirmed}
+            variant="contained"
+            color="error"
+            sx={{ fontWeight: 700 }}
+          >
+            Delete
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Dialog>
   );
 }

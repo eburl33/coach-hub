@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import Layout from "../components/Layout";
 import ClientListModal from "../components/dashboard/ClientListModal";
+import ClientProgressSnapshot from "../components/dashboard/ClientProgressSnapshot";
 import { apiGet } from "../api";
 import { NavLink } from "react-router-dom";
-import Calendar from "../components/Calendar";
 import IconButton from "@mui/material/IconButton";
 import AddIcon from "@mui/icons-material/Add";
+
+// IMPORTANT: do NOT import Scheduler if we aren't using it
+// import Scheduler from "../components/calendar/Scheduler";
 
 function Dashboard() {
   const [clients, setClients] = useState([]);
@@ -16,9 +19,10 @@ function Dashboard() {
     const fetchClients = async () => {
       try {
         const data = await apiGet("/api/clients");
-        setClients(data);
+        setClients(Array.isArray(data) ? data : []);
       } catch (err) {
         console.error("Failed to load clients", err);
+        setClients([]);
       } finally {
         setLoading(false);
       }
@@ -59,12 +63,11 @@ function Dashboard() {
             ) : (
               <ul className="list">
                 {clients.map((client) => (
-                  <NavLink
-                    to={`/clients/${client.client_id}`}
-                    key={client.client_id}
-                  >
-                    <li className="listItem">{client.name}</li>
-                  </NavLink>
+                  <li key={client.client_id} className="listItem">
+                    <NavLink to={`/clients/${client.client_id}`}>
+                      {client.name}
+                    </NavLink>
+                  </li>
                 ))}
               </ul>
             )}
@@ -81,8 +84,11 @@ function Dashboard() {
 
         {/* RIGHT COLUMN */}
         <section className="dashRight">
-          {/* Full Calendar (Month View) */}
-          <Calendar />
+          <ClientProgressSnapshot limit={6} />
+
+          {/*
+            <Scheduler />
+          */}
         </section>
       </div>
 

@@ -2,6 +2,23 @@
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
     Arial, "Apple Color Emoji", "Segoe UI Emoji";
+
+  /* Tokens */
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #101828;
+  --muted: #667085;
+  --border: rgba(16, 24, 40, 0.12);
+  --shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+  --radius: 14px;
+
+  --accent: #f97316; /* keep consistent with your App.css */
+  --accent-soft: #fff7ed;
+  --accent-border: rgba(249, 115, 22, 0.35);
+}
+
+* {
+  box-sizing: border-box;
 }
 
 button,
@@ -26,26 +43,6 @@ body {
   background: var(--bg);
 }
 
-/* ---------- Tokens + Base ---------- */
-:root {
-  --bg: #f6f7fb;
-  --card: #ffffff;
-  --text: #101828;
-  --muted: #667085;
-  --border: rgba(16, 24, 40, 0.12);
-  --shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
-  --radius: 14px;
-
-  --accent: #f57c2a;
-  --accent-hover: #ec6f1f;
-  --accent-soft: #fff3e6;
-  --accent-border: #f6c08f;
-}
-* {
-  box-sizing: border-box;
-}
-
-/* links */
 a {
   color: inherit;
   text-decoration: none;
@@ -54,7 +51,6 @@ a:hover {
   text-decoration: underline;
 }
 
-/* text */
 .muted {
   color: var(--muted);
   font-size: 13px;

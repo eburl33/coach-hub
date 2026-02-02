@@ -25,7 +25,7 @@ export default function ClientProgressList({
   };
 
   return (
-    <section className="panel">
+    <section className="panel clientGoalsPanel">
       <div className="panelHeader">
         <h2>Client Goals</h2>
 
@@ -51,7 +51,7 @@ export default function ClientProgressList({
         </form>
       </div>
 
-      <div className="progressRows">
+      <div className="progressRows goalsScroll">
         {goals.length === 0 ? (
           <p className="muted">No goals yet.</p>
         ) : (

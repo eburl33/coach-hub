@@ -98,7 +98,24 @@ function Dashboard() {
             )}
           </div>
 
-          <Availability />
+          <div className="panel availabilityPanel">
+            <div className="panelHeader availabilityHeader">
+              <h2>Availability</h2>
+
+              <div className="availabilityLegend">
+                <span className="legendItem">
+                  <span className="legendBox unavailable" />
+                  Unavailable
+                </span>
+                <span className="legendItem">
+                  <span className="legendBox available" />
+                  Available
+                </span>
+              </div>
+            </div>
+
+            <Availability />
+          </div>
         </aside>
 
         {/* RIGHT COLUMN */}

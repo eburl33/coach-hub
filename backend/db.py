@@ -98,7 +98,7 @@ class DBAppointment(Base):
 
 def get_all_clients() -> list[ClientOut]:
     with SessionLocal() as db:
-        stmt = select(DBClient)
+        stmt = select(DBClient).order_by(DBClient.name.asc())
         db_clients = db.scalars(stmt).all()
         clients = []
         for db_client in db_clients:

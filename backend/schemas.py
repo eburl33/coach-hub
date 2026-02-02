@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, time
 from pydantic import BaseModel
 from typing import Literal
 
@@ -130,3 +130,25 @@ class UpdateAppointment(BaseModel):
     start_at: datetime | None = None
     end_at: datetime | None = None
     status: Literal["scheduled", "completed", "canceled"] | None = None
+
+
+class AvailabilityOut(BaseModel):
+    availability_id: int
+    trainer_id: int
+    day_of_week: int
+    start_time: time
+    end_time: time
+
+
+class CreateAvailability(BaseModel):
+    trainer_id: int | None = 1
+    day_of_week: int
+    start_time: time
+    end_time: time
+
+
+class UpdateAvailability(BaseModel):
+    trainer_id: int | None = 1
+    day_of_week: int | None = None
+    start_time: time | None = None
+    end_time: time | None = None

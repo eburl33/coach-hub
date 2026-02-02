@@ -136,8 +136,10 @@ export default function Scheduler({
     [events, view],
   );
 
-  const handleSelectSlot = ({ start, end }) => {
+  const handleSelectSlot = ({ start, end, action }) => {
     if (view === "month") return;
+
+    if (action !== "doubleClick") return;
 
     if (!clients?.length) {
       alert("Add a client first, then you can schedule sessions.");
@@ -154,18 +156,21 @@ export default function Scheduler({
   };
 
   const moveEvent = async ({ event, start, end }) => {
+    const startStr = moment(start).format("YYYY-MM-DD HH:mm:ss");
+    const endStr = moment(end).format("YYYY-MM-DD HH:mm:ss");
+
     setAppointments((prev) =>
       prev.map((a) =>
         a.appointment_id === event.id
-          ? { ...a, start_at: start.toISOString(), end_at: end.toISOString() }
+          ? { ...a, start_at: startStr, end_at: endStr }
           : a,
       ),
     );
 
     try {
       await apiPatch(`/api/appointments/${event.id}`, {
-        start_at: start.toISOString(),
-        end_at: end.toISOString(),
+        start_at: startStr,
+        end_at: endStr,
       });
     } catch (err) {
       console.error("Failed to move appointment", err);
@@ -173,18 +178,21 @@ export default function Scheduler({
   };
 
   const resizeEvent = async ({ event, start, end }) => {
+    const startStr = moment(start).format("YYYY-MM-DD HH:mm:ss");
+    const endStr = moment(end).format("YYYY-MM-DD HH:mm:ss");
+
     setAppointments((prev) =>
       prev.map((a) =>
         a.appointment_id === event.id
-          ? { ...a, start_at: start.toISOString(), end_at: end.toISOString() }
+          ? { ...a, start_at: startStr, end_at: endStr }
           : a,
       ),
     );
 
     try {
       await apiPatch(`/api/appointments/${event.id}`, {
-        start_at: start.toISOString(),
-        end_at: end.toISOString(),
+        start_at: startStr,
+        end_at: endStr,
       });
     } catch (err) {
       console.error("Failed to resize appointment", err);
@@ -206,7 +214,7 @@ export default function Scheduler({
           max={maxTime}
           startAccessor="start"
           endAccessor="end"
-          selectable
+          selectable="ignoreEvents"
           onSelectSlot={handleSelectSlot}
           onSelectEvent={openUpdate}
           resizable

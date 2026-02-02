@@ -62,8 +62,8 @@ export default function SchedulerUpdateModal({
 
     const updates = {
       service_type: appointmentType.trim(),
-      start_at: new Date(startAt).toISOString(),
-      end_at: new Date(endAt).toISOString(),
+      start_at: moment(startAt).format("YYYY-MM-DDTHH:mm:ss"),
+      end_at: moment(endAt).format("YYYY-MM-DDTHH:mm:ss"),
       client_id: Number(selectedClientId),
     };
 

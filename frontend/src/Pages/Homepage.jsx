@@ -1,4 +1,4 @@
-import Layout from "../components/Layout";
+import Layout from "../layouts/AppLayout";
 import ToDoList from "../components/home/ToDoList";
 import Scheduler from "../components/calendar/Scheduler";
 

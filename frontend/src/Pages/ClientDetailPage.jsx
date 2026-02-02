@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import Layout from "../components/Layout";
+import Layout from "../layouts/AppLayout";
 import { apiGet, apiPatch, apiPost } from "../api";
 import ClientProgressList from "../components/clientdetails/ClientProgressList";
 import ClientNotes from "../components/clientdetails/ClientNotes";

@@ -32,7 +32,7 @@ function NavBar() {
           variant="body2"
           sx={{ fontWeight: 600, opacity: 0.9, flex: 1, color: "white" }}
         >
-          PT Account: Riley
+          PT Account: Riley Dallas
         </Typography>
 
         {/* CENTER */}
@@ -44,11 +44,16 @@ function NavBar() {
           <NavLink to="/dashboard" style={linkStyle}>
             Dashboard
           </NavLink>
+          <NavLink to="/clients" style={linkStyle}>
+            Clients
+          </NavLink>
         </Box>
 
         {/* RIGHT */}
         <Box sx={{ flex: 1, display: "flex", justifyContent: "flex-end" }}>
           <Button
+            component={NavLink}
+            to="/login"
             variant="outlined"
             size="small"
             sx={{

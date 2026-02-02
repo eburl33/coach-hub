@@ -48,10 +48,10 @@ export default function SchedulerCreateModal({
     }
 
     const payload = {
-      trainer_id: 1, // TEMP
+      trainer_id: 1,
       client_id: Number(selectedClientId),
-      start_at: new Date(startAt).toISOString(),
-      end_at: new Date(endAt).toISOString(),
+      start_at: moment(startAt).format("YYYY-MM-DDTHH:mm:ss"),
+      end_at: moment(endAt).format("YYYY-MM-DDTHH:mm:ss"),
       service_type: appointmentType,
       status: "scheduled",
     };

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Layout from "../components/Layout";
+import Layout from "../layouts/AppLayout";
 import ClientListModal from "../components/dashboard/ClientListModal";
 import ClientProgressSnapshot from "../components/dashboard/ClientProgressSnapshot";
 import { apiGet } from "../api";

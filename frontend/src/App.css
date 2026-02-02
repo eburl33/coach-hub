@@ -34,6 +34,22 @@ main {
   list-style: none;
   display: grid;
   gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+  min-height: 0;
+
+}
+
+.full-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-height: 800px;
+  overflow-y: auto;
+  min-height: 0;
+
 }
 
 .listItem {
@@ -618,6 +634,9 @@ main {
 .snapshotList {
   display: grid;
   gap: 10px;
+  max-height: 400px;
+  overflow-y: auto;
+  min-height: 0;
 }
 
 .snapshotRow {

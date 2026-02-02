@@ -84,7 +84,7 @@ function Dashboard() {
 
         {/* RIGHT COLUMN */}
         <section className="dashRight">
-          <ClientProgressSnapshot limit={6} />
+          <ClientProgressSnapshot clients={clients} />
 
           {/*
             <Scheduler />

@@ -102,7 +102,7 @@ function AllClientsPage() {
       ) : clients.length === 0 ? (
         <p className="muted">No clients yet</p>
       ) : (
-        <ul className="list" style={{ marginTop: 16 }}>
+        <ul className="full-list" style={{ marginTop: 16 }}>
           {clients.map((c) => (
             <li key={c.client_id} className="listItem">
               <Link

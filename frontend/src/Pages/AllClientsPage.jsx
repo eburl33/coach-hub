@@ -1,10 +1,18 @@
 import Layout from "../layouts/AppLayout";
 import { useState, useEffect } from "react";
-import { apiGet, apiDelete, apiPost } from "../api";
-import Button from "@mui/material/Button";
 import { Link } from "react-router-dom";
+import { apiGet, apiDelete, apiPost } from "../api";
+
+import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
+import Paper from "@mui/material/Paper";
+import Divider from "@mui/material/Divider";
+import Typography from "@mui/material/Typography";
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogActions from "@mui/material/DialogActions";
 
 import SearchBar from "../components/SearchBar";
 
@@ -17,9 +25,13 @@ function AllClientsPage() {
 
   const [clientSearch, setClientSearch] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [clientToDelete, setClientToDelete] = useState(null);
+  const [deleteBusy, setDeleteBusy] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
 
   const filteredClientName = clients.filter((c) =>
-    c.name.toLowerCase().includes(searchTerm.toLowerCase()),
+    (c.name || "").toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   useEffect(() => {
@@ -36,17 +48,36 @@ function AllClientsPage() {
 
     fetchClients();
   }, []);
+  function openDeleteModal(client) {
+    setDeleteError("");
+    setClientToDelete(client);
+    setDeleteOpen(true);
+  }
 
-  async function removeClient(clientId) {
-    const ok = window.confirm("Remove this client? This cannot be undone.");
-    if (!ok) return;
+  function closeDeleteModal() {
+    if (deleteBusy) return;
+    setDeleteOpen(false);
+    setClientToDelete(null);
+    setDeleteError("");
+  }
+
+  async function confirmRemoveClient() {
+    if (!clientToDelete?.client_id) return;
+
+    setDeleteBusy(true);
+    setDeleteError("");
 
     try {
-      await apiDelete(`/api/clients/${clientId}`);
-      setClients((prev) => prev.filter((c) => c.client_id !== clientId));
+      await apiDelete(`/api/clients/${clientToDelete.client_id}`);
+      setClients((prev) =>
+        prev.filter((c) => c.client_id !== clientToDelete.client_id),
+      );
+      closeDeleteModal();
     } catch (err) {
       console.error(err);
-      alert("Failed to remove client.");
+      setDeleteError("Failed to remove client.");
+    } finally {
+      setDeleteBusy(false);
     }
   }
   async function addClient(e) {
@@ -55,12 +86,20 @@ function AllClientsPage() {
 
     const name = newClientName.trim();
     const email = newEmail.trim();
-    if (!name) return;
-    if (!email) return;
+    if (!name || !email) return;
 
     try {
       const created = await apiPost("/api/clients", { name, email });
-      setClients((prev) => [created, ...prev]);
+
+      const newClient = created?.client ?? created;
+      const normalized = {
+        ...newClient,
+        client_id: newClient?.client_id ?? newClient?.id,
+        name: newClient?.name ?? name,
+        email: newClient?.email ?? email,
+      };
+
+      setClients((prev) => [normalized, ...prev]);
       setNewClientName("");
       setNewEmail("");
     } catch (err) {
@@ -71,42 +110,75 @@ function AllClientsPage() {
 
   return (
     <Layout>
-      <h1>All Clients Page</h1>
-      <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
-      <form onSubmit={addClient}>
-        <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25}>
+      <h1>Clients</h1>
+      <Paper
+        elevation={0}
+        sx={{
+          p: 2,
+          mb: 2,
+          borderRadius: 2,
+          display: "grid",
+          gridTemplateColumns: "1.5fr 1fr 1fr auto",
+          gap: 2,
+          alignItems: "end",
+        }}
+      >
+        {/* SEARCH */}
+        <div>
+          <Typography variant="caption" className="muted" sx={{ mb: 0.5 }}>
+            Search clients
+          </Typography>
+
           <TextField
-            label="Client name"
-            placeholder="Add client name..."
+            placeholder="Search clients..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            size="small"
+            fullWidth
+          />
+        </div>
+
+        {/* ADD CLIENT — NAME */}
+        <div>
+          <Typography variant="caption" className="muted" sx={{ mb: 0.5 }}>
+            Add client
+          </Typography>
+
+          <TextField
+            placeholder="Client name"
             value={newClientName}
             onChange={(e) => setNewClientName(e.target.value)}
             size="small"
             fullWidth
           />
+        </div>
 
-          <TextField
-            label="Email"
-            placeholder="Add email here..."
-            value={newEmail}
-            onChange={(e) => setNewEmail(e.target.value)}
-            size="small"
-            fullWidth
-          />
+        {/* ADD CLIENT — EMAIL */}
+        <TextField
+          placeholder="Email"
+          value={newEmail}
+          onChange={(e) => setNewEmail(e.target.value)}
+          size="small"
+          fullWidth
+        />
 
-          <Button
-            type="submit"
-            variant="contained"
-            sx={{
-              bgcolor: "var(--accent)",
-              "&:hover": { bgcolor: "var(--accent)" },
-              fontWeight: 700,
-              whiteSpace: "nowrap",
-            }}
-          >
-            Add
-          </Button>
-        </Stack>
-      </form>
+        {/* ADD BUTTON */}
+        <Button
+          onClick={addClient}
+          variant="contained"
+          sx={{
+            bgcolor: "var(--accent)",
+            "&:hover": { bgcolor: "var(--accent)" },
+            fontWeight: 700,
+            height: 40,
+            px: 3,
+            whiteSpace: "nowrap",
+          }}
+        >
+          Add
+        </Button>
+      </Paper>
+
       {loading ? (
         <p className="muted">Loading clients…</p>
       ) : clients.length === 0 ? (
@@ -164,7 +236,7 @@ function AllClientsPage() {
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
-                      removeClient(c.client_id);
+                      openDeleteModal(c);
                     }}
                   >
                     Remove Client
@@ -175,6 +247,41 @@ function AllClientsPage() {
           ))}
         </ul>
       )}
+      <Dialog
+        open={deleteOpen}
+        onClose={closeDeleteModal}
+        fullWidth
+        maxWidth="xs"
+      >
+        <DialogTitle>Remove client?</DialogTitle>
+        <DialogContent dividers>
+          <Typography variant="body2" sx={{ color: "var(--muted)" }}>
+            This will permanently remove{" "}
+            <strong>{clientToDelete?.name || "this client"}</strong>. This
+            cannot be undone.
+          </Typography>
+
+          {deleteError && (
+            <Typography variant="body2" color="error" sx={{ mt: 1.5 }}>
+              {deleteError}
+            </Typography>
+          )}
+        </DialogContent>
+
+        <DialogActions>
+          <Button onClick={closeDeleteModal} disabled={deleteBusy}>
+            Cancel
+          </Button>
+          <Button
+            onClick={confirmRemoveClient}
+            color="error"
+            variant="contained"
+            disabled={deleteBusy}
+          >
+            {deleteBusy ? "Removing..." : "Remove"}
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Layout>
   );
 }

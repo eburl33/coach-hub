@@ -12,7 +12,7 @@
   --shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
   --radius: 14px;
 
-  --accent: #f97316; /* keep consistent with your App.css */
+  --accent: #f97316; /* keep consistent with our App.css */
   --accent-soft: #fff7ed;
   --accent-border: rgba(249, 115, 22, 0.35);
 }

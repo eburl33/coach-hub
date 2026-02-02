@@ -32,7 +32,7 @@ function NavBar() {
           variant="body2"
           sx={{ fontWeight: 600, opacity: 0.9, flex: 1, color: "white" }}
         >
-          PT Account: Nate
+          PT Account: Riley
         </Typography>
 
         {/* CENTER */}

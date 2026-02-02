@@ -1,13 +1,29 @@
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
+import IconButton from "@mui/material/IconButton";
+import DeleteIcon from "@mui/icons-material/Delete";
+import { apiDelete } from "../../api";
 
 export default function ClientWorkouts({
   workouts,
+  setWorkouts,
   description,
   setDescription,
   addNewWorkout,
 }) {
+  const handleDeleteWorkout = async (workoutId) => {
+    try {
+      await apiDelete(`/api/workouts/${workoutId}`);
+
+      // remove from UI
+      setWorkouts((prev) => prev.filter((w) => w.workout_id !== workoutId));
+    } catch (err) {
+      console.error("Failed to delete workout", err);
+      alert("Could not delete workout.");
+    }
+  };
+
   return (
     <section className="panel">
       <div className="panelHeader">
@@ -19,12 +35,32 @@ export default function ClientWorkouts({
       ) : (
         <ul className="list">
           {workouts.map((w) => (
-            <li key={w.workout_id} className="listItem">
-              {w.description}
+            <li
+              key={w.workout_id}
+              className="listItem"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 10,
+              }}
+            >
+              <span style={{ minWidth: 0, overflow: "hidden" }}>
+                {w.description}
+              </span>
+
+              <IconButton
+                aria-label="Delete workout"
+                onClick={() => handleDeleteWorkout(w.workout_id)}
+                size="small"
+              >
+                <DeleteIcon fontSize="small" />
+              </IconButton>
             </li>
           ))}
         </ul>
       )}
+
       <form onSubmit={addNewWorkout}>
         <Stack
           direction="row"

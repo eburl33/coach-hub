@@ -113,22 +113,28 @@ export default function Scheduler({
   }, [clients]);
 
   const events = useMemo(() => {
-    return appointments.map((a) => {
-      const clientName = clientNameById.get(a.client_id) ?? "Client";
-      const type = a.service_type ?? "Strength";
+    return appointments
+      .map((a) => {
+        const start = moment(a.start_at);
+        const end = moment(a.end_at);
 
-      return {
-        id: a.appointment_id,
-        title: `${clientName} • ${type}`,
-        clientName,
-        type,
-        start: new Date(a.start_at),
-        end: new Date(a.end_at),
-        client_id: a.client_id,
-        status: a.status,
-        service_type: a.service_type,
-      };
-    });
+        if (!start.isValid() || !end.isValid()) return null;
+        const clientName = clientNameById.get(a.client_id) ?? "Client";
+        const type = a.service_type ?? "Strength";
+
+        return {
+          id: a.appointment_id,
+          title: `${clientName} • ${type}`,
+          clientName,
+          type,
+          start: start.toDate(),
+          end: end.toDate(),
+          client_id: a.client_id,
+          status: a.status,
+          service_type: a.service_type,
+        };
+      })
+      .filter(Boolean);
   }, [appointments, clientNameById]);
 
   const eventsWithView = useMemo(
@@ -156,8 +162,8 @@ export default function Scheduler({
   };
 
   const moveEvent = async ({ event, start, end }) => {
-    const startStr = moment(start).format("YYYY-MM-DD HH:mm:ss");
-    const endStr = moment(end).format("YYYY-MM-DD HH:mm:ss");
+    const startStr = moment(start).format("YYYY-MM-DDTHH:mm:ss");
+    const endStr = moment(end).format("YYYY-MM-DDTHH:mm:ss");
 
     setAppointments((prev) =>
       prev.map((a) =>
@@ -178,8 +184,8 @@ export default function Scheduler({
   };
 
   const resizeEvent = async ({ event, start, end }) => {
-    const startStr = moment(start).format("YYYY-MM-DD HH:mm:ss");
-    const endStr = moment(end).format("YYYY-MM-DD HH:mm:ss");
+    const startStr = moment(start).format("YYYY-MM-DDTHH:mm:ss");
+    const endStr = moment(end).format("YYYY-MM-DDTHH:mm:ss");
 
     setAppointments((prev) =>
       prev.map((a) =>
@@ -216,6 +222,8 @@ export default function Scheduler({
           endAccessor="end"
           selectable="ignoreEvents"
           onSelectSlot={handleSelectSlot}
+          step={15}
+          timeslots={4}
           onDoubleClickEvent={openUpdate}
           resizable
           onEventDrop={moveEvent}

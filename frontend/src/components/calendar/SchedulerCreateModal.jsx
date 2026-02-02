@@ -34,7 +34,7 @@ export default function SchedulerCreateModal({
 
     setStartAt(moment(slot.start).format("YYYY-MM-DDTHH:mm"));
     setEndAt(moment(slot.end).format("YYYY-MM-DDTHH:mm"));
-    setSelectedClientId(clients?.[0]?.client_id ?? "");
+    setSelectedClientId("");
     setAppointmentType("Strength");
     setError("");
   }, [slot, clients]);

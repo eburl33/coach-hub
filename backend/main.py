@@ -271,11 +271,12 @@ def update_goal_endpoint(goal_id: int, update_goal: UpdateGoal) -> GoalOut:
 def update_appointment_endpoint(
     appointment_id: int, payload: UpdateAppointment
 ) -> AppointmentOut:
-    updated = db.update_appointment(
-        appointment_id=appointment_id, update_appointment=payload
-    )
+    try:
+        updated = db.update_appointment(appointment_id=appointment_id, update_appointment=payload)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="End time must be after start time")
     if not updated:
-        raise HTTPException(status_code=400, detail="appointment not found")
+        raise HTTPException(status_code=404, detail="appointment not found")
     return updated
 
 
@@ -290,7 +291,7 @@ def get_all_tasks_endpoint() -> list[TaskOut]:
 def get_task_endpoint(task_id: int) -> TaskOut:
     task = db.get_task(task_id)
     if not task:
-        raise HTTPException(status_code=400, detail="task not found")
+        raise HTTPException(status_code=404, detail="task not found")
     return task
 
 

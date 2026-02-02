@@ -524,6 +524,21 @@ def update_appointment(
         db_appointment = db.scalar(stmt)
         if not db_appointment:
             return None
+
+        new_start = (
+            update_appointment.start_at
+            if update_appointment.start_at is not None
+            else db_appointment.start_at
+        )
+        new_end = (
+            update_appointment.end_at
+            if update_appointment.end_at is not None
+            else db_appointment.end_at
+        )
+
+        if new_end <= new_start:
+            raise ValueError("End time must be after start time")
+
         if update_appointment.client_id is not None:
             db_appointment.client_id = update_appointment.client_id
         if update_appointment.trainer_id is not None:

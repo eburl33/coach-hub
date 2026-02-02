@@ -1,5 +1,5 @@
-from datetime import datetime
-from sqlalchemy import create_engine, select, func
+from datetime import datetime, time
+from sqlalchemy import create_engine, select, func, CheckConstraint
 from sqlalchemy.orm import sessionmaker, DeclarativeBase, Mapped, mapped_column
 from schemas import (
     ClientOut,
@@ -21,6 +21,9 @@ from schemas import (
     AppointmentOut,
     CreateAppointment,
     UpdateAppointment,
+    AvailabilityOut,
+    CreateAvailability,
+    UpdateAvailability,
 )
 
 DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5432/coachhub"
@@ -93,6 +96,19 @@ class DBAppointment(Base):
     )
     updated_at: Mapped[datetime] = mapped_column(
         server_default=func.now(), nullable=False
+    )
+
+
+class DBAvailability(Base):
+    __tablename__ = "availabilities"
+    availability_id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    trainer_id: Mapped[int] = mapped_column()
+    day_of_week: Mapped[int] = mapped_column(nullable=False)
+    start_time: Mapped[time] = mapped_column(nullable=False)
+    end_time: Mapped[time] = mapped_column(nullable=False)
+    __table_args__ = (
+        CheckConstraint("day_of_week BETWEEN 0 AND 6", name="chk_day_of_week"),
+        CheckConstraint("end_time > start_time", name="chk_time_order"),
     )
 
 
@@ -219,6 +235,24 @@ def get_appointments_by_date_range(
         ]
 
 
+def get_all_availabilities() -> list[AvailabilityOut]:
+    with SessionLocal() as db:
+        stmt = select(DBAvailability)
+        db_availabilities = db.scalars(stmt).all()
+        availabilities = []
+        for db_availability in db_availabilities:
+            availabilities.append(
+                AvailabilityOut(
+                    availability_id=db_availability.availability_id,
+                    trainer_id=db_availability.trainer_id,
+                    day_of_week=db_availability.day_of_week,
+                    start_time=db_availability.start_time,
+                    end_time=db_availability.end_time,
+                )
+            )
+        return availabilities
+
+
 def get_client(client_id: int) -> ClientOut | None:
     with SessionLocal() as db:
         stmt = select(DBClient).where(DBClient.client_id == client_id)
@@ -280,6 +314,24 @@ def get_goal(goal_id: int) -> GoalOut | None:
             created_at=db_goal.created_at,
         )
         return goal
+
+
+def get_availability(availability_id: int) -> AvailabilityOut | None:
+    with SessionLocal() as db:
+        stmt = select(DBAvailability).where(
+            DBAvailability.availability_id == availability_id
+        )
+        db_availability = db.scalar(stmt)
+        if db_availability is None:
+            return None
+        availability = AvailabilityOut(
+            availability_id=db_availability.availability_id,
+            trainer_id=db_availability.trainer_id,
+            day_of_week=db_availability.day_of_week,
+            start_time=db_availability.start_time,
+            end_time=db_availability.end_time,
+        )
+        return availability
 
 
 def create_client(client: CreateClient) -> ClientOut:
@@ -363,6 +415,22 @@ def create_appointment(payload: CreateAppointment) -> AppointmentOut:
             updated_at=db_appointment.updated_at,
         )
     return appointment_out
+
+
+def create_availability(payload: CreateAvailability) -> AvailabilityOut:
+    with SessionLocal() as db:
+        db_availability = DBAvailability(**payload.model_dump())
+        db.add(db_availability)
+        db.commit()
+        db.refresh(db_availability)
+        availability_out = AvailabilityOut(
+            availability_id=db_availability.availability_id,
+            trainer_id=db_availability.trainer_id,
+            day_of_week=db_availability.day_of_week,
+            start_time=db_availability.start_time,
+            end_time=db_availability.end_time,
+        )
+    return availability_out
 
 
 def delete_client(client_id: int) -> DeleteStatus | None:
@@ -548,6 +616,35 @@ def update_appointment(
             status=db_appointment.status,
             created_at=db_appointment.created_at,
             updated_at=db_appointment.updated_at,
+        )
+
+
+def update_availability(
+    availability_id: int, update_availability: UpdateAvailability
+) -> AvailabilityOut | None:
+    with SessionLocal() as db:
+        stmt = select(DBAvailability).where(
+            DBAvailability.availability_id == availability_id
+        )
+        db_availability = db.scalar(stmt)
+        if not db_availability:
+            return None
+        if update_availability.trainer_id is not None:
+            db_availability.trainer_id = update_availability.trainer_id
+        if update_availability.day_of_week is not None:
+            db_availability.day_of_week = update_availability.day_of_week
+        if update_availability.start_time is not None:
+            db_availability.start_time = update_availability.start_time
+        if update_availability.end_time is not None:
+            db_availability.end_time = update_availability.end_time
+        db.commit()
+        db.refresh(db_availability)
+        return AvailabilityOut(
+            availability_id=db_availability.availability_id,
+            trainer_id=db_availability.trainer_id,
+            day_of_week=db_availability.day_of_week,
+            start_time=db_availability.start_time,
+            end_time=db_availability.end_time,
         )
 
 

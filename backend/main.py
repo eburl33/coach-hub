@@ -22,6 +22,9 @@ from schemas import (
     AppointmentOut,
     CreateAppointment,
     UpdateAppointment,
+    AvailabilityOut,
+    CreateAvailability,
+    UpdateAvailability,
 )
 
 app = FastAPI()
@@ -100,6 +103,12 @@ def get_appointments_by_date_range(
     )
 
 
+# get all availabilities
+@app.get("/api/availabilities")
+def get_all_availabilities_endpoint() -> list[AvailabilityOut]:
+    return db.get_all_availabilities()
+
+
 # get client
 @app.get("/api/clients/{client_id}")
 def get_client_endpoint(client_id: int) -> ClientOut:
@@ -134,6 +143,15 @@ def get_goal_endpoint(goal_id: int) -> GoalOut:
     if not goal:
         raise HTTPException(status_code=400, detail="goal not found")
     return goal
+
+
+# get availability
+@app.get("/api/availabilities/{availability_id}")
+def get_availability_endpoint(availability_id: int) -> AvailabilityOut:
+    availability = db.get_availability(availability_id)
+    if not availability:
+        raise HTTPException(status_code=400, detail="availability not found")
+    return availability
 
 
 # create client
@@ -179,6 +197,15 @@ def create_appointment_endpoint(payload: CreateAppointment) -> AppointmentOut:
         raise HTTPException(status_code=400, detail="End time must be after start time")
     appointment_in = db.create_appointment(payload)
     return appointment_in
+
+
+# create availability
+@app.post("/api/availabilities")
+def create_availability_endpoint(payload: CreateAvailability) -> AvailabilityOut:
+    if payload.end_time <= payload.start_time:
+        raise HTTPException(status_code=400, detail="End time must be after start time")
+    availability_in = db.create_availability(payload)
+    return availability_in
 
 
 # delete client
@@ -276,6 +303,19 @@ def update_appointment_endpoint(
     )
     if not updated:
         raise HTTPException(status_code=400, detail="appointment not found")
+    return updated
+
+
+# update availability
+@app.patch("/api/availabilities/{availability_id}")
+def update_availability_endpoint(
+    availability_id: int, payload: UpdateAvailability
+) -> AvailabilityOut:
+    updated = db.update_availability(
+        availability_id=availability_id, update_availability=payload
+    )
+    if not updated:
+        raise HTTPException(status_code=404, detail="availabilty not found")
     return updated
 
 

@@ -35,6 +35,20 @@ description VARCHAR(100),
 is_complete BOOLEAN DEFAULT FALSE
 );
 
+CREATE TABLE IF NOT EXISTS availabilities (
+    availability_id SERIAL PRIMARY KEY,
+    trainer_id INT NOT NULL REFERENCES trainers(trainer_id) ON DELETE CASCADE,
+    day_of_week SMALLINT NOT NULL CHECK (day_of_week BETWEEN 0 AND 6),
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL CHECK (end_time > start_time)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS uniq_trainer_day_time
+ON availabilities (trainer_id, day_of_week, start_time, end_time);
+
+CREATE INDEX IF NOT EXISTS idx_trainer_availability_lookup
+ON availabilities (trainer_id, day_of_week);
+
 
 CREATE TABLE IF NOT EXISTS appointments (
     appointment_id SERIAL PRIMARY KEY,
@@ -158,3 +172,20 @@ INSERT INTO appointments (client_id, trainer_id, service_type, start_at, end_at,
 (5, 1, 'Mobility - Roman', '2026-02-09T09:15:00', '2026-02-09T09:45:00', 'scheduled'),
 (6, 1, 'Mobility - Danielle', '2026-02-09T13:15:00', '2026-02-09T13:45:00', 'scheduled'),
 (7, 1, 'Mobility - Rushan', '2026-02-13T11:15:00', '2026-02-13T11:45:00', 'scheduled');
+
+
+INSERT INTO availabilities (trainer_id, day_of_week, start_time, end_time) VALUES
+(1, 0, '07:00', '12:00'),
+(1, 0, '13:00', '18:00'),
+(1, 1, '07:00', '12:00'),
+(1, 1, '13:00', '18:00'),
+(1, 2, '07:00', '12:00'),
+(1, 2, '13:00', '18:00'),
+(1, 3, '07:00', '12:00'),
+(1, 3, '13:00', '18:00'),
+(1, 4, '07:00', '12:00'),
+(1, 4, '13:00', '18:00'),
+(1, 5, '07:00', '12:00'),
+(1, 5, '13:00', '18:00'),
+(1, 6, '07:00', '12:00'),
+(1, 6, '13:00', '18:00');

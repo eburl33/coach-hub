@@ -20,7 +20,7 @@ function buildEmptyGrid(days, slots) {
 export default function Availability({
   startHour = 7,
   endHour = 21,
-  slotsPerHour = 2
+  slotsPerHour = 1
 }) {
   const totalSlots = (endHour - startHour) * slotsPerHour
   const [unavailable, setUnavailable] = useState(() =>
@@ -34,16 +34,107 @@ const columnLabels = useMemo(() => {
   return Array.from({ length: endHour - startHour}, (_, i) => timeLabel(startHour + i))
 }, [startHour, endHour]);
 
-const toggleCell = (dayIdx )
+const toggleCell = (dayIdx, slotIdx, nextValue = null) => {
+  setUnavailable(prev => {
+    const copy = prev.map(row => row.slice())
+    copy[dayIdx][slotIdx] = nextValue ?? !copy[dayIdx][slotIdx];
+    return copy
+  });
+};
+const onCellDown = (dayIdx, slotIdx) => {
+    isMouseDown.current = true;
+
+    const current = unavailable[dayIdx][slotIdx];
+    const next = !current;
+    dragValue.current = next;
+
+    toggleCell(dayIdx, slotIdx, next);
+  };
+
+  const onCellEnter = (dayIdx, slotIdx) => {
+    if (!isMouseDown.current) return;
+    toggleCell(dayIdx, slotIdx, dragValue.current);
+  };
+
+  const onMouseUp = () => {
+    isMouseDown.current = false;
+    dragValue.current = null;
+  };
+
+
+
   return (
-    <aside>
-      {/* Availability Placeholder */}
-      <div className="panel">
-        <div className="panelHeader">
-          <h2>Availability</h2>
+    <div onMouseUp={onMouseUp} onMouseLeave={onMouseUp} style={{ userSelect: "none" }}>
+      <div>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: `40px repeat(${totalSlots}, 18px)`,
+            gap: 3,
+            alignItems: "center",
+            minWidth: 70 + totalSlots * 22
+          }}
+        >
+          <div />
+          {Array.from({ length: totalSlots }, (_, slotIdx) => {
+            const isHourStart = slotsPerHour === 1
+              ? true
+              : slotIdx % slotsPerHour === 0;
+
+            const hourIndex = Math.floor(slotIdx / slotsPerHour);
+            const showLabel = isHourStart;
+
+            return (
+              <div className="dashboardGrid"
+                key={`label-${slotIdx}`}
+                style={{
+                  fontSize: 12,
+                  color: "#64748b",
+                  textAlign: "center",
+                  height: 18
+                }}
+              >
+                {showLabel ? columnLabels[hourIndex] : ""}
+              </div>
+            );
+          })}
+
+          {DAYS.map((day, dayIdx) => (
+            <>
+              <div
+                key={`day-${day}`}
+                style={{
+                  fontWeight: 600,
+                  textAlign: "right",
+                  paddingRight: 8
+                }}
+              >
+                {day}
+              </div>
+
+              {Array.from({ length: totalSlots }, (_, slotIdx) => {
+                const isOff = unavailable[dayIdx][slotIdx];
+                return (
+                  <div
+                    key={`${dayIdx}-${slotIdx}`}
+                    onMouseDown={() => onCellDown(dayIdx, slotIdx)}
+                    onMouseEnter={() => onCellEnter(dayIdx, slotIdx)}
+                    style={{
+                      width: 22,
+                      height: 22,
+                      borderRadius: 4,
+                      border: "1px solid #cbd5e1",
+                      background: isOff ? "#f97316" : "#f8fafc",
+                      cursor: "pointer",
+                    }}
+                    title={`${day} ${startHour}:${pad2(0)} slot ${slotIdx}`}
+                  />
+                );
+              })}
+            </>
+          ))}
         </div>
-        <p className="muted">Availability settings coming soon</p>
       </div>
-    </aside>
+    </div>
   );
 }

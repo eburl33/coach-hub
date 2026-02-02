@@ -7,7 +7,7 @@ import { NavLink } from "react-router-dom";
 import IconButton from "@mui/material/IconButton";
 import AddIcon from "@mui/icons-material/Add";
 import SearchBar from "../components/SearchBar";
-import Availability from "../components/dashboard/Availability";
+import Availability from "../components/Dashboard/Availability";
 
 // IMPORTANT: do NOT import Scheduler if we aren't using it
 // import Scheduler from "../components/calendar/Scheduler";

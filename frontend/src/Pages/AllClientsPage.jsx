@@ -252,7 +252,14 @@ function AllClientsPage() {
                       mt: -4,
                     }}
                   >
-                    {initial}
+                    <img
+                      src={`https://robohash.org/${c.name}.png`}
+                      alt="avatar"
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                      }}
+                    />
                   </Avatar>
 
                   <CardContent

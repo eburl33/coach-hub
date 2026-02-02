@@ -216,7 +216,7 @@ export default function Scheduler({
           endAccessor="end"
           selectable="ignoreEvents"
           onSelectSlot={handleSelectSlot}
-          onSelectEvent={openUpdate}
+          onDoubleClickEvent={openUpdate}
           resizable
           onEventDrop={moveEvent}
           onEventResize={resizeEvent}

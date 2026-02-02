@@ -6,12 +6,21 @@ import { Link } from "react-router-dom";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 
+import SearchBar from "../components/SearchBar";
+
 function AllClientsPage() {
   const [clients, setClients] = useState([]);
   const [loading, setLoading] = useState(true);
   const [newClientName, setNewClientName] = useState("");
   const [newEmail, setNewEmail] = useState("");
   const [error, setError] = useState("");
+
+  const [clientSearch, setClientSearch] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredClientName = clients.filter((c) =>
+    c.name.toLowerCase().includes(searchTerm.toLowerCase()),
+  );
 
   useEffect(() => {
     const fetchClients = async () => {
@@ -63,6 +72,7 @@ function AllClientsPage() {
   return (
     <Layout>
       <h1>All Clients Page</h1>
+      <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
       <form onSubmit={addClient}>
         <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25}>
           <TextField
@@ -103,7 +113,7 @@ function AllClientsPage() {
         <p className="muted">No clients yet</p>
       ) : (
         <ul className="full-list" style={{ marginTop: 16 }}>
-          {clients.map((c) => (
+          {filteredClientName.map((c) => (
             <li key={c.client_id} className="listItem">
               <Link
                 to={`/clients/${c.client_id}`}

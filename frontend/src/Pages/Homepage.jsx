@@ -11,7 +11,8 @@ function Homepage() {
         <header className="sectionHeader">
           {/* <h2>Schedule</h2> */}
           <p className="muted scheduleHint">
-            Drag to move sessions • Click to edit • Drag on grid to create
+            Drag to move sessions • Double click to edit • Drag on grid to
+            create
           </p>
         </header>
 
@@ -19,8 +20,8 @@ function Homepage() {
           <aside className="quickAddCol">
             <div className="panel">
               <div className="panelHeader">
-                <h2>Quick Add</h2>
-                <span className="muted">Add schedule items</span>
+                <h2>Reminders</h2>
+                {/* <span className="muted">Add tasks</span> */}
               </div>
               <ToDoList />
             </div>

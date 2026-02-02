@@ -6,6 +6,8 @@ import { apiGet, apiDelete } from "../api";
 import { NavLink } from "react-router-dom";
 import IconButton from "@mui/material/IconButton";
 import AddIcon from "@mui/icons-material/Add";
+import SearchBar from "../components/SearchBar";
+import Availability from "../components/dashboard/Availability";
 
 // IMPORTANT: do NOT import Scheduler if we aren't using it
 // import Scheduler from "../components/calendar/Scheduler";
@@ -14,6 +16,13 @@ function Dashboard() {
   const [clients, setClients] = useState([]);
   const [isClientModalOpen, setIsClientModalOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+
+  const [clientSearch, setClientSearch] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredClientName = clients.filter((c) =>
+    c.name.toLowerCase().includes(searchTerm.toLowerCase()),
+  );
 
   useEffect(() => {
     const fetchClients = async () => {
@@ -55,7 +64,10 @@ function Dashboard() {
           <div className="panel">
             <div className="panelHeader">
               <h2>Clients</h2>
-
+              <SearchBar
+                searchTerm={searchTerm}
+                setSearchTerm={setSearchTerm}
+              />
               <IconButton
                 className="iconAction"
                 size="small"
@@ -75,7 +87,7 @@ function Dashboard() {
               <p className="muted">No clients yet</p>
             ) : (
               <ul className="list">
-                {clients.map((client) => (
+                {filteredClientName.map((client) => (
                   <li key={client.client_id} className="listItem">
                     <NavLink to={`/clients/${client.client_id}`}>
                       {client.name}
@@ -86,13 +98,7 @@ function Dashboard() {
             )}
           </div>
 
-          {/* Availability Placeholder */}
-          <div className="panel">
-            <div className="panelHeader">
-              <h2>Availability</h2>
-            </div>
-            <p className="muted">Availability settings coming soon</p>
-          </div>
+          <Availability />
         </aside>
 
         {/* RIGHT COLUMN */}

@@ -24,6 +24,7 @@ function NavBar() {
       sx={{
         bgcolor: "#0b1020",
         borderBottom: "1px solid rgba(255,255,255,0.08)",
+        borderRadius: "12px",
       }}
     >
       <Toolbar sx={{ maxWidth: 1100, width: "100%", mx: "auto", px: 2 }}>

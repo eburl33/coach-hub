@@ -37,7 +37,16 @@ main {
   max-height: 240px;
   overflow-y: auto;
   min-height: 0;
-
+}
+.todoList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-height: 600px;
+  overflow-y: auto;
+  min-height: 0;
 }
 
 .full-list {
@@ -49,7 +58,6 @@ main {
   max-height: 800px;
   overflow-y: auto;
   min-height: 0;
-
 }
 
 .listItem {

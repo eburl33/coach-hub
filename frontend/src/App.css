@@ -572,12 +572,12 @@ main {
 }
 
 .schedulerCard .rbc-time-view .rbc-event {
-  padding: 8px 10px !important;
+  min-height: 0 !important;
+  padding: 4px 6px !important;
   border-radius: 12px !important;
   overflow: hidden !important;
   display: flex !important;
   align-items: stretch !important;
-  min-height: 44px !important;
 }
 
 .schedulerCard .rbc-time-view .rbc-event-content {

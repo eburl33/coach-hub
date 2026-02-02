@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Layout from "../layouts/AppLayout";
 import ClientListModal from "../components/dashboard/ClientListModal";
 import ClientProgressSnapshot from "../components/dashboard/ClientProgressSnapshot";
-import { apiGet } from "../api";
+import { apiGet, apiDelete } from "../api";
 import { NavLink } from "react-router-dom";
 import IconButton from "@mui/material/IconButton";
 import AddIcon from "@mui/icons-material/Add";
@@ -30,6 +30,19 @@ function Dashboard() {
 
     fetchClients();
   }, []);
+
+  async function removeClient(clientId) {
+    const ok = window.confirm("Remove this client? This cannot be undone.");
+    if (!ok) return;
+
+    try {
+      await apiDelete(`/api/clients/${clientId}`);
+      setClients((prev) => prev.filter((c) => c.client_id !== clientId));
+    } catch (err) {
+      console.error(err);
+      alert("Failed to remove client.");
+    }
+  }
 
   return (
     <Layout>
@@ -98,6 +111,7 @@ function Dashboard() {
         onClose={() => setIsClientModalOpen(false)}
         clients={clients}
         setClients={setClients}
+        onRemoveClient={removeClient}
       />
     </Layout>
   );

@@ -2,57 +2,30 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiGet } from "../../api";
 
-export default function ClientProgressSnapshot({clients = []}) {
-  // const [clients, setClients] = useState([]);
+export default function ClientProgressSnapshot({ clients = [] }) {
   const [goals, setGoals] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // useEffect(() => {
-  //   let alive = true;
-  //   (async () => {
-  //     setLoading(true);
-  //     try {
-  //       const [clientData, goalData] = await Promise.all([
-  //         apiGet("/api/clients"),
-  //         apiGet("/api/goals"), // change if needed
-  //       ]);
-  //       if (!alive) return;
-  //       setClients(Array.isArray(clientData) ? clientData : []);
-  //       setGoals(Array.isArray(goalData) ? goalData : []);
-  //     } catch (e) {
-  //       console.error(e);
-  //       if (!alive) return;
-  //       setClients([]);
-  //       setGoals([]);
-  //     } finally {
-  //       if (alive) setLoading(false);
-  //     }
-  //   })();
-  //   return () => (alive = false);
-  // }, []);
-
-
   useEffect(() => {
-  let alive = true;
+    let alive = true;
 
-  (async () => {
-   setLoading(true);
-   try {
-    const goalData = await apiGet("/api/goals");
-    if (!alive) return;
-    setGoals(Array.isArray(goalData) ? goalData : []);
-   } catch (e) {
-    console.error(e);
-    if (!alive) return;
-    setGoals([]);
-   } finally {
-    if (alive) setLoading(false);
-   }
-  })();
+    (async () => {
+      setLoading(true);
+      try {
+        const goalData = await apiGet("/api/goals");
+        if (!alive) return;
+        setGoals(Array.isArray(goalData) ? goalData : []);
+      } catch (e) {
+        console.error(e);
+        if (!alive) return;
+        setGoals([]);
+      } finally {
+        if (alive) setLoading(false);
+      }
+    })();
 
-  return () => (alive = false);
- }, []);
-
+    return () => (alive = false);
+  }, []);
 
   const goalsByClient = useMemo(() => {
     const map = new Map();
@@ -91,7 +64,7 @@ export default function ClientProgressSnapshot({clients = []}) {
     // show those who need attention first
     computed.sort((a, b) => a.overall - b.overall);
     return computed;
-  }, [goalsByClient]);
+  }, [clients, goalsByClient]);
 
   if (loading) {
     return (

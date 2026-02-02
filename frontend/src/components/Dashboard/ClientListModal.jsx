@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { apiPost, apiDelete } from "../../api";
+import { apiPost } from "../../api";
 
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -17,6 +17,7 @@ export default function ClientListModal({
   onClose,
   clients,
   setClients,
+  onRemoveClient,
 }) {
   const [newClientName, setNewClientName] = useState("");
   const [newEmail, setNewEmail] = useState("");
@@ -39,18 +40,6 @@ export default function ClientListModal({
     } catch (err) {
       console.error(err);
       setError("Failed to add client.");
-    }
-  }
-
-  // move removeClient out of modal and put it somewhere else
-  async function removeClient(clientId) {
-    setError("");
-    try {
-      await apiDelete(`/api/clients/${clientId}`);
-      setClients((prev) => prev.filter((c) => c.client_id !== clientId));
-    } catch (err) {
-      console.error(err);
-      setError("Failed to remove client.");
     }
   }
 
@@ -132,6 +121,13 @@ export default function ClientListModal({
                 >
                   {c.email || ""}
                 </span>
+
+                <Button
+                  type="button"
+                  onClick={() => onRemoveClient(c.client_id)}
+                >
+                  Remove Client
+                </Button>
               </div>
             </li>
           ))}

@@ -7,21 +7,18 @@ import { NavLink } from "react-router-dom";
 import IconButton from "@mui/material/IconButton";
 import AddIcon from "@mui/icons-material/Add";
 import SearchBar from "../components/SearchBar";
-import Availability from "../components/Dashboard/Availability";
 
-// IMPORTANT: do NOT import Scheduler if we aren't using it
-// import Scheduler from "../components/calendar/Scheduler";
+import Availability from "../components/Dashboard/Availability";
 
 function Dashboard() {
   const [clients, setClients] = useState([]);
   const [isClientModalOpen, setIsClientModalOpen] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  const [clientSearch, setClientSearch] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
 
   const filteredClientName = clients.filter((c) =>
-    c.name.toLowerCase().includes(searchTerm.toLowerCase()),
+    (c.name || "").toLowerCase().includes((searchTerm || "").toLowerCase()),
   );
 
   useEffect(() => {
@@ -57,17 +54,19 @@ function Dashboard() {
     <Layout>
       <h1>Dashboard</h1>
 
-      <div className="dash">
-        {/* LEFT COLUMN */}
-        <aside className="dashLeft">
-          {/* Clients Panel */}
+      {/* GRID WRAPPER */}
+      <div className="dashLayout">
+        {/* LEFT TOP: Clients panel */}
+        <div className="clientsPanel">
           <div className="panel">
             <div className="panelHeader">
               <h2>Clients</h2>
+
               <SearchBar
                 searchTerm={searchTerm}
                 setSearchTerm={setSearchTerm}
               />
+
               <IconButton
                 className="iconAction"
                 size="small"
@@ -97,7 +96,15 @@ function Dashboard() {
               </ul>
             )}
           </div>
+        </div>
 
+        {/* RIGHT: Snapshot spans both rows */}
+        <div className="progressPanel">
+          <ClientProgressSnapshot clients={clients} />
+        </div>
+
+        {/* LEFT BOTTOM: Availability panel */}
+        <div className="availabilityPanelWrap">
           <div className="panel availabilityPanel">
             <div className="panelHeader availabilityHeader">
               <h2>Availability</h2>
@@ -114,21 +121,15 @@ function Dashboard() {
               </div>
             </div>
 
-            <Availability />
+            {/* wrapper prevents right-edge clipping */}
+            <div className="availabilityBody">
+              <Availability />
+            </div>
           </div>
-        </aside>
-
-        {/* RIGHT COLUMN */}
-        <section className="dashRight">
-          <ClientProgressSnapshot clients={clients} />
-
-          {/*
-            <Scheduler />
-          */}
-        </section>
+        </div>
       </div>
 
-      {/* Client List Modal */}
+      {/* MODAL OUTSIDE THE GRID */}
       <ClientListModal
         open={isClientModalOpen}
         onClose={() => setIsClientModalOpen(false)}

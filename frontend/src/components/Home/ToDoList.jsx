@@ -6,8 +6,11 @@ import Button from "@mui/material/Button";
 import Checkbox from "@mui/material/Checkbox";
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
-
+import Tooltip from "@mui/material/Tooltip";
 import CloseIcon from "@mui/icons-material/Close";
+
+const handleOpenTask = (task) => setOpenTask(task);
+const handleCloseTask = () => setOpenTask(null);
 
 function ToDoList() {
   const [tasks, setTasks] = useState([]);
@@ -156,12 +159,15 @@ function ToDoList() {
             key={task.task_id}
             className={`todoItem ${task.is_complete ? "completed" : ""}`}
           >
-            <span
-              className="todoText"
+            <Tooltip
               title={task.description ?? "(no description)"}
+              placement="top"
+              arrow
             >
-              {task.description ?? "(no description)"}
-            </span>
+              <span className="todoText">
+                {task.description ?? "(no description)"}
+              </span>
+            </Tooltip>
 
             <Checkbox
               checked={!!task.is_complete}

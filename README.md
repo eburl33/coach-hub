@@ -89,9 +89,7 @@ cd coachhub
 
 ```bash
 docker compose up -d
-docker exec -it postgres_db psql -U postgres -d coachhub
-\i data/tables.sql
-exit
+docker exec -i postgres_db psql -U postgres -d coachhub < data/tables.sql
 ```
 
 ### Backend Setup

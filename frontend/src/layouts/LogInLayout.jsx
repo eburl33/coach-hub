@@ -1,9 +1,5 @@
 function LogInLayout({ children }) {
-  return (
-    <>
-      <main>{children}</main>
-    </>
-  );
+  return <main className="loginMain">{children}</main>;
 }
 
 export default LogInLayout;

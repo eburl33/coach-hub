@@ -15,7 +15,7 @@ import CloseIcon from "@mui/icons-material/Close";
 export default function ClientListModal({
   open,
   onClose,
-  clients,
+  clients = [],
   setClients,
   onRemoveClient,
 }) {

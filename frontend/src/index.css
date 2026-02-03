@@ -55,3 +55,9 @@ a:hover {
   color: var(--muted);
   font-size: 13px;
 }
+/* ensures full viewport height */
+html,
+body,
+#root {
+  height: 100%;
+}

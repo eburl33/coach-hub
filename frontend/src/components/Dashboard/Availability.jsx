@@ -1,4 +1,4 @@
-import { useState, useRef, useMemo, useEffect } from "react";
+import React, { useState, useRef, useMemo, useEffect } from "react";
 import { fetchAvail, rangesToUnavailableGrid, replaceWeeklyAvailability } from "../../availGrid";
 
 
@@ -34,11 +34,13 @@ useEffect(() => {
         const controller = new AbortController()
         async function load() {
             try {
-                const data = await fetchAvail(trainerId)
+                const data = await fetchAvail(trainerId, { signal: controller.signal })
                 const nextGrid = rangesToUnavailableGrid(data, startHour, endHour, slotsPerHour)
                 setUnavailable(nextGrid)
             } catch (error) {
-                console.error(error);
+                if (error?.name !== "AbortError") {
+                  console.error(error);
+                }
             }
         }
         load();
@@ -73,6 +75,41 @@ const onCellDown = (dayIdx, slotIdx) => {
     if (!isMouseDown.current) return;
     toggleCell(dayIdx, slotIdx, dragValue.current);
   };
+
+  function toTimeString(totalMinutes) {
+    const hh = String(Math.floor(totalMinutes / 60)).padStart(2, "0");
+    const mm = String(totalMinutes % 60).padStart(2, "0");
+    return `${hh}:${mm}:00`
+  }
+  function gridToRanges(unavailable, startHour, endHour, slotsPerHour) {
+    const slotMinutes = 60 / slotsPerHour;
+    const ranges = []
+    for (let day = 0; day < 7; day++) {
+      let runStart = null;
+
+    for (let slot = 0; slot < totalSlots; slot++) {
+      const isAvailable = slot < totalSlots ? unavailable[day][slot] === false : false;
+
+      if (isAvailable && runStart === null) {
+        runStart = slot;
+      }
+
+      const runEnds = (!isAvailable || slot === totalSlots) && runStart !== null;
+      if (runEnds) {
+        const startMinutes = startHour * 60 + runStart * slotMinutes;
+        const endMinutes = startHour * 60 + slot * slotMinutes;
+
+        ranges.push({
+          day_of_week: day,
+          start_time: toTimeString(startMinutes),
+          end_time: toTimeString(endMinutes),
+        });
+        runStart = null;
+      }
+    }
+    }
+    return ranges;
+  }
 
   const onMouseUp = async () => {
     isMouseDown.current = false;
@@ -124,9 +161,8 @@ const onCellDown = (dayIdx, slotIdx) => {
           })}
 
           {DAYS.map((day, dayIdx) => (
-            <>
+            <React.Fragment key={`day-${dayIdx}`}>
               <div
-                key={`day-${day}`}
                 style={{
                   fontWeight: 600,
                   textAlign: "right",
@@ -155,7 +191,7 @@ const onCellDown = (dayIdx, slotIdx) => {
                   />
                 );
               })}
-            </>
+            </React.Fragment>
           ))}
         </div>
       </div>

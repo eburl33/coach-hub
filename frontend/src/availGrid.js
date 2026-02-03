@@ -6,7 +6,8 @@ export async function fetchAvail(trainerId, { signal } = {}) {
 }
 
 export async function replaceWeeklyAvailability(trainerId, ranges) {
-    return apiPut
+    return apiPut(`/api/trainers/${trainerId}/availabilities`, { ranges });
+
 }
 
 function parseTimeToMinutes(t) {

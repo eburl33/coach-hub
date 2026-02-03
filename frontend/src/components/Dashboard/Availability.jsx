@@ -1,4 +1,6 @@
-import { useState, useRef,useMemo } from "react";
+import { useState, useRef, useMemo, useEffect } from "react";
+import { fetchAvail, rangesToUnavailableGrid } from "../../availGrid";
+
 
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -22,10 +24,26 @@ export default function Availability({
   endHour = 21,
   slotsPerHour = 1
 }) {
+  const trainerId = 1;
   const totalSlots = (endHour - startHour) * slotsPerHour
   const [unavailable, setUnavailable] = useState(() =>
   buildEmptyGrid(7, totalSlots)
 );
+
+useEffect(() => {
+        const controller = new AbortController()
+        async function load() {
+            try {
+                const data = await fetchAvail(trainerId)
+                const nextGrid = rangesToUnavailableGrid(data, startHour, endHour, slotsPerHour)
+                setUnavailable(nextGrid)
+            } catch (error) {
+                console.error(error);
+            }
+        }
+        load();
+        return () => controller.abort();
+    }, [trainerId, startHour, endHour, slotsPerHour]);
 
 const isMouseDown = useRef(false);
 const dragValue = useRef(null);

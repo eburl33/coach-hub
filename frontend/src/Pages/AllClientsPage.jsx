@@ -205,8 +205,6 @@ function AllClientsPage() {
           }}
         >
           {filteredClientName.map((c) => {
-            const initial = (c.name || "?")[0].toUpperCase();
-
             return (
               <Card
                 key={c.client_id}

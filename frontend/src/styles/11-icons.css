@@ -1,0 +1,13 @@
+/*ICON ACTION*/
+.iconAction {
+  border: 1px solid rgba(16, 24, 40, 0.2);
+  border-radius: 10px;
+  padding: 6px;
+  color: var(--muted);
+}
+
+.iconAction:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}

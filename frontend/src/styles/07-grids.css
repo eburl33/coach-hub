@@ -1,0 +1,82 @@
+/* HOME GRID + CLIENT GRID*/
+/* Home page generic grid (can be used elsewhere if needed) */
+.homeGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .homeGrid {
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+  }
+}
+
+/* Client page layout */
+.clientGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.clientGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 18px;
+  align-items: start;
+}
+
+/* Goals takes the full left column */
+.clientGrid > :first-child {
+  grid-row: span 2;
+}
+
+@media (min-width: 900px) {
+  .clientGrid {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .clientGrid > section:nth-child(2),
+  .clientGrid > section:nth-child(3) {
+    grid-column: 2;
+  }
+
+  .clientGrid > section:nth-child(1) {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+}
+
+.clientGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr auto; /* top row stretches, bottom hugs Notes */
+  gap: 16px;
+
+  height: min(70vh, 720px); /* gives grid “room” to push Notes down */
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* Goals = left column, spans both rows */
+.clientGrid > :nth-child(1) {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-height: 0;
+}
+
+/* Workouts = top-right */
+.clientGrid > :nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 0;
+}
+
+/* Notes = bottom-right */
+.clientGrid > :nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end; /* ensures it sits at the bottom of the grid area */
+}

@@ -1,0 +1,76 @@
+/* LISTS (NON-MUI)*/
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.goalList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-height: 720px;
+  /* overflow-y: auto; */
+  /* min-height: 720px; */
+}
+
+.todoList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-height: 600px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.full-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-height: 800px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.listItem {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(16, 24, 40, 0.1);
+  background: #fafbff;
+}
+
+.listItem:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.listItem {
+  background: #f9fafb;
+  border: 1px solid rgba(16, 24, 40, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.listItem:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(16, 24, 40, 0.08);
+}
+
+.listItem a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}

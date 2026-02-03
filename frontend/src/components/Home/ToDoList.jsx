@@ -68,7 +68,7 @@ function ToDoList() {
         throw new Error("Failed to create task");
       }
       const createdTask = await response.json();
-      setTasks((tasks) => [...tasks, createdTask]);
+      setTasks((tasks) => [createdTask, ...tasks]);
       setNewTask("");
     } catch (error) {
       console.error(error);

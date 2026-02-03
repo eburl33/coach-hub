@@ -38,6 +38,18 @@ main {
   overflow-y: auto;
   min-height: 0;
 }
+
+.goalList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-height: 720px;
+  /* overflow-y: auto; */
+  /* min-height: 720px; */
+}
+
 .todoList {
   margin: 0;
   padding: 0;
@@ -854,22 +866,22 @@ main {
 }
 /* Make the goals panel taller */
 .clientGoalsPanel {
-  min-height: 520px; /* enough for 3 goal cards + header */
+  min-height: 720px; /* enough for 3 goal cards + header */
 }
 
 /* Only this inner area scrolls */
 .clientGoalsPanel .goalsScroll {
-  max-height: 460px; /* controls how many cards show before scroll */
+  max-height: 720px; /* controls how many cards show before scroll */
   overflow-y: auto;
   padding: 10px 12px;
-  min-height: 560px;
+  min-height: 720px;
 }
 .clientGoalsPanel {
   display: flex;
   flex-direction: column;
 
   /* Add enough height to show ~3 goals before scrolling */
-  min-height: 560px;
+  min-height: 720px;
 }
 
 /* Only the goals list area scrolls, header stays visible */

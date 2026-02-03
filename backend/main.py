@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException, Query
 from datetime import date, datetime, timedelta
 from fastapi.middleware.cors import CORSMiddleware
+from typing import Optional
 import db
 from schemas import (
     ClientOut,
@@ -25,6 +26,7 @@ from schemas import (
     AvailabilityOut,
     CreateAvailability,
     UpdateAvailability,
+    WeeklyAvailabilityIn,
 )
 
 app = FastAPI()
@@ -105,8 +107,10 @@ def get_appointments_by_date_range(
 
 # get all availabilities
 @app.get("/api/availabilities")
-def get_all_availabilities_endpoint() -> list[AvailabilityOut]:
-    return db.get_all_availabilities()
+def get_all_availabilities_endpoint(
+    trainer_id: Optional[int] = None,
+) -> list[AvailabilityOut]:
+    return db.get_all_availabilities(trainer_id=trainer_id)
 
 
 # get client
@@ -299,7 +303,9 @@ def update_appointment_endpoint(
     appointment_id: int, payload: UpdateAppointment
 ) -> AppointmentOut:
     try:
-        updated = db.update_appointment(appointment_id=appointment_id, update_appointment=payload)
+        updated = db.update_appointment(
+            appointment_id=appointment_id, update_appointment=payload
+        )
     except ValueError:
         raise HTTPException(status_code=400, detail="End time must be after start time")
     if not updated:
@@ -318,6 +324,14 @@ def update_availability_endpoint(
     if not updated:
         raise HTTPException(status_code=404, detail="availabilty not found")
     return updated
+
+
+# update availability by week
+@app.put("/api/trainers/{trainer_id}/availabilities")
+def replace_weekly_availability_endpoint(
+    trainer_id: int, payload: WeeklyAvailabilityIn
+) -> list[AvailabilityOut]:
+    return db.replace_weekly_availability(trainer_id=trainer_id, ranges=payload.ranges)
 
 
 # get all tasks

@@ -148,7 +148,17 @@ class CreateAvailability(BaseModel):
 
 
 class UpdateAvailability(BaseModel):
-    trainer_id: int | None = 1
+    trainer_id: int | None = None
     day_of_week: int | None = None
     start_time: time | None = None
     end_time: time | None = None
+
+
+class AvailabilityRangeIn(BaseModel):
+    day_of_week: int
+    start_time: time
+    end_time: time
+
+
+class WeeklyAvailabilityIn(BaseModel):
+    ranges: list[AvailabilityRangeIn]

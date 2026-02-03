@@ -1,4 +1,4 @@
-import "./App.css";
+import "./styles/app.css";
 import { Route, Routes, useLocation } from "react-router-dom";
 
 import BackgroundLayout from "./layouts/BackgroundLayout";

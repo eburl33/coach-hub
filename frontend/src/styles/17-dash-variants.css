@@ -1,0 +1,71 @@
+/*DASH LAYOUT VARIANTS*/
+.dashLayout {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr; /* left vs right width */
+  grid-template-rows: auto auto; /* row 1 = clients, row 2 = availability */
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* place items */
+.clientsPanel {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.availabilityPanel {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* snapshot spans both rows so its top aligns with clients
+   and its bottom aligns with availability */
+.clientProgressSnapshot {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+/* Prevents layout breaks */
+.schedulerCard,
+.calendarCol {
+  min-width: 0;
+}
+
+.dashLayout {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* placement */
+.clientsPanel {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.availabilityPanelWrap {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+}
+
+.progressPanel {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 0;
+}
+
+/* Makes the existing .panel stretch inside the grid cell */
+.progressPanel > .panel {
+  height: 100%;
+}
+
+/* This makes it fill the full grid height */
+.clientsPanel,
+.availabilityPanelWrap,
+.progressPanel {
+  min-width: 0;
+}

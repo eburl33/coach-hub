@@ -1,0 +1,38 @@
+/* BACKGROUND / SURFACE WRAP */
+.bgWrap {
+  min-height: 100vh;
+  position: relative;
+  background-image: url("../assets/coachhub-hero.jpg");
+  background-size: cover;
+  background-position: center left;
+  background-repeat: no-repeat;
+}
+
+.bgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.7),
+    rgba(0, 0, 0, 0.3),
+    rgba(0, 0, 0, 0.15)
+  );
+}
+
+.bgContent {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 40px;
+}
+
+.surfaceCard {
+  max-width: 1100px;
+
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}

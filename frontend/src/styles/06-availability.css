@@ -1,0 +1,138 @@
+/* AVAILABILITY PANEL*/
+.availabilityPanel {
+  padding-bottom: 8px;
+}
+
+/* Prevents overflow */
+.availabilityPanel * {
+  min-width: 0;
+}
+
+.availabilityHeader {
+  justify-content: space-between;
+}
+
+.availabilityLegend {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.legendBox {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+
+/* Matches schedule colors */
+.legendBox.unavailable {
+  background: rgba(249, 115, 22, 0.85); /* burnt orange */
+}
+
+.legendBox.available {
+  background: #e5e7eb; /* light gray */
+}
+
+.availabilityPanel {
+  min-width: 0;
+}
+
+.availabilityBody {
+  min-width: 0;
+}
+
+.availabilityBody {
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-width: 0;
+  padding-bottom: 6px;
+}
+
+.availabilityHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.availabilityLegend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* defaults (desktop) */
+.availabilityPanel .slotGrid {
+  --cell: 18px; /* square size */
+  --gap: 6px; /* spacing */
+  --font: 12px;
+}
+
+/* tablet */
+@media (max-width: 1100px) {
+  .availabilityPanel .slotGrid {
+    --cell: 16px;
+    --gap: 5px;
+    --font: 11px;
+  }
+}
+
+/* smaller */
+@media (max-width: 900px) {
+  .availabilityPanel .slotGrid {
+    --cell: 14px;
+    --gap: 4px;
+    --font: 10px;
+  }
+}
+
+.availabilityPanel .slotGrid {
+  display: grid;
+  gap: var(--gap);
+  font-size: var(--font);
+}
+
+.availabilityPanel .slotCell {
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 4px;
+}
+
+.availabilityPanel .hourHeader {
+  font-size: var(--font);
+  white-space: nowrap;
+}
+
+.availabilityPanel .dayLabel {
+  width: 44px; /* tighten day label column */
+  font-size: var(--font);
+  white-space: nowrap;
+}
+
+.availabilityPanel {
+  zoom: 0.92;
+}
+
+.availabilityBody {
+  overflow-x: hidden; /* no bottom scrollbar */
+}
+
+.availabilityPanel {
+  display: flex;
+  flex-direction: column;
+}
+
+.availabilityBody {
+  flex: 1;
+  overflow: hidden; /* no scrollbar */
+}

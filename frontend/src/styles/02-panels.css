@@ -1,0 +1,57 @@
+/*PANELS / CARDS (NON-MUI)*/
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.panelHeader h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+/* --- Panel (card) base --- */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* Make panel header consistent */
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panelHeader h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Make header items (Search + Add button) align */
+.panelHeader .iconAction {
+  margin-left: auto;
+}
+
+.panelHeader .searchBar,
+.panelHeader input[type="search"],
+.panelHeader input {
+  width: 100%;
+  max-width: 240px;
+}

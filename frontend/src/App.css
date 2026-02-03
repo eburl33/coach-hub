@@ -1,11 +1,15 @@
-/* App container */
+/* =========================
+   APP CONTAINER
+   ========================= */
 main {
   max-width: 1100px;
   margin: 0 auto;
   padding: 22px;
 }
 
-/* Panels / cards (non-MUI) */
+/* =========================
+   PANELS / CARDS (NON-MUI)
+   ========================= */
 .panel {
   background: var(--card);
   border: 1px solid var(--border);
@@ -27,7 +31,45 @@ main {
   margin: 0;
 }
 
-/* Lists (non-MUI) */
+/* --- Panel (card) base --- */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* Make panel header consistent */
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panelHeader h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Make header items (Search + Add button) align */
+.panelHeader .iconAction {
+  margin-left: auto;
+}
+
+.panelHeader .searchBar,
+.panelHeader input[type="search"],
+.panelHeader input {
+  width: 100%;
+  max-width: 240px;
+}
+
+/* =========================
+   LISTS (NON-MUI)
+   ========================= */
 .list {
   margin: 0;
   padding: 0;
@@ -38,6 +80,18 @@ main {
   overflow-y: auto;
   min-height: 0;
 }
+
+.goalList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-height: 720px;
+  /* overflow-y: auto; */
+  /* min-height: 720px; */
+}
+
 .todoList {
   margin: 0;
   padding: 0;
@@ -71,7 +125,30 @@ main {
   background: rgba(0, 0, 0, 0.03);
 }
 
-/* Goal rows (Client Progress) */
+.listItem {
+  background: #f9fafb;
+  border: 1px solid rgba(16, 24, 40, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.listItem:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(16, 24, 40, 0.08);
+}
+
+.listItem a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* =========================
+   CLIENT PROGRESS: GOALS
+   ========================= */
 .goalRow {
   padding: 12px;
   border-radius: 12px;
@@ -129,7 +206,9 @@ main {
   font-size: 13px;
 }
 
-/* --- Dashboard Layout --- */
+/* =========================
+   DASHBOARD LAYOUT
+   ========================= */
 .dash {
   display: grid;
   grid-template-columns: 360px 1fr;
@@ -165,64 +244,16 @@ main {
   min-width: 0;
 }
 
-/* --- Panel (card) base --- */
-.panel {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
+/* Responsive dash */
+@media (max-width: 860px) {
+  .dash {
+    grid-template-columns: 1fr;
+  }
 }
 
-/* Make panel header consistent */
-.panelHeader {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border);
-}
-
-.panelHeader h2 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-/* Make header items (Search + Add button) align */
-.panelHeader .iconAction {
-  margin-left: auto;
-}
-
-.panelHeader .searchBar,
-.panelHeader input[type="search"],
-.panelHeader input {
-  width: 100%;
-  max-width: 240px;
-}
-
-.listItem {
-  background: #f9fafb;
-  border: 1px solid rgba(16, 24, 40, 0.08);
-  border-radius: 12px;
-  padding: 10px 12px;
-  transition:
-    transform 120ms ease,
-    box-shadow 120ms ease;
-}
-
-.listItem:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(16, 24, 40, 0.08);
-}
-
-.listItem a {
-  color: var(--text);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-/* --- Availability panel --- */
+/* =========================
+   AVAILABILITY PANEL
+   ========================= */
 .availabilityPanel {
   padding-bottom: 8px;
 }
@@ -231,6 +262,7 @@ main {
 .availabilityPanel * {
   min-width: 0;
 }
+
 .availabilityHeader {
   justify-content: space-between;
 }
@@ -265,6 +297,104 @@ main {
   background: #e5e7eb; /* light gray */
 }
 
+.availabilityPanel {
+  min-width: 0;
+}
+
+.availabilityBody {
+  min-width: 0;
+}
+
+.availabilityBody {
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-width: 0;
+  padding-bottom: 6px;
+}
+
+.availabilityHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.availabilityLegend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* defaults (desktop) */
+.availabilityPanel .slotGrid {
+  --cell: 18px; /* square size */
+  --gap: 6px; /* spacing */
+  --font: 12px;
+}
+
+/* tablet */
+@media (max-width: 1100px) {
+  .availabilityPanel .slotGrid {
+    --cell: 16px;
+    --gap: 5px;
+    --font: 11px;
+  }
+}
+
+/* smaller */
+@media (max-width: 900px) {
+  .availabilityPanel .slotGrid {
+    --cell: 14px;
+    --gap: 4px;
+    --font: 10px;
+  }
+}
+
+.availabilityPanel .slotGrid {
+  display: grid;
+  gap: var(--gap);
+  font-size: var(--font);
+}
+
+.availabilityPanel .slotCell {
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 4px;
+}
+
+.availabilityPanel .hourHeader {
+  font-size: var(--font);
+  white-space: nowrap;
+}
+
+.availabilityPanel .dayLabel {
+  width: 44px; /* tighten day label column */
+  font-size: var(--font);
+  white-space: nowrap;
+}
+
+.availabilityPanel {
+  zoom: 0.92;
+}
+
+.availabilityBody {
+  overflow-x: hidden; /* no bottom scrollbar */
+}
+
+.availabilityPanel {
+  display: flex;
+  flex-direction: column;
+}
+
+.availabilityBody {
+  flex: 1;
+  overflow: hidden; /* no scrollbar */
+}
+
+/* =========================
+   HOME GRID + CLIENT GRID
+   ========================= */
 /* Home page generic grid (can be used elsewhere if needed) */
 .homeGrid {
   display: grid;
@@ -285,6 +415,7 @@ main {
   gap: 16px;
   grid-template-columns: 1fr;
 }
+
 .clientGrid {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -314,14 +445,41 @@ main {
   }
 }
 
-/* Responsive dash */
-@media (max-width: 860px) {
-  .dash {
-    grid-template-columns: 1fr;
-  }
+.clientGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr auto; /* top row stretches, bottom hugs Notes */
+  gap: 16px;
+
+  height: min(70vh, 720px); /* gives grid “room” to push Notes down */
+  align-items: stretch;
+  min-width: 0;
 }
 
-/* Calendar grid (old mock) */
+/* Goals = left column, spans both rows */
+.clientGrid > :nth-child(1) {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-height: 0;
+}
+
+/* Workouts = top-right */
+.clientGrid > :nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 0;
+}
+
+/* Notes = bottom-right */
+.clientGrid > :nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end; /* ensures it sits at the bottom of the grid area */
+}
+
+/* =========================
+   CALENDAR GRID (CUSTOM)
+   ========================= */
 .calendarGrid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -359,7 +517,9 @@ main {
   border-radius: 50%;
 }
 
-/* ToDo / tasks (non-MUI) */
+/* =========================
+   TODO / TASKS
+   ========================= */
 .todoList,
 .taskList {
   list-style: none;
@@ -382,7 +542,10 @@ main {
 
 .todoText {
   min-width: 0;
-  overflow: hidden;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
 }
 
 .todoItem.completed .todoText {
@@ -430,7 +593,40 @@ main {
   line-height: 1.3;
 }
 
-/* Notes */
+.todoText {
+  min-width: 0;
+}
+
+.todoList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch; /* width only */
+}
+
+.todoItem {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  background: #fff;
+
+  height: auto; /* prevents stretch */
+}
+
+.todoList:empty::after {
+  content: "No reminders yet";
+  color: #9aa0a6;
+  font-size: 0.9rem;
+  padding: 12px;
+}
+
+/* =========================
+   NOTES
+   ========================= */
 .notesArea {
   width: 100%;
   min-height: 220px;
@@ -448,6 +644,9 @@ main {
   border-color: rgba(245, 124, 42, 0.5);
 }
 
+/* =========================
+   ICON ACTION
+   ========================= */
 .iconAction {
   border: 1px solid rgba(16, 24, 40, 0.2);
   border-radius: 10px;
@@ -461,7 +660,9 @@ main {
   border-color: var(--accent-border);
 }
 
-/* Background layout */
+/* =========================
+   BACKGROUND / SURFACE WRAP
+   ========================= */
 .bgWrap {
   min-height: 100vh;
   position: relative;
@@ -491,6 +692,7 @@ main {
 
 .surfaceCard {
   max-width: 1100px;
+
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(12px);
@@ -499,7 +701,9 @@ main {
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
-/* Home: Quick Add + Schedule (2-column) */
+/* =========================
+   HOME: QUICK ADD + SCHEDULE
+   ========================= */
 .scheduleSection {
   margin-top: 12px;
 }
@@ -546,7 +750,163 @@ main {
   }
 }
 
-/* Scheduler card (React Big Calendar) */
+.scheduleLayout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.quickAddCol .panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.quickAddCol .panelBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.scheduleLayout {
+  align-items: stretch;
+}
+
+.calendarCol {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+}
+
+.calendarCol > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.calendarCol .rbc-calendar {
+  height: 100% !important;
+}
+
+/* Reminders panel matches calendar height */
+.quickAddCol .panel {
+  height: min(70vh, 720px); /* match whatever your calendar uses */
+  display: flex;
+  flex-direction: column;
+}
+
+.quickAddCol .panelBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.quickAddCol .panel {
+  overflow: hidden; /* ⛔ kill outer scrollbar */
+}
+
+.quickAddCol .panelBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto; /* ✅ single scrollbar lives here */
+}
+
+.quickAddCol .panel {
+  overflow: hidden !important; /* kills scrollbar on the panel */
+  height: min(70vh, 720px); /* whatever you're matching to calendar */
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.quickAddCol .panelBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto !important; /* the ONLY scrollbar */
+  overflow-x: hidden !important; /* prevents sideways scrollbar */
+}
+
+.todoList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todoItem {
+  min-width: 0;
+}
+
+.todoText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quickAddCol .panel {
+  overflow: hidden !important;
+  height: min(70vh, 720px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.quickAddCol .panelBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.todoList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todoItem,
+.todoText {
+  min-width: 0;
+}
+
+.todoText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quickAddCol .panel {
+  height: min(70vh, 720px); /* match calendar card height */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* IMPORTANT: outer panel does NOT scroll */
+  min-height: 0;
+}
+
+.quickAddCol .panelBody {
+  overflow: hidden !important; /* kills scrollbar #1 */
+  min-height: 0;
+}
+
+.quickAddCol .todoList {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto !important; /* scrollbar #2 (the only one left) */
+  overflow-x: hidden !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.quickAddCol .panelBody {
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================
+   SCHEDULER CARD (RBC)
+   ========================= */
 .schedulerCard {
   width: 100%;
   min-width: 0;
@@ -772,11 +1132,13 @@ main {
   padding: 10px 12px;
 }
 
-/* Client progress snapshot */
+/* =========================
+   PROGRESS SNAPSHOT
+   ========================= */
 .snapshotList {
   display: grid;
   gap: 10px;
-  max-height: 400px;
+  max-height: 520px;
   overflow-y: auto;
   min-height: 0;
 }
@@ -852,24 +1214,29 @@ main {
     justify-items: start;
   }
 }
+
+/* =========================
+   CLIENT GOALS PANEL SCROLL
+   ========================= */
 /* Make the goals panel taller */
 .clientGoalsPanel {
-  min-height: 520px; /* enough for 3 goal cards + header */
+  min-height: 720px; /* enough for 3 goal cards + header */
 }
 
 /* Only this inner area scrolls */
 .clientGoalsPanel .goalsScroll {
-  max-height: 460px; /* controls how many cards show before scroll */
+  max-height: 720px; /* controls how many cards show before scroll */
   overflow-y: auto;
   padding: 10px 12px;
-  min-height: 560px;
+  min-height: 720px;
 }
+
 .clientGoalsPanel {
   display: flex;
   flex-direction: column;
 
   /* Add enough height to show ~3 goals before scrolling */
-  min-height: 560px;
+  min-height: 720px;
 }
 
 /* Only the goals list area scrolls, header stays visible */
@@ -894,8 +1261,243 @@ main {
   padding: 0;
 }
 
+/* =========================
+   DASH LAYOUT VARIANTS
+   ========================= */
+.dashLayout {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr; /* left vs right width */
+  grid-template-rows: auto auto; /* row 1 = clients, row 2 = availability */
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* place items */
+.clientsPanel {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.availabilityPanel {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* snapshot spans both rows so its top aligns with clients
+   and its bottom aligns with availability */
+.clientProgressSnapshot {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
 /* Prevent layout breaks */
 .schedulerCard,
 .calendarCol {
   min-width: 0;
+}
+
+.dashLayout {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* placement */
+.clientsPanel {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.availabilityPanelWrap {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+}
+
+.progressPanel {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 0;
+}
+
+/* Makes the existing .panel stretch inside the grid cell */
+.progressPanel > .panel {
+  height: 100%;
+}
+
+/* This makes it fill the full grid height */
+.clientsPanel,
+.availabilityPanelWrap,
+.progressPanel {
+  min-width: 0;
+}
+
+/* =========================
+   LOGIN BRANDING + AUTH
+   ========================= */
+.loginBrand {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.loginBrandTitle {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.loginBrandTagline {
+  margin-top: 4px;
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* page has the background image */
+.authBg {
+  position: relative;
+  min-height: 100vh;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* dark overlay that helps legibility */
+.authBg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgba(0, 0, 0, 0.35),
+    rgba(0, 0, 0, 0.65)
+  );
+  pointer-events: none;
+}
+
+/* make sure the card is above the overlay */
+.authCard {
+  position: relative;
+  z-index: 1;
+}
+
+.authBg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0)
+  );
+  pointer-events: none;
+}
+
+.authBg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0)
+  );
+  pointer-events: none;
+}
+
+/* stays in the same place on the screen */
+.brandLock {
+  position: fixed;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+}
+
+/* the “always readable” backing */
+.brandBadge {
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* text styling */
+.brandTitle {
+  color: #fff;
+  letter-spacing: 0.18em;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.brandTag {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================
+   APP FLOW / HEIGHT HELPERS
+   ========================= */
+.appLayout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.appContent {
+  flex: 1; /* fills remaining height */
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pageFrame {
+  flex: 1;
+  min-height: min(80vh, 820px); /* consistent visual height */
+  display: flex;
+  flex-direction: column;
+}
+
+.dashLeft {
+  align-self: stretch;
+  min-height: 100%;
+}
+
+.availabilityPanel {
+  min-height: fit-content;
+}
+
+.appShell {
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+.appCard {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
 }

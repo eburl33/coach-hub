@@ -1,6 +1,7 @@
 from datetime import datetime, time
-from sqlalchemy import create_engine, select, func, CheckConstraint
+from sqlalchemy import create_engine, delete, select, func, CheckConstraint
 from sqlalchemy.orm import sessionmaker, DeclarativeBase, Mapped, mapped_column
+from typing import Optional
 from schemas import (
     ClientOut,
     TrainerOut,
@@ -24,6 +25,7 @@ from schemas import (
     AvailabilityOut,
     CreateAvailability,
     UpdateAvailability,
+    AvailabilityRangeIn,
 )
 
 DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5432/coachhub"
@@ -235,22 +237,24 @@ def get_appointments_by_date_range(
         ]
 
 
-def get_all_availabilities() -> list[AvailabilityOut]:
+def get_all_availabilities(trainer_id: Optional[int] = None) -> list[AvailabilityOut]:
     with SessionLocal() as db:
         stmt = select(DBAvailability)
-        db_availabilities = db.scalars(stmt).all()
-        availabilities = []
-        for db_availability in db_availabilities:
-            availabilities.append(
-                AvailabilityOut(
-                    availability_id=db_availability.availability_id,
-                    trainer_id=db_availability.trainer_id,
-                    day_of_week=db_availability.day_of_week,
-                    start_time=db_availability.start_time,
-                    end_time=db_availability.end_time,
-                )
+        if trainer_id is not None:
+            stmt = stmt.where(DBAvailability.trainer_id == trainer_id)
+
+        stmt = stmt.order_by(DBAvailability.day_of_week, DBAvailability.start_time)
+        rows = db.scalars(stmt).all()
+        return [
+            AvailabilityOut(
+                availability_id=r.availability_id,
+                trainer_id=r.trainer_id,
+                day_of_week=r.day_of_week,
+                start_time=r.start_time,
+                end_time=r.end_time,
             )
-        return availabilities
+            for r in rows
+        ]
 
 
 def get_client(client_id: int) -> ClientOut | None:
@@ -661,6 +665,38 @@ def update_availability(
             start_time=db_availability.start_time,
             end_time=db_availability.end_time,
         )
+
+
+def replace_weekly_availability(
+    trainer_id: int, ranges: list[AvailabilityRangeIn]
+) -> list[AvailabilityOut]:
+    with SessionLocal() as db:
+        db.execute(
+            delete(DBAvailability).where(DBAvailability.trainer_id == trainer_id)
+        )
+        new_rows: list[DBAvailability] = []
+        for r in ranges:
+            row = DBAvailability(
+                trainer_id=trainer_id,
+                day_of_week=r.day_of_week,
+                start_time=r.start_time,
+                end_time=r.end_time,
+            )
+            db.add(row)
+            new_rows.append(row)
+        db.commit()
+        for row in new_rows:
+            db.refresh(row)
+        return [
+            AvailabilityOut(
+                availability_id=row.availability_id,
+                trainer_id=row.trainer_id,
+                day_of_week=row.day_of_week,
+                start_time=row.start_time,
+                end_time=row.end_time,
+            )
+            for row in new_rows
+        ]
 
 
 def get_all_tasks() -> list[TaskOut]:

@@ -1,7 +1,12 @@
 export const BASE_URL = "http://localhost:8000";
 
-export async function apiGet(path) {
-  const res = await fetch(`${BASE_URL}${path}`);
+export async function apiGet(path, options = {}) {
+  const res = await fetch(`${BASE_URL}${path}`, {
+    method: "GET",
+    headers: { Accept: "application/json" },
+    credentials: "include",
+    ...options,
+  });
   if (!res.ok) throw new Error(await res.text());
   return res.json();
 }

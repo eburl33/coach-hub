@@ -55,7 +55,7 @@ export default function ClientProgressList({
         {goals.length === 0 ? (
           <p className="muted">No goals yet.</p>
         ) : (
-          <ul className="list">
+          <ul className="goalList">
             {goals.map((g) => {
               const percent = GoalPercent(g);
               return (

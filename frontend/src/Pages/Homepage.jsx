@@ -21,9 +21,12 @@ function Homepage() {
             <div className="panel">
               <div className="panelHeader">
                 <h2>Reminders</h2>
-                {/* <span className="muted">Add tasks</span> */}
               </div>
-              <ToDoList />
+
+              {/* THIS is the only thing you're adding */}
+              <div className="panelBody">
+                <ToDoList />
+              </div>
             </div>
           </aside>
 

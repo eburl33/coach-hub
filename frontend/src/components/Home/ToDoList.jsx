@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BASE_URL } from "../../api";
+import { BASE_URL, apiPatch } from "../../api";
 
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
@@ -9,12 +9,11 @@ import Stack from "@mui/material/Stack";
 import Tooltip from "@mui/material/Tooltip";
 import CloseIcon from "@mui/icons-material/Close";
 
-const handleOpenTask = (task) => setOpenTask(task);
-const handleCloseTask = () => setOpenTask(null);
-
 function ToDoList() {
   const [tasks, setTasks] = useState([]);
   const [newTask, setNewTask] = useState("");
+  const [editId, setEditId] = useState(null);
+  const [editText, setEditText] = useState("");
 
   useEffect(() => {
     const fetchTasks = async () => {
@@ -32,6 +31,22 @@ function ToDoList() {
     };
     fetchTasks();
   }, []);
+
+  async function saveEdit(taskId) {
+    if (!editText) {
+      deleteTask(taskId);
+      setEditId(null);
+      setEditText("");
+      return;
+    }
+    const updated = await apiPatch(`/api/tasks/${taskId}`, {
+      description: editText,
+    });
+
+    setTasks((tasks) => tasks.map((t) => (t.task_id === taskId ? updated : t)));
+    setEditId(null);
+    setEditText("");
+  }
 
   function handleInputChange(e) {
     setNewTask(e.target.value);
@@ -65,45 +80,13 @@ function ToDoList() {
     addTask();
   }
 
-  async function ToggleComplete(task) {
+  async function toggleComplete(task) {
     const taskId = task.task_id;
-    const nextIsComplete = !task.is_complete;
+    const updated = await apiPatch(`/api/tasks/${taskId}`, {
+      is_complete: !task.is_complete,
+    });
 
-    // UI update
-    setTasks((tasks) =>
-      tasks.map((t) =>
-        t.task_id === taskId ? { ...t, is_complete: nextIsComplete } : t,
-      ),
-    );
-
-    try {
-      const response = await fetch(`${BASE_URL}/api/tasks/${taskId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          description: task.description,
-          is_complete: nextIsComplete,
-        }),
-      });
-
-      if (!response.ok) {
-        const text = await response.text();
-        throw new Error(text || "update failed");
-      }
-
-      const updatedTask = await response.json();
-      setTasks((tasks) =>
-        tasks.map((t) => (t.task_id === taskId ? updatedTask : t)),
-      );
-    } catch (error) {
-      console.error(error);
-
-      setTasks((tasks) =>
-        tasks.map((t) =>
-          t.task_id === taskId ? { ...t, is_complete: task.is_complete } : t,
-        ),
-      );
-    }
+    setTasks((tasks) => tasks.map((t) => (t.task_id === taskId ? updated : t)));
   }
 
   async function deleteTask(taskId) {
@@ -159,21 +142,40 @@ function ToDoList() {
             key={task.task_id}
             className={`todoItem ${task.is_complete ? "completed" : ""}`}
           >
-            <Tooltip
-              title={task.description ?? "(no description)"}
-              placement="top"
-              arrow
-            >
-              <span className="todoText">
-                {task.description ?? "(no description)"}
-              </span>
-            </Tooltip>
+            {editId === task.task_id ? (
+              <TextField
+                size="small"
+                value={editText}
+                autoFocus
+                onChange={(e) => setEditText(e.target.value)}
+                onBlur={() => saveEdit(task.task_id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") saveEdit(task.task_id);
+                }}
+                sx={{ flex: 1 }}
+              />
+            ) : (
+              <Tooltip
+                title={task.description || "(no description)"}
+                placement="top"
+                arrow
+              >
+                <span
+                  className="todoText"
+                  onDoubleClick={() => {
+                    setEditId(task.task_id);
+                    setEditText(task.description ?? "");
+                  }}
+                >
+                  {task.description || "no task"}
+                </span>
+              </Tooltip>
+            )}
 
             <Checkbox
               checked={!!task.is_complete}
-              onChange={() => ToggleComplete(task)}
+              onChange={() => toggleComplete(task)}
               size="small"
-              inputProps={{ "aria-label": "Toggle complete" }}
               sx={{ padding: 0.5 }}
             />
 

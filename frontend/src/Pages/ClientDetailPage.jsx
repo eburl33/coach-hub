@@ -135,6 +135,8 @@ function ClientDetailPage() {
                 sx={{
                   width: 125,
                   height: 125,
+                  border: "3px solid rgba(255,255,255,0.95)",
+                  boxShadow: "0 10px 18px rgba(16,24,40,0.18)",
                 }}
                 src={`https://robohash.org/${encodeURIComponent(client.name)}.png`}
               />

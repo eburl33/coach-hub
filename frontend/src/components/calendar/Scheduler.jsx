@@ -8,6 +8,7 @@ import "react-big-calendar/lib/css/react-big-calendar.css";
 import { apiGet, apiPatch } from "../../api";
 import SchedulerUpdateModal from "./SchedulerUpdateModal";
 import SchedulerCreateModal from "./SchedulerCreateModal";
+import { CLIENT_COLORS } from "../../clientColors";
 
 const localizer = momentLocalizer(moment);
 const DnDCalendar = withDragAndDrop(Calendar);
@@ -18,25 +19,8 @@ minTime.setHours(7, 0, 0, 0);
 const maxTime = new Date();
 maxTime.setHours(21, 0, 0, 0);
 
-const CLIENT_COLORS = [
-  "#2563EB",
-  "#1D4ED8",
-  "#15803D",
-  "#A16207",
-  "#EA580C",
-  "#F97316",
-  "#C2410C",
-  "#DC2626",
-  "#B91C1C",
-  "#DB2777",
-  "#A21CAF",
-  "#7C3AED",
-  "#6D28D9",
-  "#4B5563",
-  "#334155",
-];
 
-function colorForClient(clientId) {
+export function colorForClient(clientId) {
   return CLIENT_COLORS[Math.abs(Number(clientId) || 0) % CLIENT_COLORS.length];
 }
 

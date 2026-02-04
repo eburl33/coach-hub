@@ -15,44 +15,39 @@ export default function ClientNotes({ notes, handleChange, updateText }) {
     <section className="panel">
       <div className="panelHeader">
         <h2>Notes</h2>
-
-        {/* <Button
-          type="button"
-          variant="outlined"
-          disabled={!dirty}
-          onClick={() => {
-            updateText();
-            setDirty(false);
-          }}
-          sx={{
-            borderColor: "rgba(16, 24, 40, 0.2)",
-            color: "var(--text)",
-            "&:hover": { borderColor: "rgba(16, 24, 40, 0.35)" },
-            textTransform: "none",
-            fontWeight: 700,
-          }}
-        >
-          Save
-        </Button> */}
       </div>
 
-      <Stack spacing={1}>
+      <Stack
+        spacing={1}
+        style={{
+          flex: 1,
+          overflowY: "auto",
+          paddingRight: 4,
+          paddingTop: 6,
+        }}
+      >
         <TextField
           label="Trainer notes"
           value={notes ?? ""}
-          placeholder="Notes display/edit will go here (trainer-only notes)."
           onChange={(e) => {
             setDirty(true);
             handleChange(e);
           }}
           onBlur={() => {
-            // autosave on blur (keeps the existing functionality)
             updateText();
             setDirty(false);
           }}
           multiline
-          minRows={8}
-          fullWidth
+          sx={{
+            "& .MuiInputBase-root": {
+              height: 240,
+            },
+            "& textarea": {
+              height: "100% !important",
+              overflowY: "auto !important",
+              resize: "none",
+            },
+          }}
         />
 
         <p className="muted" style={{ margin: 0 }}>

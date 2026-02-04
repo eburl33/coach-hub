@@ -83,7 +83,7 @@ export default function ClientWorkouts({
               listStyle: "none",
               display: "grid",
               gap: "8px",
-              maxHeight: "340px",
+              maxHeight: "300px",
               overflowY: "auto",
               minHeight: "0",
             }}
@@ -118,15 +118,19 @@ export default function ClientWorkouts({
                     placement="top"
                     arrow
                   >
-                    <span
-                      className="todoText"
+                    <div
                       onDoubleClick={() => {
                         setEditWorkoutId(w.workout_id);
                         setEditWorkoutText(w.description ?? "");
                       }}
+                      style={{
+                        flex: 1,
+                      }}
                     >
-                      {w.description || "no workout"}
-                    </span>
+                      <span className="todoText">
+                        {w.description || "no workout"}
+                      </span>
+                    </div>
                   </Tooltip>
                 )}
 

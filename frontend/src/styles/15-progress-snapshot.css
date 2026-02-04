@@ -19,7 +19,19 @@
 }
 
 .snapshotName {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-weight: 800;
+}
+
+.clientDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--client-color);
+  display: inline-block;
+  flex: 0 0 auto;
 }
 
 .snapshotProgress {

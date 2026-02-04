@@ -4,6 +4,7 @@ import ClientListModal from "../components/dashboard/ClientListModal";
 import ClientProgressSnapshot from "../components/dashboard/ClientProgressSnapshot";
 import { apiGet, apiDelete } from "../api";
 import { NavLink } from "react-router-dom";
+import { colorForClient } from "../components/calendar/Scheduler";
 import IconButton from "@mui/material/IconButton";
 import AddIcon from "@mui/icons-material/Add";
 import TextField from "@mui/material/TextField";
@@ -129,9 +130,10 @@ function Dashboard() {
                     key={client.client_id}
                     className="listItem clientRow"
                     style={{
-                      "--client-color": client.color || "var(--accent)",
+                      "--client-color": client.color || colorForClient(client.client_id),
                     }}
                   >
+                    <span className="clientColorSwatch" aria-hidden="true" ></span>
                     <NavLink to={`/clients/${client.client_id}`}>
                       {client.name}
                     </NavLink>

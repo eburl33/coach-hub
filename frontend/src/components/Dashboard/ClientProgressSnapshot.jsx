@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiGet } from "../../api";
+import { colorForClient } from "../calendar/Scheduler";
 
 export default function ClientProgressSnapshot({ clients = [] }) {
   const [goals, setGoals] = useState([]);
@@ -92,11 +93,15 @@ export default function ClientProgressSnapshot({ clients = [] }) {
             <Link
               key={String(r.id)}
               className="snapshotRow snapshotRowLink"
+              style={{ "--client-color": r.color || colorForClient(r.id) }}
               to={`/clients/${r.id}`}
               aria-label={`View ${r.name}`}
             >
               <div className="snapshotMain">
-                <div className="snapshotName">{r.name}</div>
+                <div className="snapshotName">
+                  {r.name}
+                  <span className="clientDot" aria-hidden="true" />
+                  </div>
                 <div className="muted">
                   {r.goalsCount} goal{r.goalsCount === 1 ? "" : "s"} •{" "}
                   <span className={`statusPill ${r.status}`}>

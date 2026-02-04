@@ -2,6 +2,7 @@ import Layout from "../layouts/AppLayout";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { apiGet, apiDelete, apiPost } from "../api";
+import { colorForClient } from "../components/calendar/Scheduler";
 
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
@@ -230,7 +231,7 @@ function AllClientsPage() {
                       height: 95,
                       width: "100%",
                       background:
-                        "linear-gradient(135deg, rgba(249,115,22,0.85), rgba(17,24,39,0.65))",
+                        `linear-gradient(135deg, ${colorForClient(c.client_id)}, rgba(17,24,39,0.65))`,
                     }}
                   />
 

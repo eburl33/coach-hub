@@ -122,10 +122,7 @@ export default function ClientListModal({
                   {c.email || ""}
                 </span>
 
-                <Button
-                  type="button"
-                  onClick={() => onRemoveClient(c.client_id)}
-                >
+                <Button type="button" onClick={() => onRemoveClient(c)}>
                   Remove Client
                 </Button>
               </div>

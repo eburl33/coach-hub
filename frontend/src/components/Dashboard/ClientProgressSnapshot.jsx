@@ -98,10 +98,7 @@ export default function ClientProgressSnapshot({ clients = [] }) {
               aria-label={`View ${r.name}`}
             >
               <div className="snapshotMain">
-                <div className="snapshotName">
-                  {r.name}
-                  <span className="clientDot" aria-hidden="true" />
-                  </div>
+                <div className="snapshotName">{r.name}</div>
                 <div className="muted">
                   {r.goalsCount} goal{r.goalsCount === 1 ? "" : "s"} •{" "}
                   <span className={`statusPill ${r.status}`}>

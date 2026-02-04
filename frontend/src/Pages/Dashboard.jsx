@@ -130,10 +130,14 @@ function Dashboard() {
                     key={client.client_id}
                     className="listItem clientRow"
                     style={{
-                      "--client-color": client.color || colorForClient(client.client_id),
+                      "--client-color":
+                        client.color || colorForClient(client.client_id),
                     }}
                   >
-                    <span className="clientColorSwatch" aria-hidden="true" ></span>
+                    <span
+                      className="clientColorSwatch"
+                      aria-hidden="true"
+                    ></span>
                     <NavLink to={`/clients/${client.client_id}`}>
                       {client.name}
                     </NavLink>

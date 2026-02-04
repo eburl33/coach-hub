@@ -60,7 +60,7 @@ function ClientDetailPage() {
       client_id: id,
     });
 
-    setWorkouts((prev) => [...prev, created]);
+    setWorkouts((prev) => [created, ...prev]);
     setDescription("");
   }
 

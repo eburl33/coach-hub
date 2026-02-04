@@ -150,7 +150,7 @@ def get_all_trainers() -> list[TrainerOut]:
 
 def get_all_workouts() -> list[WorkoutOut]:
     with SessionLocal() as db:
-        stmt = select(DBWorkout)
+        stmt = select(DBWorkout).order_by(DBWorkout.created_at.desc())
         db_workouts = db.scalars(stmt).all()
         workouts = []
         for db_workout in db_workouts:
@@ -701,7 +701,7 @@ def replace_weekly_availability(
 
 def get_all_tasks() -> list[TaskOut]:
     with SessionLocal() as db:
-        stmt = select(DBTask)
+        stmt = select(DBTask).order_by(DBTask.task_id.desc())
         db_tasks = db.scalars(stmt).all()
         tasks = []
         for db_task in db_tasks:

@@ -89,7 +89,12 @@ export default function ClientProgressSnapshot({ clients = [] }) {
       ) : (
         <div className="snapshotList">
           {rows.map((r) => (
-            <div key={String(r.id)} className="snapshotRow">
+            <Link
+              key={String(r.id)}
+              className="snapshotRow snapshotRowLink"
+              to={`/clients/${r.id}`}
+              aria-label={`View ${r.name}`}
+            >
               <div className="snapshotMain">
                 <div className="snapshotName">{r.name}</div>
                 <div className="muted">
@@ -109,11 +114,7 @@ export default function ClientProgressSnapshot({ clients = [] }) {
                 </div>
                 <div className="muted">{Math.round(r.overall * 100)}%</div>
               </div>
-
-              <Link className="snapshotLink" to={`/clients/${r.id}`}>
-                View
-              </Link>
-            </div>
+            </Link>
           ))}
         </div>
       )}

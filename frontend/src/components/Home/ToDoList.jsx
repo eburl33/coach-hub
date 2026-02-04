@@ -110,30 +110,33 @@ function ToDoList() {
 
   return (
     <>
-      <form onSubmit={handleSubmit}>
-        <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25}>
-          <TextField
-            label="Add task"
-            placeholder="Add To do List..."
-            value={newTask}
-            onChange={handleInputChange}
-            size="small"
-            fullWidth
-          />
+      <form onSubmit={handleSubmit} className="todoForm">
+        <div className="todoInputRow">
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25}>
+            <TextField
+              label="Add task"
+              placeholder="Add To do List..."
+              value={newTask}
+              onChange={handleInputChange}
+              size="small"
+              fullWidth
+              InputLabelProps={{ shrink: true }}
+            />
 
-          <Button
-            type="submit"
-            variant="contained"
-            sx={{
-              bgcolor: "var(--accent)",
-              "&:hover": { bgcolor: "var(--accent)" },
-              fontWeight: 700,
-              whiteSpace: "nowrap",
-            }}
-          >
-            Add Task
-          </Button>
-        </Stack>
+            <Button
+              type="submit"
+              variant="contained"
+              sx={{
+                bgcolor: "var(--accent)",
+                "&:hover": { bgcolor: "var(--accent)" },
+                fontWeight: 700,
+                whiteSpace: "nowrap",
+              }}
+            >
+              Add Task
+            </Button>
+          </Stack>
+        </div>
       </form>
 
       <ul className="todoList">

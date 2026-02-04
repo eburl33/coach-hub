@@ -281,3 +281,61 @@
   display: flex;
   flex-direction: column;
 }
+/* Reminders header row (match calendar hint behavior) */
+.remindersHeaderRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 10px 0;
+}
+
+/* Title */
+.remindersTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Hint (right aligned like calendar) */
+.remindersHint {
+  margin: 0;
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.2;
+
+  /* wrap but stay right aligned */
+  max-width: 220px;
+  white-space: normal;
+}
+/* row above reminders card (match calendar hint alignment) */
+.remindersTopRow {
+  display: flex;
+  justify-content: flex-end; /* right align */
+  margin: 0 0 8px 0;
+}
+
+/* same vibe as calendar hint */
+.remindersHint {
+  margin: 0;
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* push Add Task + list down inside the card */
+.remindersBody {
+  padding-top: 12px;
+}
+
+/* if it wraps/clips on small widths, allow wrap */
+@media (max-width: 980px) {
+  .remindersHint {
+    white-space: normal;
+    text-align: left;
+  }
+  .remindersTopRow {
+    justify-content: flex-start;
+  }
+}

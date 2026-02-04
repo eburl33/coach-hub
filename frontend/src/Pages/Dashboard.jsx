@@ -8,7 +8,14 @@ import IconButton from "@mui/material/IconButton";
 import AddIcon from "@mui/icons-material/Add";
 import SearchBar from "../components/SearchBar";
 
-import Availability from "../components/Dashboard/Availability";
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogActions from "@mui/material/DialogActions";
+import Typography from "@mui/material/Typography";
+import Button from "@mui/material/Button";
+
+import Availability from "../components/dashboard/Availability";
 
 function Dashboard() {
   const [clients, setClients] = useState([]);
@@ -16,6 +23,10 @@ function Dashboard() {
   const [loading, setLoading] = useState(true);
 
   const [searchTerm, setSearchTerm] = useState("");
+
+  // Confirm modal state
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [pendingClient, setPendingClient] = useState(null);
 
   const filteredClientName = clients.filter((c) =>
     (c.name || "").toLowerCase().includes((searchTerm || "").toLowerCase()),
@@ -37,16 +48,39 @@ function Dashboard() {
     fetchClients();
   }, []);
 
-  async function removeClient(clientId) {
-    const ok = window.confirm("Remove this client? This cannot be undone.");
-    if (!ok) return;
+  // This is the delete handler
+  async function handleDeleteClient(clientId) {
+    // optimistic UI
+    const prev = clients;
+    setClients((curr) => curr.filter((c) => c.client_id !== clientId));
 
     try {
       await apiDelete(`/api/clients/${clientId}`);
-      setClients((prev) => prev.filter((c) => c.client_id !== clientId));
     } catch (err) {
-      console.error(err);
-      alert("Failed to remove client.");
+      console.error("Failed to delete client", err);
+      // rollback if delete fails
+      setClients(prev);
+    }
+  }
+
+  // Open confirm dialog
+  function requestRemove(client) {
+    setPendingClient(client);
+    setConfirmOpen(true);
+  }
+
+  function closeConfirm() {
+    setConfirmOpen(false);
+    setPendingClient(null);
+  }
+
+  async function confirmRemove() {
+    if (!pendingClient) return;
+
+    try {
+      await handleDeleteClient(pendingClient.client_id);
+    } finally {
+      closeConfirm();
     }
   }
 
@@ -87,7 +121,13 @@ function Dashboard() {
             ) : (
               <ul className="list">
                 {filteredClientName.map((client) => (
-                  <li key={client.client_id} className="listItem">
+                  <li
+                    key={client.client_id}
+                    className="listItem clientRow"
+                    style={{
+                      "--client-color": client.color || "var(--accent)",
+                    }}
+                  >
                     <NavLink to={`/clients/${client.client_id}`}>
                       {client.name}
                     </NavLink>
@@ -121,7 +161,6 @@ function Dashboard() {
               </div>
             </div>
 
-            {/* wrapper prevents right-edge clipping */}
             <div className="availabilityBody">
               <Availability />
             </div>
@@ -129,14 +168,46 @@ function Dashboard() {
         </div>
       </div>
 
-      {/* MODAL OUTSIDE THE GRID */}
+      {/* Client List Modal (plus button) */}
       <ClientListModal
         open={isClientModalOpen}
         onClose={() => setIsClientModalOpen(false)}
         clients={clients}
         setClients={setClients}
-        onRemoveClient={removeClient}
+        // IMPORTANT: ClientListModal should call this with the full client object
+        onRemoveClient={requestRemove}
       />
+
+      {/* Confirm Delete Modal */}
+      <Dialog open={confirmOpen} onClose={closeConfirm}>
+        <DialogTitle>Remove client?</DialogTitle>
+
+        <DialogContent dividers>
+          <Typography sx={{ mb: 1 }}>
+            This will permanently remove{" "}
+            <strong>{pendingClient?.name ?? "this client"}</strong>.
+          </Typography>
+          <Typography color="text.secondary">This cannot be undone.</Typography>
+        </DialogContent>
+
+        <DialogActions>
+          <Button onClick={closeConfirm} variant="outlined">
+            Cancel
+          </Button>
+
+          <Button
+            onClick={confirmRemove}
+            variant="contained"
+            sx={{
+              bgcolor: "var(--accent)",
+              "&:hover": { bgcolor: "var(--accent)" },
+              fontWeight: 800,
+            }}
+          >
+            Remove
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Layout>
   );
 }

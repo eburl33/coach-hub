@@ -80,3 +80,85 @@
   grid-row: 2;
   align-self: end; /* ensures it sits at the bottom of the grid area */
 }
+/* Client detail: prevent right column from shrinking */
+@media (max-width: 1000px) {
+  .clientGrid {
+    grid-template-columns: 1fr; /* stack */
+    grid-template-rows: auto;
+    height: auto; /* stop forcing a tall fixed layout */
+  }
+
+  /* Goals, Workouts, Notes all become full width */
+  .clientGrid > :nth-child(1),
+  .clientGrid > :nth-child(2),
+  .clientGrid > :nth-child(3) {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 0;
+  }
+}
+.clientGrid > section,
+.clientGrid .panel {
+  min-width: 0;
+  width: 100%;
+}
+/* Client detail layout: prevent panel clipping */
+.clientGrid {
+  height: auto !important;
+  align-items: stretch;
+}
+
+/* Allow children to size normally */
+.clientGrid > section {
+  min-height: unset !important;
+}
+@media (max-width: 1100px) {
+  .clientGrid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px;
+  }
+
+  .clientGrid > section {
+    width: 100% !important;
+  }
+}
+.clientGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.clientGoalsPanel {
+  grid-row: 1 / span 2; /* left panel spans both rows */
+}
+
+.workoutsPanel {
+  grid-row: 1; /* top-right */
+}
+
+.notesPanel {
+  grid-row: 2; /* bottom-right */
+}
+.panel {
+  min-height: 0;
+}
+/* --- Client detail grid: stop right column panels stretching taller than needed --- */
+@media (min-width: 900px) {
+  .clientGrid {
+    align-items: start; /* KEY: grid items stop stretching vertically */
+  }
+
+  /* Make the top-right + bottom-right the same height */
+  .clientGrid > section:nth-child(2),
+  .clientGrid > section:nth-child(3) {
+    height: 310px; /* adjust to taste */
+    min-height: 310px;
+  }
+
+  /* If content exceeds, scroll INSIDE the card instead of growing the card */
+  .clientGrid > section:nth-child(2),
+  .clientGrid > section:nth-child(3) {
+    overflow: auto;
+  }
+}

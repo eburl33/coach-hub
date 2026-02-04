@@ -6,7 +6,7 @@ import { apiGet, apiDelete } from "../api";
 import { NavLink } from "react-router-dom";
 import IconButton from "@mui/material/IconButton";
 import AddIcon from "@mui/icons-material/Add";
-import SearchBar from "../components/SearchBar";
+import TextField from "@mui/material/TextField";
 
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -95,11 +95,15 @@ function Dashboard() {
           <div className="panel">
             <div className="panelHeader">
               <h2>Clients</h2>
-
-              <SearchBar
-                searchTerm={searchTerm}
-                setSearchTerm={setSearchTerm}
-              />
+              <div>
+                <TextField
+                  placeholder="Search clients..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  size="small"
+                  fullWidth
+                />
+              </div>
 
               <IconButton
                 className="iconAction"

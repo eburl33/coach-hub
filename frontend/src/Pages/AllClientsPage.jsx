@@ -18,8 +18,6 @@ import CardActionArea from "@mui/material/CardActionArea";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 
-import SearchBar from "../components/SearchBar";
-
 function AllClientsPage() {
   const [clients, setClients] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -27,7 +25,6 @@ function AllClientsPage() {
   const [newEmail, setNewEmail] = useState("");
   const [error, setError] = useState("");
 
-  const [clientSearch, setClientSearch] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [clientToDelete, setClientToDelete] = useState(null);

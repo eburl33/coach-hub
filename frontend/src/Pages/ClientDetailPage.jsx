@@ -6,6 +6,8 @@ import ClientProgressList from "../components/clientdetails/ClientProgressList";
 import ClientNotes from "../components/clientdetails/ClientNotes";
 import ClientWorkouts from "../components/clientdetails/ClientWorkouts";
 
+import Avatar from "@mui/material/Avatar";
+
 function ClientDetailPage() {
   const { id } = useParams();
 
@@ -109,8 +111,35 @@ function ClientDetailPage() {
         <p className="muted">Client not found.</p>
       ) : (
         <>
-          <h1>{client.name}</h1>
-
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginBottom: 16,
+            }}
+          >
+            <h1>{client.name}</h1>
+            <div
+              style={{
+                borderRadius: "50%",
+                background: "rgba(255,255,255,0.92)",
+                backdropFilter: "blur(8px)",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                transform: "translateX(-100px)",
+              }}
+            >
+              <Avatar
+                sx={{
+                  width: 125,
+                  height: 125,
+                }}
+                src={`https://robohash.org/${encodeURIComponent(client.name)}.png`}
+              />
+            </div>
+          </div>
           <div className="clientGrid">
             {/* PROGRESS PANEL */}
             <ClientProgressList

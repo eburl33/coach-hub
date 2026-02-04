@@ -132,36 +132,68 @@ export default function LogInPage() {
             top: { xs: 28, sm: 44 },
             left: "50%",
             transform: "translateX(-50%)",
-            textAlign: "center",
-            zIndex: 3,
+            zIndex: 10,
             pointerEvents: "none",
+            display: "inline-flex",
+            flexDirection: "column",
+            alignItems: "center",
+            px: 2,
+            py: 0.9,
+            borderRadius: 999,
           }}
         >
-          <Typography
+          {/* Soft blended scrim */}
+          <Box
             sx={{
-              fontSize: { xs: 24, sm: 34 },
-              fontWeight: 700,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "rgba(255,255,255,0.8)",
-              textShadow: "0 6px 18px rgba(0, 0, 0, 0.45)",
-            }}
-          >
-            CoachHub
-          </Typography>
+              position: "absolute",
+              inset: 0,
+              borderRadius: 999,
 
-          <Typography
-            sx={{
-              mt: 0.5,
-              fontSize: 12,
-              letterSpacing: "0.35em",
-              textTransform: "uppercase",
-              color: "rgba(255, 255, 255, 0.7)",
-              textShadow: "0 4px 12px rgba(0, 0, 0, 0.35)",
+              // very soft contrast assist
+              background:
+                "linear-gradient(to bottom, rgba(0,0,0,0.34), rgba(0,0,0,0.18), rgba(0,0,0,0.08))",
+
+              // subtle blur, not glassy
+              backdropFilter: "blur(4px)",
+              WebkitBackdropFilter: "blur(4px)",
+
+              // no border = no sticker edge
+              boxShadow: "0 6px 18px rgba(0,0,0,0.18)",
+
+              zIndex: 0,
             }}
-          >
-            Train. Track. Transform.
-          </Typography>
+          />
+
+          {/* Text layer */}
+          <Box sx={{ position: "relative", zIndex: 1, textAlign: "center" }}>
+            <Typography
+              sx={{
+                fontSize: { xs: 24, sm: 34 },
+                fontWeight: 700,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "rgba(255,255,255,0.90)",
+                lineHeight: 1.1,
+                textShadow: "0 6px 18px rgba(0, 0, 0, 0.45)",
+              }}
+            >
+              CoachHub
+            </Typography>
+
+            <Typography
+              sx={{
+                mt: 0.6,
+                fontSize: 12,
+                letterSpacing: "0.30em",
+                textTransform: "uppercase",
+                color: "rgba(255, 255, 255, 0.72)",
+                lineHeight: 1.35,
+                textShadow: "0 4px 12px rgba(0, 0, 0, 0.35)",
+              }}
+            >
+              Train. Track. Transform.
+            </Typography>
+          </Box>
         </Box>
 
         {/* Login Card */}

@@ -78,3 +78,62 @@
     justify-items: start;
   }
 }
+/* Make the whole row clickable without looking like a link */
+.snapshotRowLink {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+}
+
+/* Hover + focus like your clients list */
+.snapshotRowLink:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.snapshotRowLink:focus-visible {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 2px;
+}
+/* Remove link underline entirely */
+.snapshotRowLink,
+.snapshotRowLink:hover,
+.snapshotRowLink:focus,
+.snapshotRowLink:active {
+  text-decoration: none;
+}
+.snapshotRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Ensure main text doesn’t steal width */
+.snapshotMain {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* progress bar width */
+.snapshotProgress {
+  flex: 0 0 200px; /* ← adjust if you want wider */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Progress bar should stretch */
+.progressTrack {
+  flex: 1;
+}
+.snapshotRowLink {
+  border-radius: 12px;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.snapshotRowLink:hover {
+  background: var(--accent-soft);
+}

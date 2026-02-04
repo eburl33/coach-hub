@@ -220,8 +220,8 @@ export default function LogInPage() {
             <FormControl>
               <FormLabel htmlFor="email">Email</FormLabel>
               <TextField
-                error={emailError}
-                helperText={emailErrorMessage}
+                // error={emailError}
+                // helperText={emailErrorMessage}
                 id="email"
                 type="email"
                 name="email"
@@ -237,8 +237,8 @@ export default function LogInPage() {
             <FormControl>
               <FormLabel htmlFor="password">Password</FormLabel>
               <TextField
-                error={passwordError}
-                helperText={passwordErrorMessage}
+                // error={passwordError}
+                // helperText={passwordErrorMessage}
                 name="password"
                 placeholder="••••••"
                 type="password"

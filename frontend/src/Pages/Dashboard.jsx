@@ -134,10 +134,7 @@ function Dashboard() {
                         client.color || colorForClient(client.client_id),
                     }}
                   >
-                    <span
-                      className="clientColorSwatch"
-                      aria-hidden="true"
-                    ></span>
+                    <span className="clientColorSwatch"></span>
                     <NavLink to={`/clients/${client.client_id}`}>
                       {client.name}
                     </NavLink>

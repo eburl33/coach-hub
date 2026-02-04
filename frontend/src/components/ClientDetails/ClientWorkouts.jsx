@@ -64,6 +64,7 @@ export default function ClientWorkouts({
     >
       <div className="panelHeader">
         <h2>Workouts</h2>
+        <p className="muted scheduleHint">Double click to edit</p>{" "}
       </div>
       <div
         style={{

@@ -40,3 +40,142 @@
     grid-template-columns: 1fr;
   }
 }
+/* Client list row: remove pastel background */
+.clientRow {
+  background: #fff !important; /* kills any pastel */
+  border: 1px solid rgba(16, 24, 40, 0.12);
+  border-radius: 12px;
+  padding: 0; /* row padding handled by the link */
+}
+
+/* Make entire row clickable + aligned */
+.clientLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Hover */
+.clientRow:hover {
+  background: rgba(16, 24, 40, 0.03) !important;
+}
+
+/* Dot like Command Center */
+.clientColorSwatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--client-color);
+  flex: 0 0 10px;
+}
+
+/* Name */
+.clientName {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Active client (NavLink adds .active) */
+.clientLink.active {
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+/* --- Dashboard Clients list: clean rows + dot --- */
+
+.clientRow {
+  padding: 0 !important; /* li shouldn't add padding */
+  background: transparent !important; /* kills pastel fills */
+  border: none !important; /* remove pastel "pill" border if any */
+}
+
+/* Make the whole row clickable and styled */
+.clientLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(16, 24, 40, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Hover */
+.clientLink:hover {
+  background: rgba(16, 24, 40, 0.03);
+}
+
+/* Active (current route) */
+.clientLink.active {
+  border-color: rgba(249, 115, 22, 0.45);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+/* Dot like Command Center */
+.clientColorSwatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--client-color);
+  flex: 0 0 10px;
+}
+
+/* Name */
+.clientName {
+  font-weight: 600;
+  line-height: 1.2;
+}
+/* Client color dot */
+.clientColorSwatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--client-color);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.clientLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.clientLink {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* <-- increases space */
+  padding: 10px 12px;
+}
+
+/* Dot */
+.clientColorSwatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--client-color);
+  display: inline-block;
+  margin-left: 2px; /* optional tiny inset */
+}
+.clientLink {
+  display: grid;
+  grid-template-columns: 10px 1fr;
+  align-items: center;
+  column-gap: 12px;
+  padding: 10px 12px;
+}
+.clientColorSwatch {
+  justify-self: center;
+}
+.clientColorSwatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--client-color);
+  display: inline-block;
+
+  margin-right: 10px; /* <-- THIS forces space */
+  flex-shrink: 0;
+}

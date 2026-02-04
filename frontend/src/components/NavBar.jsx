@@ -28,32 +28,44 @@ function NavBar() {
       }}
     >
       <Toolbar sx={{ maxWidth: 1100, width: "100%", mx: "auto", px: 2 }}>
-        {/* LEFT — Clickable Trainer Name */}
+        {/* LEFT — App / Brand */}
         <Box sx={{ flex: 1 }}>
-          <NavLink
-            to="/trainers/1"
-            style={{
+          <Typography
+            component={NavLink}
+            to="/"
+            end
+            variant="body2"
+            sx={{
+              // make it behave like a proper "logo button"
+              display: "inline-flex",
+              alignItems: "center",
+
+              // lock typography so it doesn't look warped
+              fontSize: 14,
+              lineHeight: 1.2,
+              fontWeight: 800,
+              letterSpacing: 0.6,
+
+              // link styling overrides (kills underline + weird visited colors)
               textDecoration: "none",
-              color: "inherit",
+              color: "rgba(255,255,255,0.92)",
+
+              // active state (NavLink adds .active in v5, and aria-current in v6)
+              "&.active": {
+                color: "var(--accent)",
+              },
+              '&[aria-current="page"]': {
+                color: "var(--accent)",
+              },
+
+              "&:hover": { opacity: 0.85 },
             }}
           >
-            <Typography
-              variant="body2"
-              sx={{
-                fontWeight: 700,
-                opacity: 0.95,
-                color: "white",
-                "&:hover": {
-                  color: "var(--accent)",
-                },
-              }}
-            >
-              PT Account: Riley Dallas
-            </Typography>
-          </NavLink>
+            COACHHUB
+          </Typography>
         </Box>
 
-        {/* CENTER */}
+        {/* CENTER — Navigation */}
         <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
           <NavLink to="/" end style={linkStyle}>
             Home
@@ -69,11 +81,34 @@ function NavBar() {
             Clients
           </NavLink>
 
-          {/* NEW: Trainer Hub Preview */}
+          <NavLink to="/command-center" style={linkStyle}>
+            Command Center
+          </NavLink>
         </Box>
 
-        {/* RIGHT */}
-        <Box sx={{ flex: 1, display: "flex", justifyContent: "flex-end" }}>
+        {/* RIGHT — User + Logout */}
+        <Box
+          sx={{
+            flex: 1,
+            display: "flex",
+            justifyContent: "flex-end",
+            alignItems: "center",
+            gap: 1.5,
+          }}
+        >
+          {/* Trainer Name */}
+          <Typography
+            variant="body2"
+            sx={{
+              fontWeight: 700,
+              color: "rgba(255,255,255,0.9)",
+              whiteSpace: "nowrap",
+            }}
+          >
+            Riley Dallas
+          </Typography>
+
+          {/* Logout */}
           <Button
             component={NavLink}
             to="/login"

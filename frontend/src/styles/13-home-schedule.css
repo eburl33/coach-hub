@@ -339,3 +339,58 @@
     justify-content: flex-start;
   }
 }
+.brandTitle {
+  font-weight: 700;
+  letter-spacing: 0.08em; /* less than login so it reads better as a sentence */
+  text-transform: uppercase;
+}
+
+.brandTitle .brandWord {
+  letter-spacing: 0.14em; /* match login "CoachHub" feel */
+}
+.homeHeroTitle {
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: rgba(16, 24, 40, 0.92);
+  text-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+}
+
+.homeHeroTitle .brandWord {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+/* Homepage Title Bar */
+
+.homeTitleBar {
+  width: fit-content;
+  margin: 0 auto 28px auto;
+  padding: 0;
+
+  background: none;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Main Title */
+
+.pageTitle.brandTitle {
+  margin: 0;
+
+  font-size: 2rem;
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  color: #0f172a;
+  text-align: center;
+
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.navBrand {
+  letter-spacing: 0.18em;
+  font-weight: 700;
+}

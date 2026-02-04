@@ -5,11 +5,14 @@ import Scheduler from "../components/calendar/Scheduler";
 function Homepage() {
   return (
     <Layout>
-      <h1 className="pageTitle">Welcome to CoachHub</h1>
+      <div className="homeTitleBar">
+        <h1 className="pageTitle brandTitle">
+          Welcome to <span className="brandWord">CoachHub</span>
+        </h1>
+      </div>
 
       <section className="scheduleSection">
         <header className="sectionHeader">
-          {/* <h2>Schedule</h2> */}
           <p className="muted scheduleHint">
             Drag to move sessions • Double click to edit
           </p>
@@ -17,18 +20,12 @@ function Homepage() {
 
         <div className="scheduleLayout">
           <aside className="quickAddCol">
-            {/* instructions OUTSIDE the card, aligned like calendar note */}
-            {/* <header className="remindersTopRow">
-              <p className="muted remindersHint">Double click to edit</p>
-            </header> */}
-
-            {/* Reminders title INSIDE the card */}
-            <div className="panel">
+            <div className="panel remindersPanel">
               <div className="panelHeader">
                 <h2>Reminders</h2>
+                <span className="hoverHint">Double-click to edit</span>
               </div>
 
-              {/* push form + tasks down */}
               <div className="panelBody remindersBody">
                 <ToDoList />
               </div>

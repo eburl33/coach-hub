@@ -217,3 +217,109 @@
   height: 100%; /* allow it to fill the 1fr row */
   min-height: 0; /* allow internal scrolling to work */
 }
+.commandGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.pageHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pageActions {
+  display: flex;
+  gap: 10px;
+}
+
+.btnPrimary,
+.btnGhost {
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 650;
+  border: 1px solid var(--border);
+}
+
+.btnPrimary {
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+}
+
+.btnGhost {
+  background: var(--card);
+  color: var(--text);
+}
+
+.ccStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 980px) {
+  .ccStats {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+}
+
+.statCard {
+  padding: 14px;
+}
+
+.statLabel {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.statValue {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-top: 6px;
+}
+
+.statMeta {
+  margin-top: 6px;
+}
+
+.ccGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 980px) {
+  .ccGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ccWide {
+  grid-column: span 2;
+}
+@media (max-width: 980px) {
+  .ccWide {
+    grid-column: span 1;
+  }
+}
+
+.panelHeaderRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ccPlaceholder {
+  padding: 10px;
+  border: 1px dashed rgba(16, 24, 40, 0.18);
+  border-radius: 12px;
+}

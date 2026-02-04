@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import ClientDetailPage from "./pages/ClientDetailPage";
 import SignIn from "./pages/LogInPage";
 import AllClientsPage from "./pages/AllClientsPage";
+import TrainerHubPreview from "./pages/TrainerHubPreview";
 
 function App() {
   const location = useLocation();
@@ -21,6 +22,8 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/clients" element={<AllClientsPage />} />
           <Route path="/clients/:id" element={<ClientDetailPage />} />
+          {/* Future iteration: Trainer Hub */}
+          <Route path="/trainers/:id" element={<TrainerHubPreview />} />
         </Routes>
       </main>
     </BackgroundLayout>

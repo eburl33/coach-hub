@@ -11,8 +11,7 @@ function Homepage() {
         <header className="sectionHeader">
           {/* <h2>Schedule</h2> */}
           <p className="muted scheduleHint">
-            Drag to move sessions • Double click to edit • Drag on grid to
-            create
+            Drag to move sessions • Double click to edit
           </p>
         </header>
 

@@ -28,26 +28,48 @@ function NavBar() {
       }}
     >
       <Toolbar sx={{ maxWidth: 1100, width: "100%", mx: "auto", px: 2 }}>
-        {/* LEFT */}
-        <Typography
-          variant="body2"
-          sx={{ fontWeight: 600, opacity: 0.9, flex: 1, color: "white" }}
-        >
-          PT Account: Riley Dallas
-        </Typography>
+        {/* LEFT — Clickable Trainer Name */}
+        <Box sx={{ flex: 1 }}>
+          <NavLink
+            to="/trainers/1"
+            style={{
+              textDecoration: "none",
+              color: "inherit",
+            }}
+          >
+            <Typography
+              variant="body2"
+              sx={{
+                fontWeight: 700,
+                opacity: 0.95,
+                color: "white",
+                "&:hover": {
+                  color: "var(--accent)",
+                },
+              }}
+            >
+              PT Account: Riley Dallas
+            </Typography>
+          </NavLink>
+        </Box>
 
         {/* CENTER */}
         <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
           <NavLink to="/" end style={linkStyle}>
             Home
           </NavLink>
+
           <Typography sx={{ opacity: 0.35 }}>|</Typography>
+
           <NavLink to="/dashboard" style={linkStyle}>
             Dashboard
           </NavLink>
+
           <NavLink to="/clients" style={linkStyle}>
             Clients
           </NavLink>
+
+          {/* NEW: Trainer Hub Preview */}
         </Box>
 
         {/* RIGHT */}

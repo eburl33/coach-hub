@@ -149,7 +149,7 @@
     align-items: start; /* KEY: grid items stop stretching vertically */
   }
 
-  /* Make the top-right + bottom-right the same height */
+  /* Makes the top-right + bottom-right the same height */
   .clientGrid > section:nth-child(2),
   .clientGrid > section:nth-child(3) {
     height: 310px; /* adjust to taste */
@@ -161,4 +161,59 @@
   .clientGrid > section:nth-child(3) {
     overflow: auto;
   }
+}
+.clientGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+  align-items: start; /* prevents stretching */
+}
+
+/* Right column stacks the two panels with a normal gap */
+.clientRightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* reduce to 12px if you want tighter */
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+/* Client detail layout (alignment) */
+.clientGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto 1fr; /* row 1 sizes to workouts, row 2 takes the rest */
+  grid-template-areas:
+    "goals workouts"
+    "goals notes";
+  gap: 18px 24px; /* row gap, column gap */
+  align-items: stretch;
+}
+
+/* left column spans both rows */
+.clientGoalsCol {
+  grid-area: goals;
+  min-width: 0;
+}
+
+/*
+
+  Make the wrapper disappear so its children can become grid items
+  (ClientWorkouts + ClientNotes become direct grid children)
+*/
+.clientRightCol {
+  display: contents;
+}
+
+/* place the two right panels into the grid rows */
+.clientRightCol > :first-child {
+  grid-area: workouts;
+  min-width: 0;
+}
+
+.clientRightCol > :last-child {
+  grid-area: notes;
+  min-width: 0;
+  height: 100%; /* allow it to fill the 1fr row */
+  min-height: 0; /* allow internal scrolling to work */
 }

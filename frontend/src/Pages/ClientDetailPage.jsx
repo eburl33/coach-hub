@@ -141,34 +141,37 @@ function ClientDetailPage() {
             </div>
           </div>
           <div className="clientGrid">
-            {/* PROGRESS PANEL */}
-            <ClientProgressList
-              goals={goals}
-              newGoal={newGoal}
-              handleGoalUpdate={handleGoalUpdate}
-              handleSubmit={handleGoalSubmit}
-              setGoals={setGoals}
-              isGoalCreateModalOpen={isGoalCreateModalOpen}
-              setIsGoalCreateModalOpen={setIsGoalCreateModalOpen}
-              isGoalUpdateModalOpen={isGoalUpdateModalOpen}
-              setIsGoalUpdateModalOpen={setIsGoalUpdateModalOpen}
-            />
+            {/* LEFT */}
+            <div className="clientGoalsCol">
+              <ClientProgressList
+                goals={goals}
+                newGoal={newGoal}
+                handleGoalUpdate={handleGoalUpdate}
+                handleSubmit={handleGoalSubmit}
+                setGoals={setGoals}
+                isGoalCreateModalOpen={isGoalCreateModalOpen}
+                setIsGoalCreateModalOpen={setIsGoalCreateModalOpen}
+                isGoalUpdateModalOpen={isGoalUpdateModalOpen}
+                setIsGoalUpdateModalOpen={setIsGoalUpdateModalOpen}
+              />
+            </div>
 
-            {/* WORKOUTS PANEL */}
-            <ClientWorkouts
-              workouts={workouts}
-              setWorkouts={setWorkouts}
-              description={description}
-              setDescription={setDescription}
-              addNewWorkout={addNewWorkout}
-            />
+            {/* RIGHT */}
+            <div className="clientRightCol">
+              <ClientWorkouts
+                workouts={workouts}
+                setWorkouts={setWorkouts}
+                description={description}
+                setDescription={setDescription}
+                addNewWorkout={addNewWorkout}
+              />
 
-            {/* NOTES PANEL */}
-            <ClientNotes
-              notes={notes}
-              handleChange={handleNoteChange}
-              updateText={updateText}
-            />
+              <ClientNotes
+                notes={notes}
+                handleChange={handleNoteChange}
+                updateText={updateText}
+              />
+            </div>
           </div>
         </>
       )}

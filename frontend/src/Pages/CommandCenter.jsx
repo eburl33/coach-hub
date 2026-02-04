@@ -269,7 +269,14 @@ export default function CommandCenter() {
     <Layout>
       <div className="pageHead">
         <div>
-          <h1 className="pageTitle">Command Center</h1>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <h1 className="pageTitle" style={{ margin: 0 }}>
+              Command Center
+            </h1>
+
+            <span className="ccBadge isPro">PRO</span>
+          </div>
+
           <p className="muted">
             Today at a glance • priorities • revenue • progress
           </p>

@@ -1,13 +1,13 @@
 import "./styles/app.css";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation, Navigate } from "react-router-dom";
 
 import BackgroundLayout from "./layouts/BackgroundLayout";
-import Homepage from "./pages/Homepage";
-import Dashboard from "./pages/Dashboard";
-import ClientDetailPage from "./pages/ClientDetailPage";
-import SignIn from "./pages/LogInPage";
-import AllClientsPage from "./pages/AllClientsPage";
-import TrainerHubPreview from "./pages/TrainerHubPreview";
+import Homepage from "./Pages/Homepage";
+import Dashboard from "./Pages/Dashboard";
+import ClientDetailPage from "./Pages/ClientDetailPage";
+import SignIn from "./Pages/LoginPage";
+import AllClientsPage from "./Pages/AllClientsPage";
+import CommandCenter from "./Pages/CommandCenter";
 
 function App() {
   const location = useLocation();
@@ -22,8 +22,8 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/clients" element={<AllClientsPage />} />
           <Route path="/clients/:id" element={<ClientDetailPage />} />
-          {/* Future iteration: Trainer Hub */}
-          <Route path="/trainers/:id" element={<TrainerHubPreview />} />
+          {/* Future iteration: Command Center*/}
+          <Route path="/command-center" element={<CommandCenter />} />
         </Routes>
       </main>
     </BackgroundLayout>

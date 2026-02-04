@@ -49,69 +49,101 @@ export default function ClientWorkouts({
   };
 
   return (
-    <section className="panel">
+    <section
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        background: "var(--card)",
+        border: "1px solid var(--border)",
+        borderRadius: "var(--radius)",
+        boxShadow: "var(--shadow)",
+        padding: "14px",
+        paddingBottom: 8,
+      }}
+    >
       <div className="panelHeader">
         <h2>Workouts</h2>
       </div>
-
-      {workouts.length === 0 ? (
-        <p className="muted">No workouts yet.</p>
-      ) : (
-        <ul className="list">
-          {workouts.map((w) => (
-            <li
-              key={w.workout_id}
-              className="listItem"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 10,
-              }}
-            >
-              {editWorkoutId === w.workout_id ? (
-                <TextField
-                  size="small"
-                  value={editWorkoutText}
-                  autoFocus
-                  onChange={(e) => setEditWorkoutText(e.target.value)}
-                  onBlur={() => saveWorkoutEdit(w.workout_id)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") saveWorkoutEdit(w.workout_id);
-                  }}
-                  sx={{ flex: 1 }}
-                />
-              ) : (
-                <Tooltip
-                  title={w.description || "(no description)"}
-                  placement="top"
-                  arrow
-                >
-                  <span
-                    className="todoText"
-                    onDoubleClick={() => {
-                      setEditWorkoutId(w.workout_id);
-                      setEditWorkoutText(w.description ?? "");
-                    }}
-                  >
-                    {w.description || "no workout"}
-                  </span>
-                </Tooltip>
-              )}
-
-              <IconButton
-                aria-label="Delete workout"
-                onClick={() => handleDeleteWorkout(w.workout_id)}
-                size="small"
+      <div
+        style={{
+          flex: 1,
+          minHeight: 0,
+          overflowY: "auto",
+        }}
+      >
+        {" "}
+        {workouts.length === 0 ? (
+          <p className="muted">No workouts yet.</p>
+        ) : (
+          <ul
+            style={{
+              margin: "0",
+              padding: "0",
+              listStyle: "none",
+              display: "grid",
+              gap: "8px",
+              maxHeight: "340px",
+              overflowY: "auto",
+              minHeight: "0",
+            }}
+          >
+            {" "}
+            {workouts.map((w) => (
+              <li
+                key={w.workout_id}
+                className="listItem"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 10,
+                }}
               >
-                <DeleteIcon fontSize="small" />
-              </IconButton>
-            </li>
-          ))}
-        </ul>
-      )}
+                {editWorkoutId === w.workout_id ? (
+                  <TextField
+                    size="small"
+                    value={editWorkoutText}
+                    autoFocus
+                    onChange={(e) => setEditWorkoutText(e.target.value)}
+                    onBlur={() => saveWorkoutEdit(w.workout_id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") saveWorkoutEdit(w.workout_id);
+                    }}
+                    sx={{ flex: 1 }}
+                  />
+                ) : (
+                  <Tooltip
+                    title={w.description || "(no description)"}
+                    placement="top"
+                    arrow
+                  >
+                    <span
+                      className="todoText"
+                      onDoubleClick={() => {
+                        setEditWorkoutId(w.workout_id);
+                        setEditWorkoutText(w.description ?? "");
+                      }}
+                    >
+                      {w.description || "no workout"}
+                    </span>
+                  </Tooltip>
+                )}
 
-      <form onSubmit={addNewWorkout}>
+                <IconButton
+                  aria-label="Delete workout"
+                  onClick={() => handleDeleteWorkout(w.workout_id)}
+                  size="small"
+                >
+                  <DeleteIcon fontSize="small" />
+                </IconButton>
+              </li>
+            ))}
+          </ul>
+        )}{" "}
+      </div>
+
+      <form onSubmit={addNewWorkout} style={{ marginTop: "auto" }}>
         <Stack
           direction="row"
           spacing={1.25}

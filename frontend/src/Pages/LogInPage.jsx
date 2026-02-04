@@ -38,12 +38,9 @@ const Card = styled(MuiCard)(({ theme }) => ({
   border: "1px solid rgba(255, 255, 255, 0.28)",
   backdropFilter: "blur(18px)",
   WebkitBackdropFilter: "blur(18px)",
-  boxShadow:
-    "0 20px 60px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.35)",
 
   /* Rounded border like the rest of the site */
   borderRadius: 16,
-  border: "1px solid rgba(255, 255, 255, 0.35)",
 
   /* Soft shadow */
   boxShadow:

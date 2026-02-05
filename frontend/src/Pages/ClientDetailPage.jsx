@@ -68,6 +68,24 @@ function ClientDetailPage() {
     setDescription("");
   }
 
+//   async function refreshWorkouts() {
+//     const res = await fetch(`/api/clients/${clientId}/workouts`);
+//     const data = await res.json();
+//     setWorkouts(data);
+//   }
+
+//   useEffect(() => {
+//     refreshWorkouts();
+//   }, [clientId]);
+
+//   return (
+//     <>
+//       <ExerciseFinder clientId={clientId} refreshWorkouts={refreshWorkouts} />
+//       <WorkoutsPanel clientId={clientId} workouts={workouts} refreshWorkouts={refreshWorkouts} />
+//     </>
+//   );
+// }
+
   const updateText = async () => {
     try {
       await apiPatch(`/api/clients/${id}`, { notes: notes });

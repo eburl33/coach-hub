@@ -48,7 +48,7 @@ const EQUIPMENT_OPTIONS = [
   "stability ball",
 ];
 
-export default function ExerciseFinder() {
+export default function ExerciseFinder({ id, refreshWorkouts}) {
   const [muscle, setMuscle] = useState("");
   const [difficulty, setDifficulty] = useState("");
   const [equipment, setEquipment] = useState("");
@@ -79,6 +79,26 @@ export default function ExerciseFinder() {
       setLoading(false);
     }
   }
+
+  async function handleAddWorkout(exercise) {
+  try {
+    setErr("");
+
+    const res = await fetch(`/api/clients/${id}/workouts/from-exercise`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(exercise),
+    });
+
+    if (!res.ok) {
+      const text = await res.text().catch(() => "");
+      throw new Error(text || `Failed to add workout (${res.status})`);
+    }
+    await refreshWorkouts();
+  } catch (e) {
+    setErr(e.message || "Failed to add workout");
+  }
+}
 
   return (
     <div>
@@ -187,7 +207,9 @@ export default function ExerciseFinder() {
                   </div>
                 ) : null}
               </div>
-              <span className="ccPill">Suggestion</span>
+              <button type="button" onClick={() => handleAddWorkout(x)}>
+                Add workout
+                </button>
             </li>
           ))}
         </ul>

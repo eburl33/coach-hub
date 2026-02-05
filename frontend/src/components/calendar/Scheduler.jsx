@@ -19,7 +19,6 @@ minTime.setHours(7, 0, 0, 0);
 const maxTime = new Date();
 maxTime.setHours(21, 0, 0, 0);
 
-
 export function colorForClient(clientId) {
   return CLIENT_COLORS[Math.abs(Number(clientId) || 0) % CLIENT_COLORS.length];
 }
@@ -127,8 +126,6 @@ export default function Scheduler({
   );
 
   const handleSelectSlot = ({ start, end, action }) => {
-    if (view === "month") return;
-
     if (action !== "doubleClick") return;
 
     if (!clients?.length) {
@@ -213,6 +210,7 @@ export default function Scheduler({
           onEventDrop={moveEvent}
           onEventResize={resizeEvent}
           components={{ event: EventPill }}
+          minResizeDuration={15 * 60 * 1000}
           eventPropGetter={(event) => {
             const bg = colorForClient(event.client_id);
             return {

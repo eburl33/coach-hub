@@ -1,6 +1,53 @@
 import { useState } from "react";
 import { fetchExercises } from "../exercises";
 
+const TYPE_OPTIONS = [
+  "cardio",
+  "olympic_weightlifting",
+  "plyometrics",
+  "powerlifting",
+  "strength",
+  "stretching",
+  "strongman",
+];
+
+const MUSCLE_OPTIONS = [
+  "abdominals",
+  "abductors",
+  "adductors",
+  "biceps",
+  "calves",
+  "chest",
+  "forearms",
+  "glutes",
+  "hamstrings",
+  "lats",
+  "lower_back",
+  "middle_back",
+  "neck",
+  "quadriceps",
+  "traps",
+  "triceps",
+];
+
+const DIFFICULTY_OPTIONS = ["beginner", "intermediate", "expert"];
+
+/* Optional: curated equipment list (API supports partial matches, so text is still great) */
+const EQUIPMENT_OPTIONS = [
+  "dumbbell",
+  "barbell",
+  "kettlebell",
+  "machine",
+  "cable",
+  "band",
+  "bodyweight",
+  "bench",
+  "flat bench",
+  "pull-up bar",
+  "medicine ball",
+  "stability ball",
+];
+
 export default function ExerciseFinder() {
   const [muscle, setMuscle] = useState("chest");
   const [difficulty, setDifficulty] = useState("beginner");
@@ -15,12 +62,13 @@ export default function ExerciseFinder() {
     e.preventDefault();
     setLoading(true);
     setErr("");
+
     try {
       const data = await fetchExercises({
-        muscle,
-        difficulty,
-        equipment,
-        type,
+        muscle: muscle || undefined,
+        difficulty: difficulty || undefined,
+        equipment: equipment?.trim() ? equipment.trim() : undefined,
+        type: type || undefined,
         limit: 6,
       });
       setResults(data);
@@ -34,7 +82,6 @@ export default function ExerciseFinder() {
 
   return (
     <div>
-      {/* Match Command Center panel header */}
       <div className="panelHeaderRow">
         <h2>Quick Workout Builder</h2>
         <span className="muted">
@@ -42,11 +89,17 @@ export default function ExerciseFinder() {
         </span>
       </div>
 
-      {/* Form styled to blend in */}
       <form className="ccExerciseForm" onSubmit={onSubmit}>
         <label className="ccField">
           <span className="muted">Muscle</span>
-          <input value={muscle} onChange={(e) => setMuscle(e.target.value)} />
+          <select value={muscle} onChange={(e) => setMuscle(e.target.value)}>
+            <option value="">Any</option>
+            {MUSCLE_OPTIONS.map((m) => (
+              <option key={m} value={m}>
+                {m}
+              </option>
+            ))}
+          </select>
         </label>
 
         <label className="ccField">
@@ -56,30 +109,48 @@ export default function ExerciseFinder() {
             onChange={(e) => setDifficulty(e.target.value)}
           >
             <option value="">Any</option>
-            <option value="beginner">Beginner</option>
-            <option value="intermediate">Intermediate</option>
-            <option value="expert">Expert</option>
+            {DIFFICULTY_OPTIONS.map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
           </select>
         </label>
 
         <label className="ccField">
           <span className="muted">Equipment</span>
+
+          {/* Option A (recommended): keep text input for partial matches */}
           <input
             value={equipment}
             onChange={(e) => setEquipment(e.target.value)}
+            placeholder="dumbbell, flat bench…"
           />
+
+          {/* Option B: switch to dropdown (uncomment to use)
+          <select value={equipment} onChange={(e) => setEquipment(e.target.value)}>
+            <option value="">Any</option>
+            {EQUIPMENT_OPTIONS.map((eq) => (
+              <option key={eq} value={eq}>
+                {eq}
+              </option>
+            ))}
+          </select>
+          */}
         </label>
 
         <label className="ccField">
           <span className="muted">Type</span>
-          <input
-            placeholder="strength, cardio…"
-            value={type}
-            onChange={(e) => setType(e.target.value)}
-          />
+          <select value={type} onChange={(e) => setType(e.target.value)}>
+            <option value="">Any</option>
+            {TYPE_OPTIONS.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
         </label>
 
-        {/* Match your page buttons */}
         <button className="btnPrimary" type="submit" disabled={loading}>
           {loading ? "Searching..." : "Get Exercises"}
         </button>
@@ -91,7 +162,6 @@ export default function ExerciseFinder() {
         </div>
       ) : null}
 
-      {/* Results using your Command Center list style */}
       {results.length === 0 && !loading ? (
         <div className="ccPlaceholder muted" style={{ marginTop: 10 }}>
           Try: chest + dumbbell + beginner

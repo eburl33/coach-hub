@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import Layout from "../layouts/AppLayout";
-import ExerciseFinder from "../components/ExerciseFinder";
 
 /* Helper tools */
 
@@ -395,10 +394,6 @@ export default function CommandCenter() {
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className="panel ccWide">
-          <ExerciseFinder />
         </div>
 
         <div className="panel ccWide">

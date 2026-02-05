@@ -55,20 +55,6 @@
   width: 100%;
   max-width: 240px;
 }
-.remindersHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.remindersHint {
-  font-size: 12px;
-  white-space: nowrap;
-}
-@media (max-width: 600px) {
-  .remindersHeader {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
+.panel {
+  min-height: 0;
 }

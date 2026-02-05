@@ -1,12 +1,4 @@
 /*TODO / TASKS*/
-.todoList,
-.taskList {
-  list-style: none;
-  padding: 0;
-  margin: 16px 0 0;
-  display: grid;
-  gap: 10px;
-}
 
 .todoItem {
   display: grid;
@@ -76,13 +68,6 @@
   min-width: 0;
 }
 
-.todoList {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: stretch; /* width only */
-}
-
 .todoItem {
   display: grid;
   grid-template-columns: 1fr auto auto;
@@ -96,12 +81,6 @@
   height: auto; /* prevents stretch */
 }
 
-.todoList:empty::after {
-  content: "No reminders yet";
-  color: #9aa0a6;
-  font-size: 0.9rem;
-  padding: 12px;
-}
 /* Prevent MUI outlined TextField label from getting clipped */
 .todoInputRow {
   padding-top: 8px; /* creates room for the label */
@@ -128,12 +107,6 @@
 /* Allow reminder text to wrap */
 .reminderItem,
 .todoItem,
-.listItem {
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: break-word;
-  line-height: 1.4;
-}
 .reminderText {
   white-space: normal;
   word-break: break-word;
@@ -166,32 +139,15 @@
   opacity: 1;
   transform: translateY(0);
 }
-.remindersPanel .panelHeader {
+nel .panelHeader {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
 }
 
-.remindersPanel .hoverHint {
-  opacity: 0;
-  transform: translateY(-2px);
-  transition: 180ms ease;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.remindersPanel:hover .hoverHint {
-  opacity: 1;
-  transform: translateY(0);
-}
 /* Allow reminder panel to grow vertically */
 .remindersBody,
-.todoList {
-  overflow: visible;
-}
 .todoText {
   flex: 1;
   min-width: 0;
@@ -208,12 +164,104 @@
 }
 .todoText,
 .todoItem,
-.todoList {
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text);
-}
 .todoText {
-  letter-spacing: 0.01em;
+  letter-spacing: 0.01.remindersPaem;
+}
+.todoList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-height: 600px;
+  overflow-y: auto;
+  min-height: 0;
+}
+.todoList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todoItem {
+  min-width: 0;
+}
+
+.todoText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.todoList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todoItem {
+  min-width: 0;
+}
+.todoList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todoItem,
+.todoText {
+  min-width: 0;
+}
+
+.todoText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Reminders panel structure */
+.remindersPanel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* The body holds the form + list */
+.remindersBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* gives breathing room so it won't sit on the list */
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-top: 10px; /* keeps form off the header divider */
+}
+
+/* The "add task" row */
+.todoForm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0; /* kills weird default form spacing */
+}
+
+/* Let the input grow, keep button natural */
+.todoForm .MuiTextField-root {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.todoForm .MuiButton-root {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* The list is the ONLY scroll area */
+.remindersBody .todoList {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 6px 8px 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
 }

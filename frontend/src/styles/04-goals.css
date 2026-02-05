@@ -56,3 +56,25 @@
   margin-top: 2px;
   font-size: 13px;
 }
+/* Make the Workout Builder sit nicely under clientGrid */
+.workoutPanelWrap {
+  margin-top: 18px;
+}
+
+/* Keep the panel consistent */
+.workoutPanel {
+  /* optional: if you want the same internal behavior */
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.goalList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-height: 720px;
+  /* overflow-y: auto; */
+  /* min-height: 720px; */
+}

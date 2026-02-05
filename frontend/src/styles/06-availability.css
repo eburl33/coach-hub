@@ -136,3 +136,6 @@
   flex: 1;
   overflow: hidden; /* no scrollbar */
 }
+.availabilityPanel {
+  max-height: 300px;
+}

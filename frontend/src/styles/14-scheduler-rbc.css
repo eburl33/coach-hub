@@ -261,3 +261,27 @@
 .schedulerCard .rbc-agenda-table tbody > tr > td {
   padding: 10px 12px;
 }
+
+/* --- Toolbar responsive fix (prevents label + buttons from colliding) --- */
+@media (max-width: 1150px) {
+  .schedulerCard .rbc-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* Put the label on its own line */
+  .schedulerCard .rbc-toolbar .rbc-toolbar-label {
+    order: -1;
+    flex: 1 0 100%;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Button groups wrap nicely */
+  .schedulerCard .rbc-toolbar .rbc-btn-group {
+    flex: 0 0 auto;
+    white-space: normal; /* allow buttons to wrap if needed */
+  }
+}

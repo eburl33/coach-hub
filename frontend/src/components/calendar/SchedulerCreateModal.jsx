@@ -32,8 +32,11 @@ export default function SchedulerCreateModal({
   useEffect(() => {
     if (!slot) return;
 
-    setStartAt(moment(slot.start).format("YYYY-MM-DDTHH:mm"));
-    setEndAt(moment(slot.end).format("YYYY-MM-DDTHH:mm"));
+    const start = moment(slot.start);
+    const end = moment(slot.start).add(1, "hour");
+
+    setStartAt(moment(start).format("YYYY-MM-DDTHH:mm"));
+    setEndAt(moment(end).format("YYYY-MM-DDTHH:mm"));
     setSelectedClientId("");
     setAppointmentType("Strength");
     setError("");

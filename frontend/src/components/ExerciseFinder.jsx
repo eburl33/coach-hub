@@ -49,9 +49,9 @@ const EQUIPMENT_OPTIONS = [
 ];
 
 export default function ExerciseFinder() {
-  const [muscle, setMuscle] = useState("chest");
-  const [difficulty, setDifficulty] = useState("beginner");
-  const [equipment, setEquipment] = useState("dumbbell");
+  const [muscle, setMuscle] = useState("");
+  const [difficulty, setDifficulty] = useState("");
+  const [equipment, setEquipment] = useState("");
   const [type, setType] = useState("");
 
   const [results, setResults] = useState([]);
@@ -92,7 +92,9 @@ export default function ExerciseFinder() {
       <form className="ccExerciseForm" onSubmit={onSubmit}>
         <label className="ccField">
           <span className="muted">Muscle</span>
-          <select value={muscle} onChange={(e) => setMuscle(e.target.value)}>
+          <select value={muscle} onChange={(e) => setMuscle(e.target.value)}
+          placeholder="chest"
+          >
             <option value="">Any</option>
             {MUSCLE_OPTIONS.map((m) => (
               <option key={m} value={m}>
@@ -107,6 +109,7 @@ export default function ExerciseFinder() {
           <select
             value={difficulty}
             onChange={(e) => setDifficulty(e.target.value)}
+            placeholder="beginner"
           >
             <option value="">Any</option>
             {DIFFICULTY_OPTIONS.map((d) => (

@@ -91,3 +91,49 @@ body,
   letter-spacing: 0.18em;
   font-weight: 700;
 }
+.exerciseForm {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+  margin-top: 10px;
+}
+
+.exerciseForm .field input,
+.exerciseForm .field select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 24, 40, 0.12);
+  background: #fff;
+}
+
+.exerciseForm .btn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 24, 40, 0.12);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.exerciseResults {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.exerciseCard {
+  border: 1px solid rgba(16, 24, 40, 0.12);
+  border-radius: 12px;
+  padding: 12px;
+  background: #fff;
+}
+
+.exerciseTitle {
+  font-weight: 800;
+}
+
+.exerciseInst {
+  margin-top: 6px;
+}

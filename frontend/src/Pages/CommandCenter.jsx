@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import Layout from "../layouts/AppLayout";
+import ExerciseFinder from "../components/ExerciseFinder";
 
-/* ---------------- Helper tools ---------------- */
+/* Helper tools */
 
 const CLIENT_COLORS = [
   "#2563EB", // blue
@@ -44,7 +45,7 @@ function isSameDay(a, b) {
   );
 }
 
-/* ---------------- Mock Generator ---------------- */
+/* Mock generator */
 
 function generateMockData() {
   const now = Date.now();
@@ -110,7 +111,6 @@ function generateMockData() {
     "{name} reported low energy this week",
   ];
 
-  // Clients
   const clientCount = randInt(10, 22);
   const clients = Array.from({ length: clientCount }, (_, i) => {
     const name = `${pick(firstNames)} ${pick(lastNames)}`;
@@ -122,11 +122,9 @@ function generateMockData() {
     };
   });
 
-  // Sessions: generate a mix of upcoming today + completed earlier this month
   const sessions = [];
   const upcomingTodayCount = randInt(3, 8);
 
-  // Upcoming today: within next 6–10 hours, spaced out
   const baseHour = clamp(new Date().getHours(), 7, 14);
   for (let i = 0; i < upcomingTodayCount; i++) {
     const client = pick(clients);
@@ -149,7 +147,6 @@ function generateMockData() {
     });
   }
 
-  // Completed this month: random days since month start
   const completedCount = randInt(12, 45);
   const daysInMonthSoFar = Math.max(
     1,
@@ -175,7 +172,6 @@ function generateMockData() {
     });
   }
 
-  // Tasks (top 5)
   const tasks = Array.from({ length: 8 }, (_, i) => {
     const client = pick(clients);
     const template = pick(taskTemplates);
@@ -185,7 +181,6 @@ function generateMockData() {
     return { id: `t-${i}`, label, priority, due };
   });
 
-  // Progress signals (wins + flags)
   const signals = Array.from({ length: 4 }, (_, i) => {
     const client = pick(clients);
     const type = pick(["Win", "Win", "Flag"]); // weighted
@@ -200,10 +195,9 @@ function generateMockData() {
   return { clients, sessions, tasks, signals };
 }
 
-/* ---------------- Component ---------------- */
+/* Component */
 
 export default function CommandCenter() {
-  // generates fresh mock data per refresh (and stays stable per render)
   const { clients, sessions, tasks, signals } = useMemo(
     () => generateMockData(),
     [],
@@ -222,12 +216,10 @@ export default function CommandCenter() {
     (s) => s.status === "upcoming",
   ).length;
 
-  // Revenue: completed sessions in current month
   const mtdRevenue = sessions
     .filter((s) => s.status === "completed" && s.startISO >= mStart)
     .reduce((sum, s) => sum + Number(s.price || 0), 0);
 
-  // Needs attention: no session in last 7 days (any status)
   const sevenDaysAgo = now - 7 * 24 * 60 * 60 * 1000;
   const needsAttention = clients.filter((c) => {
     const last = sessions
@@ -236,7 +228,6 @@ export default function CommandCenter() {
     return !last || last.startISO < sevenDaysAgo;
   }).length;
 
-  // Revenue breakdown by client (MTD)
   const revenueByClient = clients
     .map((c) => {
       const revenue = sessions
@@ -273,7 +264,6 @@ export default function CommandCenter() {
             <h1 className="pageTitle" style={{ margin: 0 }}>
               Command Center
             </h1>
-
             <span className="ccBadge isPro">PRO</span>
           </div>
 
@@ -288,7 +278,6 @@ export default function CommandCenter() {
         </div>
       </div>
 
-      {/* Stat Row */}
       <section className="ccStats">
         <div className="panel statCard">
           <div className="statLabel">Today’s Sessions</div>
@@ -320,7 +309,6 @@ export default function CommandCenter() {
         </div>
       </section>
 
-      {/* Main Grid */}
       <section className="ccGrid">
         <div className="panel ccWide">
           <div className="panelHeaderRow">
@@ -407,6 +395,10 @@ export default function CommandCenter() {
               </li>
             ))}
           </ul>
+        </div>
+
+        <div className="panel ccWide">
+          <ExerciseFinder />
         </div>
 
         <div className="panel ccWide">

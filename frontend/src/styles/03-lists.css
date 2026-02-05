@@ -82,7 +82,7 @@
     background 0.15s ease,
     box-shadow 0.15s ease,
     transform 0.08s ease;
-    background: color-mix(in srgb, var(--client-color) 6%, white);
+  background: color-mix(in srgb, var(--client-color) 6%, white);
 }
 
 .clientRow:hover {
@@ -213,4 +213,27 @@
   display: flex;
   align-items: center;
   gap: 10px;
+}
+.ccExerciseForm {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 10px;
+  align-items: end;
+  margin-top: 10px;
+}
+
+.ccExerciseForm .ccField input,
+.ccExerciseForm .ccField select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(16, 24, 40, 0.12);
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.ccExerciseForm .ccField span.muted {
+  display: inline-block;
+  margin-bottom: 6px;
 }

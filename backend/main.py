@@ -1,4 +1,7 @@
+import os
+import httpx
 from fastapi import FastAPI, HTTPException, Query
+from dotenv import load_dotenv
 from datetime import date, datetime, timedelta
 from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional
@@ -29,7 +32,12 @@ from schemas import (
     WeeklyAvailabilityIn,
 )
 
+load_dotenv()
+
 app = FastAPI()
+
+API_URL = os.getenv("EXTERNAL_BASE_URL")
+API_KEY = os.getenv("API_NINJAS_API_KEY")
 
 origins = ["http://localhost:5173", "http://localhost:8000"]
 
@@ -40,6 +48,42 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.get("/api/external/exercises")
+async def get_exercises(
+    muscle: str | None = None,
+    difficulty: str | None = None,
+    equipment: str | None = None,
+    type: str | None = None,
+    limit: int = Query(6, ge=1, le=50),
+):
+    if not API_URL or not API_KEY:
+        raise HTTPException(status_code=500, detail="Missing API config in backend env")
+
+    params = {}
+    if muscle:
+        params["muscle"] = muscle
+    if difficulty:
+        params["difficulty"] = difficulty
+    if equipment:
+        params["equipment"] = equipment
+    if type:
+        params["type"] = type
+
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            r = await client.get(
+                API_URL,
+                params=params,
+                headers={"X-Api-Key": API_KEY, "Accept": "application/json"},
+            )
+        if r.status_code >= 400:
+            raise HTTPException(status_code=r.status_code, detail=r.text)
+        data = r.json()
+        return data[:limit] if isinstance(data, list) else data
+    except Exception:
+        raise HTTPException(status_code=502, detail="External API request failed")
 
 
 # get all clients

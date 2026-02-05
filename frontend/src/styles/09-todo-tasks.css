@@ -1,16 +1,4 @@
 /*TODO / TASKS*/
-
-.todoItem {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border: 1px solid #e6e6e6;
-  border-radius: 10px;
-  background: #fff;
-}
-
 .todoText {
   min-width: 0;
   white-space: normal;
@@ -68,18 +56,6 @@
   min-width: 0;
 }
 
-.todoItem {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border: 1px solid #e6e6e6;
-  border-radius: 10px;
-  background: #fff;
-
-  height: auto; /* prevents stretch */
-}
 
 /* Prevent MUI outlined TextField label from getting clipped */
 .todoInputRow {
@@ -167,25 +143,6 @@ nel .panelHeader {
 .todoText {
   letter-spacing: 0.01.remindersPaem;
 }
-.todoList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 8px;
-  max-height: 600px;
-  overflow-y: auto;
-  min-height: 0;
-}
-.todoList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.todoItem {
-  min-width: 0;
-}
 
 .todoText {
   min-width: 0;
@@ -193,25 +150,7 @@ nel .panelHeader {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.todoList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
 
-.todoItem {
-  min-width: 0;
-}
-.todoList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.todoItem,
-.todoText {
-  min-width: 0;
-}
 
 .todoText {
   overflow: hidden;
@@ -264,4 +203,71 @@ nel .panelHeader {
   list-style: none;
   display: grid;
   gap: 10px;
+}
+
+
+/* Panel container that holds the reminders content */
+.remindersPanel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* CRITICAL when inside grids */
+}
+
+/* If you have a wrapper around the list area, apply min-height:0 too */
+.remindersPanel .panelBody,
+.remindersPanel .todoWrap,
+.remindersPanel .todoContent {
+  min-height: 0;
+}
+
+/* Form stays natural height, list takes the remaining space */
+.todoForm {
+  flex: 0 0 auto;
+}
+
+/* List becomes the scroll region and DOES NOT stretch rows */
+.todoList {
+  flex: 1 1 auto;
+  min-height: 0;          /* CRITICAL: lets overflow scroll instead of stretching children */
+  overflow-y: auto;
+  align-content: start;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+
+  display: grid;          /* Use flex here to avoid grid row stretching entirely */
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 6px;     /* keeps scrollbar off the content */
+}
+
+/* Each item is a fixed-size "card" */
+.todoItem {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 12px;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  background: #fff;
+
+  height: 64px;           /* HARD FIX: prevents expansion when others are deleted */
+  flex: 0 0 auto;         /* ensures flex doesn't stretch items */
+  overflow: hidden;       /* keep content from pushing height */
+}
+
+/* Keep text from forcing the row taller; clamp to 2 lines */
+.todoText {
+  min-width: 0;
+  overflow: hidden;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+
+  line-height: 1.25;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }

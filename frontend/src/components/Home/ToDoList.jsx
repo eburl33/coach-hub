@@ -158,11 +158,6 @@ function ToDoList() {
                 sx={{ flex: 1 }}
               />
             ) : (
-              <Tooltip
-                title={task.description || "(no description)"}
-                placement="top"
-                arrow
-              >
                 <span
                   className="todoText"
                   onDoubleClick={() => {
@@ -172,7 +167,6 @@ function ToDoList() {
                 >
                   {task.description || "no task"}
                 </span>
-              </Tooltip>
             )}
 
             <Checkbox

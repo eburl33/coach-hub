@@ -57,7 +57,13 @@ class DBTrainer(Base):
 class DBWorkout(Base):
     __tablename__ = "workouts"
     workout_id: Mapped[int] = mapped_column(primary_key=True, index=True)
-    description: Mapped[str] = mapped_column()
+    description: Mapped[str | None] = mapped_column()
+    name: Mapped[str | None] = mapped_column()
+    muscle: Mapped[str | None] = mapped_column()
+    difficulty: Mapped[str | None] = mapped_column()
+    equipment: Mapped[str | None] = mapped_column()
+    type: Mapped[str | None] = mapped_column()
+    instructions: Mapped[str | None] = mapped_column()
     client_id: Mapped[int] = mapped_column()
     created_at: Mapped[datetime] = mapped_column(
         server_default=func.now(), nullable=False
@@ -158,6 +164,12 @@ def get_all_workouts() -> list[WorkoutOut]:
                 WorkoutOut(
                     workout_id=db_workout.workout_id,
                     description=db_workout.description,
+                    name=getattr(db_workout, "name", None),
+                    muscle=getattr(db_workout, "muscle", None),
+                    difficulty=getattr(db_workout, "difficulty", None),
+                    equipment=getattr(db_workout, "equipment", None),
+                    type=getattr(db_workout, "type", None),
+                    instructions=getattr(db_workout, "instructions", None),
                     client_id=db_workout.client_id,
                     created_at=db_workout.created_at,
                 )
@@ -296,9 +308,16 @@ def get_workout(workout_id: int) -> WorkoutOut | None:
         workout = WorkoutOut(
             workout_id=db_workout.workout_id,
             description=db_workout.description,
+            name=getattr(db_workout, "name", None),
+            muscle=getattr(db_workout, "muscle", None),
+            difficulty=getattr(db_workout, "difficulty", None),
+            equipment=getattr(db_workout, "equipment", None),
+            type=getattr(db_workout, "type", None),
+            instructions=getattr(db_workout, "instructions", None),
             client_id=db_workout.client_id,
             created_at=db_workout.created_at,
         )
+
         return workout
 
 
@@ -377,9 +396,16 @@ def create_workout(workout: CreateWorkout) -> WorkoutOut:
         workout_out = WorkoutOut(
             workout_id=db_workout.workout_id,
             description=db_workout.description,
+            name=getattr(db_workout, "name", None),
+            muscle=getattr(db_workout, "muscle", None),
+            difficulty=getattr(db_workout, "difficulty", None),
+            equipment=getattr(db_workout, "equipment", None),
+            type=getattr(db_workout, "type", None),
+            instructions=getattr(db_workout, "instructions", None),
             client_id=db_workout.client_id,
             created_at=db_workout.created_at,
         )
+
     return workout_out
 
 
@@ -554,6 +580,12 @@ def update_workout(workout_id: int, update_workout: UpdateWorkout) -> WorkoutOut
         return WorkoutOut(
             workout_id=db_workout.workout_id,
             description=db_workout.description,
+            name=getattr(db_workout, "name", None),
+            muscle=getattr(db_workout, "muscle", None),
+            difficulty=getattr(db_workout, "difficulty", None),
+            equipment=getattr(db_workout, "equipment", None),
+            type=getattr(db_workout, "type", None),
+            instructions=getattr(db_workout, "instructions", None),
             client_id=db_workout.client_id,
             created_at=db_workout.created_at,
         )

@@ -30,6 +30,7 @@ from schemas import (
     CreateAvailability,
     UpdateAvailability,
     WeeklyAvailabilityIn,
+    NinjaExerciseIn,
 )
 
 load_dotenv()
@@ -223,6 +224,30 @@ def create_trainer_endpoint(trainer: CreateTrainer) -> TrainerOut:
 # create workout
 @app.post("/api/workouts")
 def create_workout_endpoint(workout: CreateWorkout) -> WorkoutOut:
+    workout_in = db.create_workout(workout)
+    if not workout_in:
+        raise HTTPException(status_code=400, detail="Failed to create workout")
+    return workout_in
+
+
+def exercise_to_workout(ex: NinjaExerciseIn, client_id: int) -> CreateWorkout:
+    return CreateWorkout(
+        name=ex.name,
+        muscle=ex.muscle,
+        difficulty=ex.difficulty,
+        type=ex.type,
+        instructions=ex.instructions,
+        description=ex.name,
+        client_id=client_id,
+    )
+
+
+# adding api exercise to workouts
+@app.post("/api/clients/{client_id/workouts/from-exercise}")
+def add_workout_from_exercise_endpoint(
+    client_id: int, ex: NinjaExerciseIn
+) -> WorkoutOut:
+    workout = exercise_to_workout(ex, client_id)
     workout_in = db.create_workout(workout)
     if not workout_in:
         raise HTTPException(status_code=400, detail="Failed to create workout")

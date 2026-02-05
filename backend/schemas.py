@@ -19,9 +19,24 @@ class TrainerOut(BaseModel):
 
 class WorkoutOut(BaseModel):
     workout_id: int
-    description: str
+    description: str | None = None
+    name: str | None = None
+    muscle: str | None = None
+    difficulty: str | None = None
+    equipment: str | None = None
+    type: str | None = None
+    instructions: str | None = None
     client_id: int
     created_at: datetime
+
+
+class NinjaExerciseIn(BaseModel):
+    name: str
+    muscle: str | None = None
+    difficulty: str | None = None
+    equipment: str | None = None
+    type: str | None = None
+    instructions: str | None = None
 
 
 class CreateClient(BaseModel):
@@ -37,7 +52,13 @@ class CreateTrainer(BaseModel):
 
 
 class CreateWorkout(BaseModel):
-    description: str
+    description: str | None = None
+    name: str | None = None
+    muscle: str | None = None
+    difficulty: str | None = None
+    equipment: str | None = None
+    type: str | None = None
+    instructions: str | None = None
     client_id: int
 
 

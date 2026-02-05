@@ -15,6 +15,12 @@ CREATE TABLE IF NOT EXISTS clients (
 CREATE TABLE IF NOT EXISTS workouts (
     workout_id SERIAL PRIMARY KEY,
     description TEXT,
+    name VARCHAR(100),
+    muscle VARCHAR(50),
+    difficulty VARCHAR(50),
+    equipment VARCHAR(100),
+    type VARCHAR(50),
+    instructions TEXT,
     client_id INT REFERENCES clients(client_id) ON DELETE CASCADE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

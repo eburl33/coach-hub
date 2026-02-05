@@ -1,21 +1,7 @@
-/*DASH LAYOUT VARIANTS*/
-.dashLayout {
-  display: grid;
-  grid-template-columns: 1fr 1.8fr; /* left vs right width */
-  grid-template-rows: auto auto; /* row 1 = clients, row 2 = availability */
-  gap: 16px;
-  align-items: stretch;
-}
-
 /* place items */
 .clientsPanel {
   grid-column: 1;
   grid-row: 1;
-}
-
-.availabilityPanel {
-  grid-column: 1;
-  grid-row: 2;
 }
 
 /* snapshot spans both rows so its top aligns with clients
@@ -31,24 +17,10 @@
   min-width: 0;
 }
 
-.dashLayout {
-  display: grid;
-  grid-template-columns: 1fr 1.8fr;
-  grid-template-rows: auto auto;
-  gap: 16px;
-  align-items: stretch;
-}
-
 /* placement */
 .clientsPanel {
   grid-column: 1;
   grid-row: 1;
-  min-width: 0;
-}
-
-.availabilityPanelWrap {
-  grid-column: 1;
-  grid-row: 2;
   min-width: 0;
 }
 
@@ -68,4 +40,56 @@
 .availabilityPanelWrap,
 .progressPanel {
   min-width: 0;
+}
+
+/* Row 1 */
+.clientsPanel {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.progressPanel {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Row 2: full width */
+.availabilityPanelWrap {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.clientsPanel .panel,
+.progressPanel .panel {
+  height: 640px; /* tweak 600–720 if needed */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Clients list scrolls inside */
+.clientsPanel .list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Progress snapshot scrolls inside if it overflows */
+.progressPanel {
+  min-height: 0;
+}
+.progressPanel .panel {
+  overflow-y: auto;
+}
+/* Bottom builder should feel roomy */
+.availabilityPanelWrap .availabilityBody {
+  padding-top: 6px;
+}
+
+.dashLayout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  grid-template-rows: 640px auto; /* <-- CAP row 1 */
+  gap: 18px;
+  align-items: stretch;
+  min-height: 0;
 }

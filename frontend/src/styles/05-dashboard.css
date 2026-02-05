@@ -1,61 +1,9 @@
-/*DASHBOARD LAYOUT*/
-.dash {
-  display: grid;
-  grid-template-columns: 360px 1fr;
-  gap: 18px;
-  align-items: start;
-  width: 100%;
-}
-
-/* On smaller screens, stack */
-@media (max-width: 980px) {
-  .dash {
-    grid-template-columns: 1fr;
-  }
-}
-
-.dashLeft,
-.dashRight {
-  min-width: 0; /*prevents overlap caused by children overflow */
-}
-
-/* left column stacks panels nicely */
-.dashLeft {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-/* right column: progress snapshot */
-.dashRight {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  min-width: 0;
-}
-
-/* Responsive dash */
-@media (max-width: 860px) {
-  .dash {
-    grid-template-columns: 1fr;
-  }
-}
 /* Client list row: remove pastel background */
 .clientRow {
   background: #fff !important; /* kills any pastel */
   border: 1px solid rgba(16, 24, 40, 0.12);
   border-radius: 12px;
   padding: 0; /* row padding handled by the link */
-}
-
-/* Make entire row clickable + aligned */
-.clientLink {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  color: inherit;
-  text-decoration: none;
 }
 
 /* Hover */
@@ -78,11 +26,6 @@
   line-height: 1.2;
 }
 
-/* Active client (NavLink adds .active) */
-.clientLink.active {
-  border-radius: 10px;
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
-}
 /* --- Dashboard Clients list: clean rows + dot --- */
 
 .clientRow {
@@ -102,11 +45,6 @@
   background: #fff;
   color: inherit;
   text-decoration: none;
-}
-
-/* Hover */
-.clientLink:hover {
-  background: rgba(16, 24, 40, 0.03);
 }
 
 /* Active (current route) */
@@ -138,17 +76,6 @@
   display: inline-block;
   flex-shrink: 0;
 }
-.clientLink {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.clientLink {
-  display: flex;
-  align-items: center;
-  gap: 12px; /* <-- increases space */
-  padding: 10px 12px;
-}
 
 /* Dot */
 .clientColorSwatch {
@@ -178,4 +105,516 @@
 
   margin-right: 10px; /* <-- THIS forces space */
   flex-shrink: 0;
+}
+
+.workoutPanelWrap {
+  grid-column: 1 / -1; /* full width */
+}
+.clientsPanel {
+  min-height: 0;
+}
+
+.clientsCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.clientsList {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+/* Clients card layout */
+.clientsCard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollable client list */
+.clientsCard .clientsList {
+  flex: 1;
+  min-height: 0; /* critical for scrolling */
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+}
+
+/* Clients card must be a flex column for the list to fill space */
+.clientsCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* This wrapper fills the remaining height under the header */
+.clientsListWrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden; /* keeps scroll inside the UL */
+}
+
+/* The UL becomes the scroll container and fills the wrapper */
+.clientsList {
+  height: 100%;
+  overflow-y: auto;
+  margin: 0;
+  padding-right: 6px;
+}
+
+.clientsCard {
+  height: 100%;
+  min-height: 0;
+}
+
+.clientsCard,
+.calendarCard {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.clientsListWrap {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.clientsList {
+  height: 100%;
+  overflow-y: auto;
+  min-height: 0;
+}
+.clientsCard {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.clientsListWrap {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.clientsList {
+  height: 100%;
+  overflow-y: auto;
+  min-height: 0;
+}
+/* Clients card: header stays fixed, body becomes scroll area */
+.clientsCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* header should not flex */
+.clientsCard .panelHeader {
+  flex: 0 0 auto;
+}
+
+/* wrapper fills remaining space */
+.clientsListWrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden; /* important: prevents card from growing */
+}
+
+/* UL is the scroll container */
+.clientsList {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+
+  list-style: none;
+  margin: 0;
+  padding: 0 6px 8px 0;
+
+  display: grid;
+  gap: 10px;
+
+  /* prevents rows from shrinking */
+  grid-auto-rows: 48px;
+}
+.clientRow {
+  margin: 0;
+  padding: 0;
+}
+
+/* The clickable box owns the visuals */
+.clientLink {
+  height: 48px; /* fixed height */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 12px;
+  border: 1px solid rgba(16, 24, 40, 0.12);
+  border-radius: 12px;
+  background: #fff;
+
+  color: inherit;
+  text-decoration: none;
+
+  min-width: 0; /* allows ellipsis */
+}
+
+.clientLink:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.clientLink:focus {
+  outline: none; /* removes browser outline */
+}
+
+.clientLink:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+}
+
+.clientLink.active {
+  border-color: rgba(249, 115, 22, 0.45);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+.clientColorSwatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--client-color);
+  flex: 0 0 10px;
+}
+
+.clientName {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.clientsCard {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* key */
+}
+
+.clientsListWrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.clientsList {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+
+  list-style: none;
+  margin: 0;
+  padding: 0 6px 8px 0;
+
+  display: grid;
+  gap: 10px;
+  grid-auto-rows: 48px; /* fixed row height */
+}
+/* Workout panel layout */
+.workoutPanel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.goalAlertsWrap {
+  grid-column: 1 / -1;
+}
+.goalAlertsWrap {
+  grid-column: 1 / -1;
+}
+/* ================= Dashboard Typography ================= */
+
+/* Secondary / meta text */
+.clientsCard .muted,
+.progressPanel .muted,
+.goalFollowups .muted,
+.progressPanel .goalMeta {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Status pills / buttons */
+.progressPanel .pill,
+.goalFollowups .pill,
+.goalFollowups button,
+.progressPanel .tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+.
+/* Make clients card a vertical flex container */
+.clientsCard {
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* VERY important */
+}
+
+/* Header stays fixed */
+.clientsCard .panelHeader {
+  flex-shrink: 0;
+}
+
+/* List wrapper fills remaining space */
+.clientsCard .clientsListWrap {
+  flex: 1 1 auto;
+  min-height: 0; /* VERY important */
+  overflow: hidden;
+  display: flex;
+}
+
+/* Actual scroll area */
+.clientsCard .clientsList {
+  flex: 1 1 auto;
+  min-height: 0; /* VERY important */
+  overflow-y: auto;
+}
+
+.clientRow:hover {
+  background: color-mix(in srgb, var(--client-color) 22%, white);
+  box-shadow: inset 0 0 0 1px var(--client-color);
+}
+
+/* keep links clean inside list rows */
+.clientRow a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  width: 100%;
+}
+
+/* keyboard focus support */
+.clientRow:focus-within {
+  box-shadow: 0 0 0 2px var(--client-color);
+}
+
+.clientColorSwatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--client-color);
+  flex: 0 0 auto;
+}
+
+/* Header stays natural height */
+.clientsCard .panelHeader {
+  flex: 0 0 auto;
+}
+
+/* UL becomes the scroll area */
+.clientsList {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.workoutPanelWrap {
+  grid-column: 1 / -1;
+}
+.clientsCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* fills the 560px row */
+  min-height: 0;
+}
+
+.clientsListWrap {
+  flex: 1 1 auto; /* takes remaining space under header */
+  min-height: 0;
+  overflow: hidden; /* forces scrolling to happen inside UL */
+}
+/* Client page layout */
+.clientGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.clientGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 18px;
+  align-items: start;
+}
+
+/* Goals takes the full left column */
+.clientGrid > :first-child {
+  grid-row: span 2;
+}
+
+@media (min-width: 900px) {
+  .clientGrid {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .clientGrid > section:nth-child(2),
+  .clientGrid > section:nth-child(3) {
+    grid-column: 2;
+  }
+
+  .clientGrid > section:nth-child(1) {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+}
+
+.clientGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr auto; /* top row stretches, bottom hugs Notes */
+  gap: 16px;
+
+  height: min(70vh, 720px); /* gives grid “room” to push Notes down */
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* Goals = left column, spans both rows */
+.clientGrid > :nth-child(1) {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-height: 0;
+}
+
+/* Workouts = top-right */
+.clientGrid > :nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 0;
+}
+
+/* Notes = bottom-right */
+.clientGrid > :nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end; /* ensures it sits at the bottom of the grid area */
+}
+
+/* Client detail: prevent right column from shrinking */
+@media (max-width: 1000px) {
+  .clientGrid {
+    grid-template-columns: 1fr; /* stack */
+    grid-template-rows: auto;
+    height: auto; /* stop forcing a tall fixed layout */
+  }
+
+  /* Goals, Workouts, Notes all become full width */
+  .clientGrid > :nth-child(1),
+  .clientGrid > :nth-child(2),
+  .clientGrid > :nth-child(3) {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 0;
+  }
+}
+
+.clientGrid > section,
+.clientGrid .panel {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Client detail layout: prevent panel clipping */
+.clientGrid {
+  height: auto !important;
+  align-items: stretch;
+}
+
+/* Allow children to size normally */
+.clientGrid > section {
+  min-height: unset !important;
+}
+
+@media (max-width: 1100px) {
+  .clientGrid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px;
+  }
+
+  .clientGrid > section {
+    width: 100% !important;
+  }
+}
+
+.clientGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.clientGoalsPanel {
+  grid-row: 1 / span 2; /* left panel spans both rows */
+}
+.remindersPanel .hoverHint {
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: 180ms ease;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.remindersPanel:hover .hoverHint {
+  opacity: 1;
+  transform: translateY(0);
+}
+/*DASHBOARD LAYOUT*/
+.dash {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 18px;
+  align-items: start;
+  width: 100%;
+}
+.dash {
+  grid-template-columns: 1fr;
+}
+.dashLeft,
+.dashRight {
+  min-width: 0; /*prevents overlap caused by children overflow */
+}
+
+/* left column stacks panels nicely */
+.dashLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* right column: progress snapshot */
+.dashRight {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+/* On smaller screens, stack */
+@media (max-width: 980px) {
+  .dash {
+    grid-template-columns: 1fr;
+  }
 }

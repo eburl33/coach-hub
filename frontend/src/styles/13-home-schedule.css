@@ -1,102 +1,8 @@
-/*HOME GRID*/
-/* Home page generic grid*/
-.homeGrid {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: 1fr;
-}
-
-@media (min-width: 900px) {
-  .homeGrid {
-    grid-template-columns: 1fr 2fr;
-    align-items: start;
-  }
-}
-
-/* Client page layout */
-.clientGrid {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: 1fr;
-}
-
-.clientGrid {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  grid-template-rows: auto auto;
-  gap: 18px;
-  align-items: start;
-}
-
-/* Goals takes the full left column */
-.clientGrid > :first-child {
-  grid-row: span 2;
-}
-
-@media (min-width: 900px) {
-  .clientGrid {
-    grid-template-columns: 2fr 1fr;
-  }
-
-  .clientGrid > section:nth-child(2),
-  .clientGrid > section:nth-child(3) {
-    grid-column: 2;
-  }
-
-  .clientGrid > section:nth-child(1) {
-    grid-row: 1 / span 2;
-    grid-column: 1;
-  }
-}
-
-.clientGrid {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  grid-template-rows: 1fr auto; /* top row stretches, bottom hugs Notes */
-  gap: 16px;
-
-  height: min(70vh, 720px); /* gives grid “room” to push Notes down */
-  align-items: stretch;
-  min-width: 0;
-}
-
-/* Goals = left column, spans both rows */
-.clientGrid > :nth-child(1) {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  min-height: 0;
-}
-
-/* Workouts = top-right */
-.clientGrid > :nth-child(2) {
-  grid-column: 2;
-  grid-row: 1;
-  min-height: 0;
-}
-
-/* Notes = bottom-right */
-.clientGrid > :nth-child(3) {
-  grid-column: 2;
-  grid-row: 2;
-  align-self: end; /* ensures it sits at the bottom of the grid area */
-}
+/* home-schedules.css */
 
 /*HOME: QUICK ADD + SCHEDULE */
 .scheduleSection {
   margin-top: 12px;
-}
-
-.scheduleLayout {
-  display: grid;
-  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-
-.quickAddCol,
-.calendarCol {
-  min-width: 0;
-  align-self: start;
 }
 
 .calendarHeaderRow {
@@ -122,33 +28,11 @@
   .scheduleLayout {
     grid-template-columns: 1fr;
   }
+
   .scheduleHint {
     white-space: normal;
     text-align: left;
   }
-}
-
-.scheduleLayout {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 16px;
-  align-items: stretch;
-}
-
-.quickAddCol .panel {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.quickAddCol .panelBody {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: auto;
-}
-
-.scheduleLayout {
-  align-items: stretch;
 }
 
 .calendarCol {
@@ -166,106 +50,6 @@
   height: 100% !important;
 }
 
-/* Reminders panel matches calendar height */
-.quickAddCol .panel {
-  height: min(70vh, 720px); /* match whatever your calendar uses */
-  display: flex;
-  flex-direction: column;
-}
-
-.quickAddCol .panelBody {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: auto;
-}
-
-.quickAddCol .panel {
-  overflow: hidden; /*kill outer scrollbar */
-}
-
-.quickAddCol .panelBody {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto; /*single scrollbar lives here */
-}
-
-.quickAddCol .panel {
-  overflow: hidden !important; /* kills scrollbar on the panel */
-  height: min(70vh, 720px); /* whatever you're matching to calendar */
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.quickAddCol .panelBody {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto !important; /* the ONLY scrollbar */
-  overflow-x: hidden !important; /* prevents sideways scrollbar */
-}
-
-.todoList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.todoItem {
-  min-width: 0;
-}
-
-.todoText {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.quickAddCol .panel {
-  overflow: hidden !important;
-  height: min(70vh, 720px);
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.quickAddCol .panelBody {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-}
-
-.todoList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.todoItem,
-.todoText {
-  min-width: 0;
-}
-
-.todoText {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.quickAddCol .panel {
-  height: min(70vh, 720px); /* match calendar card height */
-  display: flex;
-  flex-direction: column;
-  overflow: hidden; /* Added so outer panel does NOT scroll */
-  min-height: 0;
-}
-
-.quickAddCol .panelBody {
-  overflow: hidden !important; /* kills scrollbar #1 */
-  min-height: 0;
-}
-
 .quickAddCol .todoList {
   flex: 1 1 auto;
   min-height: 0;
@@ -281,6 +65,7 @@
   display: flex;
   flex-direction: column;
 }
+
 /* Reminders header row (match calendar hint behavior) */
 .remindersHeaderRow {
   display: flex;
@@ -297,31 +82,11 @@
   font-weight: 700;
 }
 
-/* Hint (right aligned like calendar) */
-.remindersHint {
-  margin: 0;
-  text-align: right;
-  font-size: 12px;
-  line-height: 1.2;
-
-  /* wrap but stay right aligned */
-  max-width: 220px;
-  white-space: normal;
-}
 /* row above reminders card (match calendar hint alignment) */
 .remindersTopRow {
   display: flex;
   justify-content: flex-end; /* right align */
   margin: 0 0 8px 0;
-}
-
-/* same vibe as calendar hint */
-.remindersHint {
-  margin: 0;
-  text-align: right;
-  font-size: 12px;
-  line-height: 1.2;
-  white-space: nowrap;
 }
 
 /* push Add Task + list down inside the card */
@@ -335,10 +100,12 @@
     white-space: normal;
     text-align: left;
   }
+
   .remindersTopRow {
     justify-content: flex-start;
   }
 }
+
 .brandTitle {
   font-weight: 700;
   letter-spacing: 0.08em; /* less than login so it reads better as a sentence */
@@ -348,6 +115,7 @@
 .brandTitle .brandWord {
   letter-spacing: 0.14em; /* match login "CoachHub" feel */
 }
+
 .homeHeroTitle {
   text-align: center;
   font-weight: 800;
@@ -361,8 +129,8 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
-/* Homepage Title Bar */
 
+/* Homepage Title Bar */
 .homeTitleBar {
   width: fit-content;
   margin: 0 auto 28px auto;
@@ -374,23 +142,96 @@
   backdrop-filter: none;
 }
 
-/* Main Title */
+/* Reminders card: keep it tighter */
+.remindersPanel {
+  height: 520px; /* adjust: try 480–560 depending on your taste */
+  display: flex;
+  flex-direction: column;
+}
 
+/* This is the scrolling area inside reminders */
+.remindersPanel .todoScroll {
+  overflow: auto;
+  flex: 1;
+  padding-right: 6px; /* keeps scrollbar from covering content */
+}
+/* Homepage Main Title */
 .pageTitle.brandTitle {
   margin: 0;
 
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 800;
 
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 
-  color: #0f172a;
+  color: rgba(16, 24, 40, 0.92);
+
   text-align: center;
 
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
-.navBrand {
-  letter-spacing: 0.18em;
-  font-weight: 700;
+
+/* Highlighted brand word */
+
+.brandWord {
+  color: var(--accent); /* your orange */
+  font-weight: 800;
+
+  text-shadow: 0 2px 8px rgba(249, 115, 22, 0.45);
+}
+/* FORCE Reminders to a fixed height */
+
+/* Only list scrolls */
+.scheduleLayout .quickAddCol .panel.remindersPanel .remindersBody .todoList {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+.remindersHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.remindersHint {
+  font-size: 12px;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .remindersHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+/* The grid that contains left column + calendar column */
+.scheduleLayout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+/* Stack left column nicely */
+.quickAddCol {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 18px;
+}
+/* Make body flex */
+.remindersBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Only the list scrolls */
+.remindersBody .todoList {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 6px;
 }

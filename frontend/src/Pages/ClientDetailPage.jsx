@@ -7,6 +7,7 @@ import ClientNotes from "../components/clientdetails/ClientNotes";
 import ClientWorkouts from "../components/clientdetails/ClientWorkouts";
 
 import Avatar from "@mui/material/Avatar";
+import ExerciseFinder from "../components/ExerciseFinder";
 
 function ClientDetailPage() {
   const { id } = useParams();
@@ -30,19 +31,20 @@ function ClientDetailPage() {
         const clientData = await apiGet(`/api/clients/${id}`);
         setClient(clientData);
         setNotes(clientData.notes);
-        setGoals(clientData.goals);
+
         // workouts (backend doesn’t support filtering yet)
         const allWorkouts = await apiGet("/api/workouts");
-        const filtered = allWorkouts.filter(
+        const filteredWorkouts = allWorkouts.filter(
           (w) => String(w.client_id) === String(id),
         );
-        setWorkouts(filtered);
+        setWorkouts(filteredWorkouts);
+
         // goals (backend doesn’t support filtering yet)
         const allGoals = await apiGet("/api/goals");
-        const found = allGoals.filter(
+        const foundGoals = allGoals.filter(
           (g) => String(g.client_id) === String(id),
         );
-        setGoals(found);
+        setGoals(foundGoals);
       } catch (err) {
         console.error("Failed to load client page data", err);
       } finally {
@@ -142,6 +144,7 @@ function ClientDetailPage() {
               />
             </div>
           </div>
+
           <div className="clientGrid">
             {/* LEFT */}
             <div className="clientGoalsCol">
@@ -175,6 +178,13 @@ function ClientDetailPage() {
               />
             </div>
           </div>
+
+          {/* FULL WIDTH: Quick Workout Builder (same as Dashboard) */}
+          <section className="workoutPanelWrap">
+            <div className="panel workoutPanel quickWorkoutBuilder">
+              <ExerciseFinder />
+            </div>
+          </section>
         </>
       )}
     </Layout>

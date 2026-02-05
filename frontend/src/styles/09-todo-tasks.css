@@ -1,208 +1,86 @@
-/*TODO / TASKS*/
-.todoText {
-  min-width: 0;
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-  line-height: 1.4;
-}
+/* ================================
+   REMINDERS / TODO SYSTEM (CLEAN)
+================================ */
 
-.todoItem.completed .todoText {
-  text-decoration: line-through;
-  opacity: 0.65;
-}
-
-.taskRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 12px;
-  border: 1px solid #e6e6e6;
-  border-radius: 10px;
-  background: #fff;
-}
-
-.taskRow.scheduled {
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
-}
-
-.taskText {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  line-height: 1.25;
-}
-
-.taskText strong {
-  font-size: 14px;
-  flex: 0 0 auto;
-}
-
-.slotTitle {
-  flex: 1;
-  min-width: 0;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  line-height: 1.3;
-}
-
-.todoText {
-  min-width: 0;
-}
-
-
-/* Prevent MUI outlined TextField label from getting clipped */
-.todoInputRow {
-  padding-top: 8px; /* creates room for the label */
-  overflow: visible; /* label can render without getting cut */
-}
-
-/* keeps spacing consistent */
-.todoForm {
-  margin: 0;
-}
-.panelHint {
-  margin: 0 0 8px 0;
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.3;
-  text-align: right; /* match calendar hint vibe */
-}
-/* Make task/reminder text match site typography */
-.todoText,
-.taskText {
-  font-weight: 500;
-  color: var(--text);
-}
-/* Allow reminder text to wrap */
-.reminderItem,
-.todoItem,
-.reminderText {
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: break-word;
-  line-height: 1.4;
-}
-.reminderRow {
-  display: flex;
-  gap: 8px;
-}
-
-.reminderText {
-  flex: 1;
-  min-width: 0;
-  white-space: normal;
-}
-.todoHint {
-  opacity: 0;
-  transform: translateY(-2px);
-  transition: 180ms ease;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--muted);
-  margin: 4px 0 8px;
-}
-
-.todoList:hover ~ .todoHint,
-.todoHint:hover,
-.todoForm:hover + .todoHint {
-  opacity: 1;
-  transform: translateY(0);
-}
-nel .panelHeader {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-/* Allow reminder panel to grow vertically */
-.remindersBody,
-.todoText {
-  flex: 1;
-  min-width: 0;
-
-  white-space: normal !important;
-  overflow: visible !important;
-  text-overflow: unset !important;
-
-  word-break: break-word;
-  overflow-wrap: anywhere;
-
-  line-height: 1.3;
-  display: block;
-}
-.todoText,
-.todoItem,
-.todoText {
-  letter-spacing: 0.01.remindersPaem;
-}
-
-.todoText {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-
-.todoText {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-/* Reminders panel structure */
+/* Panel */
 .remindersPanel {
   display: flex;
   flex-direction: column;
   min-height: 0;
 }
 
-/* The body holds the form + list */
+/* Body (form + list) */
 .remindersBody {
   display: flex;
   flex-direction: column;
-  gap: 10px; /* gives breathing room so it won't sit on the list */
-  flex: 1 1 auto;
+  flex: 1;
   min-height: 0;
-  padding-top: 10px; /* keeps form off the header divider */
+  gap: 8px;
 }
 
-/* The "add task" row */
+/* Form */
 .todoForm {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0; /* kills weird default form spacing */
-}
-
-/* Let the input grow, keep button natural */
-.todoForm .MuiTextField-root {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.todoForm .MuiButton-root {
+  margin: 0;
   flex: 0 0 auto;
-  white-space: nowrap;
 }
 
-/* The list is the ONLY scroll area */
-.remindersBody .todoList {
-  flex: 1 1 auto;
+/* List */
+.todoList {
+  flex: 1;
   min-height: 0;
   overflow-y: auto;
-  margin: 0;
-  padding: 0 6px 8px 0;
+
   list-style: none;
+  padding: 0 6px 6px 0;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Item */
+.todoItem {
   display: grid;
-  gap: 10px;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+
+  padding: 8px 10px;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  background: #fff;
+
+  height: 54px;
+  flex-shrink: 0;
+
+  margin-bottom: 6px;
+}
+
+.todoItem:last-child {
+  margin-bottom: 0;
+}
+
+/* Completed */
+.todoItem.completed .todoText {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Text */
+.todoText {
+  min-width: 0;
+  overflow: hidden;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+
+  line-height: 1.25;
+  word-break: break-word;
+  color: var(--text);
+  font-weight: 500;
 }
 
 

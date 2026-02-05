@@ -444,3 +444,4 @@ export default function CommandCenter() {
     </Layout>
   );
 }
+export default CommandCenter;

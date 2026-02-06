@@ -33,6 +33,7 @@ from schemas import (
     WeeklyAvailabilityIn,
     NinjaExerciseIn,
 )
+
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
 
@@ -79,17 +80,36 @@ async def get_exercises(
 
     try:
         async with httpx.AsyncClient(timeout=10.0) as client:
-            r = await client.get(
+            resp = await client.get(
                 API_URL,
                 params=params,
                 headers={"X-Api-Key": API_KEY, "Accept": "application/json"},
             )
-        if r.status_code >= 400:
-            raise HTTPException(status_code=r.status_code, detail=r.text)
-        data = r.json()
+        if resp.status_code >= 400:
+            try:
+                detail = resp.json()
+            except ValueError:
+                detail = resp.text
+            raise HTTPException(status_code=resp.status_code, detail=detail)
+        try:
+            data = resp.json()
+        except ValueError:
+            raise HTTPException(
+                status_code=502,
+                detail=f"External API returned non-JSON: {resp.text[:200]}",
+            )
+
         return data[:limit] if isinstance(data, list) else data
-    except Exception:
-        raise HTTPException(status_code=502, detail="External API request failed")
+
+    except httpx.RequestError as e:
+        raise HTTPException(
+            status_code=502, detail=f"External API network error: {str(e)}"
+        )
+
+    except Exception as e:
+        raise HTTPException(
+            status_code=502, detail=f"External API request failed: {str(e)}"
+        )
 
 
 # get all clients
@@ -249,14 +269,14 @@ def exercise_to_workout(ex: NinjaExerciseIn, client_id: int) -> CreateWorkout:
 
 # adding api exercise to workouts
 @app.post("/api/clients/{client_id}/workouts/from-exercise")
-def add_workout_from_exercise_endpoint(client_id: int, ex: NinjaExerciseIn) -> WorkoutOut:
+def add_workout_from_exercise_endpoint(
+    client_id: int, ex: NinjaExerciseIn
+) -> WorkoutOut:
     workout = exercise_to_workout(ex, client_id)
     workout_in = db.create_workout(workout)
     if not workout_in:
         raise HTTPException(status_code=400, detail="Failed to create workout")
     return workout_in
-
-
 
 
 # create goal

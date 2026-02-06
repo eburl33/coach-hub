@@ -5,18 +5,26 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Tooltip from "@mui/material/Tooltip";
+import WorkoutInstructionsModal from "./WorkoutInstructionsModal"
 
 import { apiDelete, apiPatch } from "../../api";
 
 export default function ClientWorkouts({
   workouts,
   setWorkouts,
+  instructions,
+  setInstructions,
   description,
   setDescription,
   addNewWorkout,
+  isWorkoutInstructionsModalOpen,
+  setIsWorkoutInstructionsModalOpen
 }) {
-  const [editWorkoutId, setEditWorkoutId] = useState(null);
-  const [editWorkoutText, setEditWorkoutText] = useState("");
+  const [selectedWorkout, setSelectedWorkout] = useState(null);
+  const openInstructions = (workout) => {
+    setSelectedWorkout(workout);
+    setIsWorkoutInstructionsModalOpen(true);
+  };
 
   async function saveWorkoutEdit(workoutId) {
     if (!editWorkoutText) {
@@ -64,7 +72,7 @@ export default function ClientWorkouts({
     >
       <div className="panelHeader">
         <h2>Workouts</h2>
-        <p className="muted scheduleHint">Double click to edit</p>{" "}
+        <p className="muted scheduleHint">Click to edit</p>{" "}
       </div>
       <div
         style={{
@@ -94,6 +102,7 @@ export default function ClientWorkouts({
               <li
                 key={w.workout_id}
                 className="listItem"
+                onClick={() => openInstructions(w)}
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -101,43 +110,15 @@ export default function ClientWorkouts({
                   gap: 10,
                 }}
               >
-                {editWorkoutId === w.workout_id ? (
-                  <TextField
-                    size="small"
-                    value={editWorkoutText}
-                    autoFocus
-                    onChange={(e) => setEditWorkoutText(e.target.value)}
-                    onBlur={() => saveWorkoutEdit(w.workout_id)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") saveWorkoutEdit(w.workout_id);
-                    }}
-                    sx={{ flex: 1 }}
-                  />
-                ) : (
-                  <Tooltip
-                    title={w.description || "(no description)"}
-                    placement="top"
-                    arrow
-                  >
-                    <div
-                      onDoubleClick={() => {
-                        setEditWorkoutId(w.workout_id);
-                        setEditWorkoutText(w.description ?? "");
-                      }}
-                      style={{
-                        flex: 1,
-                      }}
-                    >
-                      <span className="todoText">
-                        {w.description || "no workout"}
-                      </span>
-                    </div>
-                  </Tooltip>
-                )}
-
+                <div style={{ flex: 1}}>
+                  <span className="todoText">{w.description || "no workout"}</span>
+                </div>
                 <IconButton
                   aria-label="Delete workout"
-                  onClick={() => handleDeleteWorkout(w.workout_id)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleDeleteWorkout(w.workout_id);
+                  }}
                   size="small"
                 >
                   <DeleteIcon fontSize="small" />
@@ -179,6 +160,11 @@ export default function ClientWorkouts({
           </Button>
         </Stack>
       </form>
+      <WorkoutInstructionsModal
+      open={isWorkoutInstructionsModalOpen}
+      onClose={() => setIsWorkoutInstructionsModalOpen(false)}
+      workout={selectedWorkout}
+      setWorkouts={setWorkouts}/>
     </section>
   );
 }

@@ -2,9 +2,17 @@
 
 A full-stack scheduling and client-management platform designed for personal trainers to organize clients, workouts, goals, and appointments all in one place.
 
-CoachHub was built as a portfolio-level MVP to practice building a real SaaS-style product with a modern React frontend and FastAPI backend.
+CoachHub is a portfolio-level MVP to practice building a real SaaS-style product with a modern React frontend and FastAPI backend.
 
 ## Screenshots
+
+-
+
+-
+
+-
+
+-
 
 -
 
@@ -38,6 +46,18 @@ CoachHub was built as a portfolio-level MVP to practice building a real SaaS-sty
 - Color-coded events per client
 - Agenda, Day, Week, and Month views
 
+### Client Progress Dashboard
+
+- Aggregated goal health tracking across all clients
+- Visual progress bars per client
+- Goal status classifications:
+  - On Track
+  - Watch
+  - At Risk
+- Watch List highlighting clients needing attention
+- Quick snapshot of overall program health
+- Designed to help trainers prioritize outreach and adjust programs proactively
+
 ### Goals, Tasks & To-Do Lists
 
 - Create goals for each client
@@ -50,6 +70,33 @@ CoachHub was built as a portfolio-level MVP to practice building a real SaaS-sty
 - Update or delete tasks
 - Dashboard snapshot of overall goal progress
 - Visual progress bars per client
+
+### Quick Workout Builder
+
+- Available on individual client pages
+- Filter exercises by:
+  - Muscle Group
+  - Difficulty
+  - Equipment
+  - Training Type
+- Fetches real exercise data from an external fitness API
+- Generates a list of suggested workouts
+- Ability to add exercises directly to a client's workout plan
+- Double-click a workout in the planned workout list to view/edit full instructions
+
+### Command Center Dashboard (Stretch Goal / UI Prototype)
+
+- Trainer Dashboard for high-level business insights
+- Snapshot views for:
+  - Today's Sessions
+  - Active Clients
+  - Revenue (MTD)
+  - Clients needing attention
+  - Priority tasks
+  - Progress signals
+- Simulated frontend-driven metrics for UX prototype
+- Auto-refreshes to show a dynamic state
+- Designed as a future roadmap feature for analytics and reporting
 
 ## Tech Stack
 
@@ -92,7 +139,12 @@ docker exec -i postgres_db psql -U postgres -d coachhub < data/tables.sql
 
 ### Environment Variables Setup
 
-## This project requires a .env file in the backend/ directory for external API access
+- This project requires a `.env` file in the `backend/` directory for external API access.
+- The `.env` file is intentionally ignored by git to keep secrets private
+- Create your `.env` file in the backend directory by copying the sample:
+  - cp backend/env.sample.txt backend/.env
+- Open `.env` and replace `YOUR_API_KEY_HERE` with API key from:
+  - https://api-ninjas.com/
 
 ### Backend Setup
 

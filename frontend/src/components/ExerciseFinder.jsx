@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useParams } from "react-router-dom";
 import { fetchExercises } from "../exercises";
 
 const TYPE_OPTIONS = [
@@ -32,7 +33,6 @@ const MUSCLE_OPTIONS = [
 
 const DIFFICULTY_OPTIONS = ["beginner", "intermediate", "expert"];
 
-/* Optional: curated equipment list (API supports partial matches, so text is still great) */
 const EQUIPMENT_OPTIONS = [
   "dumbbell",
   "barbell",
@@ -48,11 +48,14 @@ const EQUIPMENT_OPTIONS = [
   "stability ball",
 ];
 
-export default function ExerciseFinder({ id, refreshWorkouts}) {
+export default function ExerciseFinder({ id: idProp, refreshWorkouts }) {
   const [muscle, setMuscle] = useState("");
   const [difficulty, setDifficulty] = useState("");
   const [equipment, setEquipment] = useState("");
   const [type, setType] = useState("");
+
+  const params = useParams();
+  const id = idProp ?? params.id;
 
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -71,6 +74,7 @@ export default function ExerciseFinder({ id, refreshWorkouts}) {
         type: type || undefined,
         limit: 6,
       });
+
       setResults(data);
     } catch (ex) {
       setErr(ex?.message || "Failed to load exercises");
@@ -81,24 +85,31 @@ export default function ExerciseFinder({ id, refreshWorkouts}) {
   }
 
   async function handleAddWorkout(exercise) {
-  try {
-    setErr("");
+    try {
+      setErr("");
 
-    const res = await fetch(`/api/clients/${id}/workouts/from-exercise`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(exercise),
-    });
+      if (!id) {
+        throw new Error("Missing client id");
+      }
 
-    if (!res.ok) {
-      const text = await res.text().catch(() => "");
-      throw new Error(text || `Failed to add workout (${res.status})`);
+      const res = await fetch(`/api/clients/${id}/workouts/from-exercise`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(exercise),
+      });
+
+      if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        throw new Error(text || `Failed to add workout (${res.status})`);
+      }
+
+      if (typeof refreshWorkouts === "function") {
+        await refreshWorkouts();
+      }
+    } catch (e) {
+      setErr(e.message || "Failed to add workout");
     }
-    await refreshWorkouts();
-  } catch (e) {
-    setErr(e.message || "Failed to add workout");
   }
-}
 
   return (
     <div>
@@ -112,9 +123,7 @@ export default function ExerciseFinder({ id, refreshWorkouts}) {
       <form className="ccExerciseForm" onSubmit={onSubmit}>
         <label className="ccField">
           <span className="muted">Muscle</span>
-          <select value={muscle} onChange={(e) => setMuscle(e.target.value)}
-          placeholder="chest"
-          >
+          <select value={muscle} onChange={(e) => setMuscle(e.target.value)}>
             <option value="">Any</option>
             {MUSCLE_OPTIONS.map((m) => (
               <option key={m} value={m}>
@@ -129,7 +138,6 @@ export default function ExerciseFinder({ id, refreshWorkouts}) {
           <select
             value={difficulty}
             onChange={(e) => setDifficulty(e.target.value)}
-            placeholder="beginner"
           >
             <option value="">Any</option>
             {DIFFICULTY_OPTIONS.map((d) => (
@@ -142,24 +150,11 @@ export default function ExerciseFinder({ id, refreshWorkouts}) {
 
         <label className="ccField">
           <span className="muted">Equipment</span>
-
-          {/* Option A (recommended): keep text input for partial matches */}
           <input
             value={equipment}
             onChange={(e) => setEquipment(e.target.value)}
             placeholder="dumbbell, flat bench…"
           />
-
-          {/* Option B: switch to dropdown (uncomment to use)
-          <select value={equipment} onChange={(e) => setEquipment(e.target.value)}>
-            <option value="">Any</option>
-            {EQUIPMENT_OPTIONS.map((eq) => (
-              <option key={eq} value={eq}>
-                {eq}
-              </option>
-            ))}
-          </select>
-          */}
         </label>
 
         <label className="ccField">
@@ -201,15 +196,21 @@ export default function ExerciseFinder({ id, refreshWorkouts}) {
                     {x.equipment || "no equipment"}
                   </span>
                 </div>
+
                 {x.instructions ? (
                   <div className="muted" style={{ marginTop: 6 }}>
                     {x.instructions}
                   </div>
                 ) : null}
               </div>
-              <button type="button" onClick={() => handleAddWorkout(x)}>
+
+              <button
+                className="btnPrimary"
+                type="button"
+                onClick={() => handleAddWorkout(x)}
+              >
                 Add workout
-                </button>
+              </button>
             </li>
           ))}
         </ul>

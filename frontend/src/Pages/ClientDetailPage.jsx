@@ -21,6 +21,7 @@ function ClientDetailPage() {
   const [loading, setLoading] = useState(true);
   const [isGoalCreateModalOpen, setIsGoalCreateModalOpen] = useState(false);
   const [isGoalUpdateModalOpen, setIsGoalUpdateModalOpen] = useState(false);
+  const [isWorkoutInstructionsModalOpen, setIsWorkoutInstructionsModalOpen] = useState(false);
   const [goals, setGoals] = useState([]);
   const [newGoal, setNewGoal] = useState("");
 
@@ -82,7 +83,7 @@ function ClientDetailPage() {
 
     }
   }
-  function onWorkoutAdded(created) {
+  function onWorkoutCreated(created) {
     setWorkouts((prev) => [created, ...prev]);
   }
 
@@ -177,6 +178,8 @@ function ClientDetailPage() {
                 setIsGoalCreateModalOpen={setIsGoalCreateModalOpen}
                 isGoalUpdateModalOpen={isGoalUpdateModalOpen}
                 setIsGoalUpdateModalOpen={setIsGoalUpdateModalOpen}
+                isWorkoutInstructionsModalOpen={isWorkoutInstructionsModalOpen}
+                setIsWorkoutInstructionsModalOpen={setIsWorkoutInstructionsModalOpen}
               />
             </div>
 
@@ -188,6 +191,8 @@ function ClientDetailPage() {
                 description={description}
                 setDescription={setDescription}
                 addNewWorkout={addNewWorkout}
+                isWorkoutInstructionsModalOpen={isWorkoutInstructionsModalOpen}
+                setIsWorkoutInstructionsModalOpen={setIsWorkoutInstructionsModalOpen}
               />
 
               <ClientNotes
@@ -201,7 +206,7 @@ function ClientDetailPage() {
           {/* FULL WIDTH: Quick Workout Builder (same as Dashboard) */}
           <section className="workoutPanelWrap">
             <div className="panel workoutPanel quickWorkoutBuilder">
-              <ExerciseFinder id={id} onWorkoutAdded={onWorkoutAdded} refreshWorkouts={refreshWorkouts} />
+              <ExerciseFinder id={id} onWorkoutCreated={onWorkoutCreated} refreshWorkouts={refreshWorkouts} />
             </div>
           </section>
         </>

@@ -574,6 +574,8 @@ def update_workout(workout_id: int, update_workout: UpdateWorkout) -> WorkoutOut
             return None
         if update_workout.description is not None:
             db_workout.description = update_workout.description
+        if update_workout.instructions is not None:
+            db_workout.instructions = update_workout.instructions
         db.commit()
         db.refresh(db_workout)
 

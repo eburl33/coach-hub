@@ -80,6 +80,7 @@ class UpdateTrainer(BaseModel):
 
 class UpdateWorkout(BaseModel):
     description: str | None = None
+    instructions: str | None = None
 
 
 class TaskOut(BaseModel):

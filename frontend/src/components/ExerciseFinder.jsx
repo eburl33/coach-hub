@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { fetchExercises } from "../exercises";
 
-const TYPE_OPTIONS = [
+export const TYPE_OPTIONS = [
   "cardio",
   "olympic_weightlifting",
   "plyometrics",

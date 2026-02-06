@@ -6,6 +6,12 @@ import IconButton from "@mui/material/IconButton";
 import DeleteIcon from "@mui/icons-material/Delete";
 import WorkoutInstructionsModal from "./WorkoutInstructionsModal";
 
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogContentText from "@mui/material/DialogContentText";
+import DialogActions from "@mui/material/DialogActions";
+
 import { apiDelete, apiPatch } from "../../api";
 
 export default function ClientWorkouts({
@@ -21,6 +27,9 @@ export default function ClientWorkouts({
 }) {
   const [selectedWorkout, setSelectedWorkout] = useState(null);
 
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState(null);
+
   const openInstructions = (workout) => {
     setSelectedWorkout(workout);
     setIsWorkoutInstructionsModalOpen(true);
@@ -33,7 +42,6 @@ export default function ClientWorkouts({
       setEditWorkoutText("");
       return;
     }
-
     const updated = await apiPatch(`/api/workouts/${workoutId}`, {
       description: editWorkoutText,
     });
@@ -41,7 +49,6 @@ export default function ClientWorkouts({
     setWorkouts((workouts) =>
       workouts.map((w) => (w.workout_id === workoutId ? updated : w)),
     );
-
     setEditWorkoutId(null);
     setEditWorkoutText("");
   }
@@ -54,6 +61,23 @@ export default function ClientWorkouts({
       console.error("Failed to delete workout", err);
       alert("Could not delete workout.");
     }
+  };
+
+  const requestDeleteWorkout = (workout, e) => {
+    if (e) e.stopPropagation();
+    setPendingDelete(workout);
+    setIsDeleteOpen(true);
+  };
+
+  const cancelDelete = () => {
+    setIsDeleteOpen(false);
+    setPendingDelete(null);
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    await handleDeleteWorkout(pendingDelete.workout_id);
+    cancelDelete();
   };
 
   return (
@@ -114,10 +138,7 @@ export default function ClientWorkouts({
 
                 <IconButton
                   aria-label="Delete workout"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleDeleteWorkout(w.workout_id);
-                  }}
+                  onClick={(e) => requestDeleteWorkout(w, e)}
                   size="small"
                 >
                   <DeleteIcon fontSize="small" />
@@ -166,6 +187,24 @@ export default function ClientWorkouts({
         workout={selectedWorkout}
         setWorkouts={setWorkouts}
       />
+
+      <Dialog open={isDeleteOpen} onClose={cancelDelete}>
+        <DialogTitle>Delete workout?</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            This will permanently delete{" "}
+            <strong>{pendingDelete?.description || "this workout"}</strong>.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={cancelDelete} variant="outlined">
+            Cancel
+          </Button>
+          <Button onClick={confirmDelete} variant="contained" color="error">
+            Delete
+          </Button>
+        </DialogActions>
+      </Dialog>
     </section>
   );
 }

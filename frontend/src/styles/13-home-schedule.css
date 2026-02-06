@@ -144,7 +144,7 @@
 
 /* Reminders card: keep it tighter */
 .remindersPanel {
-  height: 520px; /* adjust: try 480–560 depending on your taste */
+  height: 520px;
   display: flex;
   flex-direction: column;
 }
@@ -175,7 +175,7 @@
 /* Highlighted brand word */
 
 .brandWord {
-  color: var(--accent); /* your orange */
+  color: var(--accent); /* orange */
   font-weight: 800;
 
   text-shadow: 0 2px 8px rgba(249, 115, 22, 0.45);

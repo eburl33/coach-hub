@@ -14,7 +14,7 @@
 
   background-image: url("../assets/coachhub-hero.jpg");
   background-size: cover;
-  background-position: center left; /* keep your exact positioning */
+  background-position: center left; /* keep exact positioning */
   background-repeat: no-repeat;
 }
 
@@ -40,7 +40,7 @@
   padding: 40px;
 }
 
-/* Your card stays unchanged */
+/* card stays unchanged */
 .surfaceCard {
   max-width: 1100px;
 

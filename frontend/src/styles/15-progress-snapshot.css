@@ -98,7 +98,7 @@
   align-items: center;
 }
 
-/* Hover + focus like your clients list */
+/* Hover + focus like clients list */
 .snapshotRowLink:hover {
   background: var(--accent-soft);
   border-color: var(--accent-border);

@@ -2,6 +2,7 @@ import os
 import httpx
 from fastapi import FastAPI, HTTPException, Query
 from dotenv import load_dotenv
+from pathlib import Path
 from datetime import date, datetime, timedelta
 from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional
@@ -32,15 +33,19 @@ from schemas import (
     WeeklyAvailabilityIn,
     NinjaExerciseIn,
 )
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
-load_dotenv()
 
 app = FastAPI()
 
 API_URL = os.getenv("EXTERNAL_BASE_URL")
 API_KEY = os.getenv("API_NINJAS_API_KEY")
 
-origins = ["http://localhost:5173", "http://localhost:8000"]
+origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -243,15 +248,15 @@ def exercise_to_workout(ex: NinjaExerciseIn, client_id: int) -> CreateWorkout:
 
 
 # adding api exercise to workouts
-@app.post("/api/clients/{client_id/workouts/from-exercise}")
-def add_workout_from_exercise_endpoint(
-    client_id: int, ex: NinjaExerciseIn
-) -> WorkoutOut:
+@app.post("/api/clients/{client_id}/workouts/from-exercise")
+def add_workout_from_exercise_endpoint(client_id: int, ex: NinjaExerciseIn) -> WorkoutOut:
     workout = exercise_to_workout(ex, client_id)
     workout_in = db.create_workout(workout)
     if not workout_in:
         raise HTTPException(status_code=400, detail="Failed to create workout")
     return workout_in
+
+
 
 
 # create goal

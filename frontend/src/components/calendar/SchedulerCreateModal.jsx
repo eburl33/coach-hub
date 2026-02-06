@@ -16,6 +16,16 @@ import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
 import TextField from "@mui/material/TextField";
 
+const TYPE_OPTIONS = [
+  "Cardio",
+  "Olympic Weightlifting",
+  "Plyometrics",
+  "Powerlifting",
+  "Strength",
+  "Stretching",
+  "Strongman",
+];
+
 export default function SchedulerCreateModal({
   open,
   onClose,
@@ -25,7 +35,7 @@ export default function SchedulerCreateModal({
 }) {
   const [startAt, setStartAt] = useState("");
   const [endAt, setEndAt] = useState("");
-  const [appointmentType, setAppointmentType] = useState("Strength");
+  const [appointmentType, setAppointmentType] = useState("");
   const [selectedClientId, setSelectedClientId] = useState("");
   const [error, setError] = useState("");
 
@@ -38,7 +48,7 @@ export default function SchedulerCreateModal({
     setStartAt(moment(start).format("YYYY-MM-DDTHH:mm"));
     setEndAt(moment(end).format("YYYY-MM-DDTHH:mm"));
     setSelectedClientId("");
-    setAppointmentType("Strength");
+    setAppointmentType("");
     setError("");
   }, [slot, clients]);
 
@@ -111,9 +121,11 @@ export default function SchedulerCreateModal({
                 value={appointmentType}
                 onChange={(e) => setAppointmentType(e.target.value)}
               >
-                <MenuItem value="Cardio">Cardio</MenuItem>
-                <MenuItem value="Strength">Strength</MenuItem>
-                <MenuItem value="Mobility">Mobility</MenuItem>
+                {TYPE_OPTIONS.map((options) => (
+                  <MenuItem key={options} value={options}>
+                    {options}
+                  </MenuItem>
+                ))}
               </Select>
             </FormControl>
 

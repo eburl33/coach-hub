@@ -366,7 +366,7 @@
 .clientsCard {
   display: flex;
   flex-direction: column;
-  min-height: 0; /* VERY important */
+  min-height: 0;
 }
 
 /* Header stays fixed */
@@ -377,7 +377,7 @@
 /* List wrapper fills remaining space */
 .clientsCard .clientsListWrap {
   flex: 1 1 auto;
-  min-height: 0; /* VERY important */
+  min-height: 0;
   overflow: hidden;
   display: flex;
 }
@@ -385,7 +385,7 @@
 /* Actual scroll area */
 .clientsCard .clientsList {
   flex: 1 1 auto;
-  min-height: 0; /* VERY important */
+  min-height: 0;
   overflow-y: auto;
 }
 
@@ -598,7 +598,7 @@
   min-width: 0; /*prevents overlap caused by children overflow */
 }
 
-/* left column stacks panels nicely */
+/* left column stacks panels */
 .dashLeft {
   display: flex;
   flex-direction: column;

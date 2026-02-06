@@ -2,6 +2,7 @@ import os
 import httpx
 from fastapi import FastAPI, HTTPException, Query
 from dotenv import load_dotenv
+from pathlib import Path
 from datetime import date, datetime, timedelta
 from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional
@@ -32,8 +33,8 @@ from schemas import (
     WeeklyAvailabilityIn,
     NinjaExerciseIn,
 )
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
-load_dotenv()
 
 app = FastAPI()
 

@@ -4,7 +4,6 @@ import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import DeleteIcon from "@mui/icons-material/Delete";
-import Tooltip from "@mui/material/Tooltip";
 import WorkoutInstructionsModal from "./WorkoutInstructionsModal";
 
 import { apiDelete, apiPatch } from "../../api";
@@ -21,6 +20,7 @@ export default function ClientWorkouts({
   setIsWorkoutInstructionsModalOpen,
 }) {
   const [selectedWorkout, setSelectedWorkout] = useState(null);
+
   const openInstructions = (workout) => {
     setSelectedWorkout(workout);
     setIsWorkoutInstructionsModalOpen(true);
@@ -33,6 +33,7 @@ export default function ClientWorkouts({
       setEditWorkoutText("");
       return;
     }
+
     const updated = await apiPatch(`/api/workouts/${workoutId}`, {
       description: editWorkoutText,
     });
@@ -40,6 +41,7 @@ export default function ClientWorkouts({
     setWorkouts((workouts) =>
       workouts.map((w) => (w.workout_id === workoutId ? updated : w)),
     );
+
     setEditWorkoutId(null);
     setEditWorkoutText("");
   }
@@ -47,8 +49,6 @@ export default function ClientWorkouts({
   const handleDeleteWorkout = async (workoutId) => {
     try {
       await apiDelete(`/api/workouts/${workoutId}`);
-
-      // remove from UI
       setWorkouts((prev) => prev.filter((w) => w.workout_id !== workoutId));
     } catch (err) {
       console.error("Failed to delete workout", err);
@@ -58,6 +58,7 @@ export default function ClientWorkouts({
 
   return (
     <section
+      className="panel workoutsPanel"
       style={{
         display: "flex",
         flexDirection: "column",
@@ -70,18 +71,14 @@ export default function ClientWorkouts({
         paddingBottom: 8,
       }}
     >
-      <div className="panelHeader">
+      <div className="panelHeader workoutsHeader">
         <h2>Workouts</h2>
-        <p className="muted scheduleHint">Double-click to edit</p>{" "}
+        <span className="hoverHint workoutsHoverHint">
+          Double-click to edit
+        </span>
       </div>
-      <div
-        style={{
-          flex: 1,
-          minHeight: 0,
-          overflowY: "auto",
-        }}
-      >
-        {" "}
+
+      <div style={{ flex: 1, minHeight: 0, overflowY: "auto" }}>
         {workouts.length === 0 ? (
           <p className="muted">No workouts yet.</p>
         ) : (
@@ -97,11 +94,10 @@ export default function ClientWorkouts({
               minHeight: "0",
             }}
           >
-            {" "}
             {workouts.map((w) => (
               <li
                 key={w.workout_id}
-                className="listItem"
+                className="listItem workoutItem"
                 onDoubleClick={() => openInstructions(w)}
                 style={{
                   display: "flex",
@@ -110,11 +106,12 @@ export default function ClientWorkouts({
                   gap: 10,
                 }}
               >
-                <div style={{ flex: 1 }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
                   <span className="todoText">
                     {w.description || "no workout"}
                   </span>
                 </div>
+
                 <IconButton
                   aria-label="Delete workout"
                   onClick={(e) => {
@@ -128,7 +125,7 @@ export default function ClientWorkouts({
               </li>
             ))}
           </ul>
-        )}{" "}
+        )}
       </div>
 
       <form onSubmit={addNewWorkout} style={{ marginTop: "auto" }}>
@@ -162,6 +159,7 @@ export default function ClientWorkouts({
           </Button>
         </Stack>
       </form>
+
       <WorkoutInstructionsModal
         open={isWorkoutInstructionsModalOpen}
         onClose={() => setIsWorkoutInstructionsModalOpen(false)}

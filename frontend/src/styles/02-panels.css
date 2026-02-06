@@ -58,3 +58,26 @@
 .panel {
   min-height: 0;
 }
+/* Hide by default */
+.workoutsHeader .workoutsHoverHint {
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: 180ms ease;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Show when hovering any workout row */
+.workoutItem:hover ~ .panelHeader .workoutsHoverHint,
+.workoutItem:hover .workoutsHoverHint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Better version (recommended) */
+.workoutsPanel:hover .workoutsHoverHint {
+  opacity: 1;
+  transform: translateY(0);
+}

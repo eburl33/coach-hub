@@ -568,7 +568,12 @@
 .clientGoalsPanel {
   grid-row: 1 / span 2; /* left panel spans both rows */
 }
-.remindersPanel .hoverHint {
+.panel:hover .hoverHint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.panel .hoverHint {
   opacity: 0;
   transform: translateY(-2px);
   transition: 180ms ease;
@@ -578,10 +583,6 @@
   white-space: nowrap;
 }
 
-.remindersPanel:hover .hoverHint {
-  opacity: 1;
-  transform: translateY(0);
-}
 /*DASHBOARD LAYOUT*/
 .dash {
   display: grid;

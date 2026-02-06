@@ -74,7 +74,7 @@ export default function ClientWorkouts({
       <div className="panelHeader workoutsHeader">
         <h2>Workouts</h2>
         <span className="hoverHint workoutsHoverHint">
-          Double-click to edit
+          Double-click for details
         </span>
       </div>
 

@@ -67,8 +67,6 @@ CoachHub was built as a portfolio-level MVP to practice building a real SaaS-sty
 - SQLAlchemy
 - Docker
 
-## Local Development Setup
-
 ### Prerequisites
 
 - Docker Desktop must be installed and running
@@ -91,6 +89,10 @@ cd coachhub
 docker compose up -d
 docker exec -i postgres_db psql -U postgres -d coachhub < data/tables.sql
 ```
+
+### Environment Variables Setup
+
+## This project requires a .env file in the backend/ directory for external API access
 
 ### Backend Setup
 

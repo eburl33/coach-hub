@@ -5,7 +5,7 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Tooltip from "@mui/material/Tooltip";
-import WorkoutInstructionsModal from "./WorkoutInstructionsModal"
+import WorkoutInstructionsModal from "./WorkoutInstructionsModal";
 
 import { apiDelete, apiPatch } from "../../api";
 
@@ -18,7 +18,7 @@ export default function ClientWorkouts({
   setDescription,
   addNewWorkout,
   isWorkoutInstructionsModalOpen,
-  setIsWorkoutInstructionsModalOpen
+  setIsWorkoutInstructionsModalOpen,
 }) {
   const [selectedWorkout, setSelectedWorkout] = useState(null);
   const openInstructions = (workout) => {
@@ -72,7 +72,7 @@ export default function ClientWorkouts({
     >
       <div className="panelHeader">
         <h2>Workouts</h2>
-        <p className="muted scheduleHint">Click to edit</p>{" "}
+        <p className="muted scheduleHint">Double-click to edit</p>{" "}
       </div>
       <div
         style={{
@@ -102,7 +102,7 @@ export default function ClientWorkouts({
               <li
                 key={w.workout_id}
                 className="listItem"
-                onClick={() => openInstructions(w)}
+                onDoubleClick={() => openInstructions(w)}
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -110,8 +110,10 @@ export default function ClientWorkouts({
                   gap: 10,
                 }}
               >
-                <div style={{ flex: 1}}>
-                  <span className="todoText">{w.description || "no workout"}</span>
+                <div style={{ flex: 1 }}>
+                  <span className="todoText">
+                    {w.description || "no workout"}
+                  </span>
                 </div>
                 <IconButton
                   aria-label="Delete workout"
@@ -161,10 +163,11 @@ export default function ClientWorkouts({
         </Stack>
       </form>
       <WorkoutInstructionsModal
-      open={isWorkoutInstructionsModalOpen}
-      onClose={() => setIsWorkoutInstructionsModalOpen(false)}
-      workout={selectedWorkout}
-      setWorkouts={setWorkouts}/>
+        open={isWorkoutInstructionsModalOpen}
+        onClose={() => setIsWorkoutInstructionsModalOpen(false)}
+        workout={selectedWorkout}
+        setWorkouts={setWorkouts}
+      />
     </section>
   );
 }

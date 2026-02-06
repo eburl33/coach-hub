@@ -1,4 +1,3 @@
-// frontend/src/Pages/Dashboard.jsx
 import { useEffect, useMemo, useRef, useState } from "react";
 import Layout from "../layouts/AppLayout";
 import ClientListModal from "../components/dashboard/ClientListModal";
@@ -18,7 +17,7 @@ import DialogActions from "@mui/material/DialogActions";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 
-/* ---------- helpers ---------- */
+/* ---------- helpers (prevents negative outputs) ---------- */
 function clamp(n, a, b) {
   return Math.min(b, Math.max(a, n));
 }
@@ -52,7 +51,6 @@ function goalTone(g) {
     return "risk";
   }
 
-  // No updates after 3 days
   if (
     age >= 3 &&
     Number.isFinite(start) &&
@@ -62,17 +60,53 @@ function goalTone(g) {
     return "risk";
   }
 
-  // Very low progress after 5 days
   if (age >= 5 && pct != null && pct < 15) {
     return "risk";
   }
 
-  // Low progress after 5 days
   if (age >= 5 && pct != null && pct < 35) {
     return "watch";
   }
 
   return "track";
+}
+
+function toneRank(tone) {
+  if (tone === "risk") return 2;
+  if (tone === "watch") return 1;
+  return 0;
+}
+
+function toneLabel(tone) {
+  if (tone === "risk") return "At Risk";
+  if (tone === "watch") return "Watch";
+  return "On Track";
+}
+
+function goalReason(g) {
+  const age = daysSince(g?.created_at) ?? 0;
+  const start = Number(g?.starting_value);
+  const current = Number(g?.current_value);
+  const pct = goalPercent(g);
+
+  if (
+    age >= 3 &&
+    Number.isFinite(start) &&
+    Number.isFinite(current) &&
+    current === start
+  ) {
+    return `No progress (${age}d)`;
+  }
+
+  if (age >= 5 && pct != null && pct < 15) {
+    return `Very low progress (${pct}%)`;
+  }
+
+  if (age >= 5 && pct != null && pct < 35) {
+    return `Low progress (${pct}%)`;
+  }
+
+  return "On track";
 }
 
 export default function Dashboard() {
@@ -245,6 +279,83 @@ export default function Dashboard() {
       )`,
     };
   }, [goalBreakdown]);
+
+  const clientAlerts = useMemo(() => {
+    const byClientId = new Map();
+
+    for (const g of goals) {
+      const clientId = g?.client_id;
+      if (!clientId) continue;
+
+      const tone = goalTone(g);
+      const rank = toneRank(tone);
+      if (rank === 0) continue;
+
+      const goalInfo = {
+        goal_id: g.goal_id,
+        goal_type: g.goal_type,
+        tone,
+        rank,
+        created_at: g.created_at,
+        reason: goalReason(g),
+        pct: goalPercent(g),
+      };
+
+      const existing = byClientId.get(clientId);
+      if (!existing) {
+        byClientId.set(clientId, {
+          client_id: clientId,
+          worstRank: rank,
+          riskGoals: rank === 2 ? 1 : 0,
+          watchGoals: rank === 1 ? 1 : 0,
+          items: [goalInfo],
+        });
+      } else {
+        existing.worstRank = Math.max(existing.worstRank, rank);
+        if (rank === 2) existing.riskGoals += 1;
+        if (rank === 1) existing.watchGoals += 1;
+        existing.items.push(goalInfo);
+      }
+    }
+
+    const rows = [];
+    for (const [clientId, entry] of byClientId.entries()) {
+      const c = clients.find((x) => String(x.client_id) === String(clientId));
+      if (!c) continue;
+
+      const oldestDays =
+        entry.items
+          .map((x) => daysSince(x.created_at) ?? 0)
+          .sort((a, b) => b - a)[0] ?? 0;
+
+      const worstTone = entry.worstRank === 2 ? "risk" : "watch";
+      const worstItem =
+        entry.items
+          .slice()
+          .sort(
+            (a, b) =>
+              b.rank - a.rank ||
+              (daysSince(b.created_at) ?? 0) - (daysSince(a.created_at) ?? 0),
+          )[0] ?? null;
+
+      rows.push({
+        ...entry,
+        name: c.name,
+        color: c.color || colorForClient(c.client_id),
+        tone: worstTone,
+        oldestDays,
+        worstItem,
+      });
+    }
+
+    rows.sort((a, b) => {
+      if (b.worstRank !== a.worstRank) return b.worstRank - a.worstRank;
+      if (b.oldestDays !== a.oldestDays) return b.oldestDays - a.oldestDays;
+      return (a.name || "").localeCompare(b.name || "");
+    });
+
+    return rows;
+  }, [goals, clients]);
 
   return (
     <Layout>
@@ -471,6 +582,51 @@ export default function Dashboard() {
                   </div>
                 </div>
               </div>
+            )}
+          </div>
+        </section>
+
+        {/* Watch List */}
+        <section style={{ gridColumn: "1 / -1", minWidth: 0 }}>
+          <div className="panel" style={{ minWidth: 0 }}>
+            <div className="panelHeaderRow">
+              <h2>Watch List</h2>
+              <span className="muted">{clientAlerts.length} clients</span>
+            </div>
+
+            {loading ? (
+              <p className="muted">Loading…</p>
+            ) : clientAlerts.length === 0 ? (
+              <p className="muted">No clients currently on watch.</p>
+            ) : (
+              <ul className="clientsList" style={{ margin: 0 }}>
+                {clientAlerts.slice(0, 8).map((row) => (
+                  <li
+                    key={row.client_id}
+                    className="clientRow"
+                    style={{ "--client-color": row.color }}
+                  >
+                    <NavLink
+                      className="clientLink"
+                      to={`/clients/${row.client_id}`}
+                    >
+                      <span className="clientColorSwatch" aria-hidden="true" />
+                      <span className="clientName">{row.name}</span>
+                    </NavLink>
+
+                    <span
+                      className="muted"
+                      style={{ marginLeft: "auto", textAlign: "right" }}
+                    >
+                      {toneLabel(row.tone)} • {row.riskGoals} risk •{" "}
+                      {row.watchGoals} watch
+                      {row.worstItem?.reason
+                        ? ` • ${row.worstItem.reason}`
+                        : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
         </section>

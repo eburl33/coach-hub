@@ -1,6 +1,4 @@
-/* ================================
-   REMINDERS / TODO SYSTEM (CLEAN)
-================================ */
+/*REMINDERS / TODO SYSTEM (CLEAN)*/
 
 /* Panel */
 .remindersPanel {
@@ -83,7 +81,6 @@
   font-weight: 500;
 }
 
-
 /* Panel container that holds the reminders content */
 .remindersPanel {
   display: flex;
@@ -106,17 +103,17 @@
 /* List becomes the scroll region and DOES NOT stretch rows */
 .todoList {
   flex: 1 1 auto;
-  min-height: 0;          /* CRITICAL: lets overflow scroll instead of stretching children */
+  min-height: 0; /* CRITICAL: lets overflow scroll instead of stretching children */
   overflow-y: auto;
   align-content: start;
   list-style: none;
   padding: 0;
   margin: 16px 0 0;
 
-  display: grid;          /* Use flex here to avoid grid row stretching entirely */
+  display: grid; /* Use flex here to avoid grid row stretching entirely */
   flex-direction: column;
   gap: 10px;
-  padding-right: 6px;     /* keeps scrollbar off the content */
+  padding-right: 6px; /* keeps scrollbar off the content */
 }
 
 /* Each item is a fixed-size "card" */
@@ -131,9 +128,9 @@
   border-radius: 10px;
   background: #fff;
 
-  height: 64px;           /* HARD FIX: prevents expansion when others are deleted */
-  flex: 0 0 auto;         /* ensures flex doesn't stretch items */
-  overflow: hidden;       /* keep content from pushing height */
+  height: 64px; /* HARD FIX: prevents expansion when others are deleted */
+  flex: 0 0 auto; /* ensures flex doesn't stretch items */
+  overflow: hidden; /* keep content from pushing height */
 }
 
 /* Keep text from forcing the row taller; clamp to 2 lines */

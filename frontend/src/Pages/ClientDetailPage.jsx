@@ -68,23 +68,16 @@ function ClientDetailPage() {
     setDescription("");
   }
 
-//   async function refreshWorkouts() {
-//     const res = await fetch(`/api/clients/${clientId}/workouts`);
-//     const data = await res.json();
-//     setWorkouts(data);
-//   }
+  async function refreshWorkouts() {
+    const res = await fetch(`/api/clients/${id}/workouts`);
+    const data = await res.json();
+    setWorkouts(data);
+  }
 
-//   useEffect(() => {
-//     refreshWorkouts();
-//   }, [clientId]);
+  useEffect(() => {
+    refreshWorkouts();
+  }, [id]);
 
-//   return (
-//     <>
-//       <ExerciseFinder clientId={clientId} refreshWorkouts={refreshWorkouts} />
-//       <WorkoutsPanel clientId={clientId} workouts={workouts} refreshWorkouts={refreshWorkouts} />
-//     </>
-//   );
-// }
 
   const updateText = async () => {
     try {
@@ -125,6 +118,8 @@ function ClientDetailPage() {
 
   return (
     <Layout>
+       {/* <ExerciseFinder id={id} refreshWorkouts={refreshWorkouts} /> */}
+      {/* <WorkoutsPanel id={id} workouts={workouts} refreshWorkouts={refreshWorkouts} /> */}
       {loading ? (
         <p className="muted">Loading client…</p>
       ) : !client ? (

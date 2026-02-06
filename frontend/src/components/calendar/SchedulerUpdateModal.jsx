@@ -11,12 +11,12 @@ import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
-import RemoveIcon from "@mui/icons-material/Remove";
 import Stack from "@mui/material/Stack";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
+import { TYPE_OPTIONS } from "./SchedulerCreateModal";
 
 export default function SchedulerUpdateModal({
   open,
@@ -146,10 +146,11 @@ export default function SchedulerUpdateModal({
                 value={appointmentType}
                 onChange={(e) => setAppointmentType(e.target.value)}
               >
-                <MenuItem value="Session">Session</MenuItem>
-                <MenuItem value="Cardio">Cardio</MenuItem>
-                <MenuItem value="Strength">Strength</MenuItem>
-                <MenuItem value="Mobility">Mobility</MenuItem>
+                {TYPE_OPTIONS.map((options) => (
+                  <MenuItem key={options} value={options}>
+                    {options}
+                  </MenuItem>
+                ))}
               </Select>
             </FormControl>
 

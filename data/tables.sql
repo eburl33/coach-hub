@@ -157,27 +157,27 @@ INSERT INTO tasks (description, is_complete) VALUES
 
 
 INSERT INTO appointments (client_id, trainer_id, service_type, start_at, end_at, status) VALUES
-(1, 1, 'Strength - Nate', '2026-02-09T11:15:00', '2026-02-09T11:45:00', 'scheduled'),
-(2, 1, 'Strength - Dannielle', '2026-02-09T12:15:00', '2026-02-09T12:45:00', 'scheduled'),
-(3, 1, 'Strength - Eric', '2026-02-10T12:15:00', '2026-02-10T12:45:00', 'scheduled'),
-(4, 1, 'Strength - Ethan', '2026-02-09T15:15:00', '2026-02-09T15:45:00', 'scheduled'),
-(5, 1, 'Strength - Roman', '2026-02-09T10:15:00', '2026-02-09T10:45:00', 'scheduled'),
-(6, 1, 'Strength - Danielle', '2026-02-13T12:15:00', '2026-02-13T12:45:00', 'scheduled'),
-(7, 1, 'Strength - Rushan', '2026-02-12T09:15:00', '2026-02-12T09:45:00', 'scheduled'),
-(1, 1, 'Cardio - Nate', '2026-02-12T12:15:00', '2026-02-12T12:45:00', 'scheduled'),
-(2, 1, 'Cardio - Dannielle', '2026-02-11T12:15:00', '2026-02-11T12:45:00', 'scheduled'),
-(3, 1, 'Cardio - Eric', '2026-02-14T15:15:00', '2026-02-14T15:45:00', 'scheduled'),
-(4, 1, 'Cardio - Ethan', '2026-02-14T10:15:00', '2026-02-14T10:45:00', 'scheduled'),
-(5, 1, 'Cardio - Roman', '2026-02-15T16:15:00', '2026-02-15T16:45:00', 'scheduled'),
-(6, 1, 'Cardio - Danielle', '2026-02-15T15:15:00', '2026-02-15T15:45:00', 'scheduled'),
-(7, 1, 'Cardio - Rushan', '2026-02-09T14:15:00', '2026-02-09T14:45:00', 'scheduled'),
-(1, 1, 'Mobility - Nate', '2026-02-11T10:15:00', '2026-02-11T10:45:00', 'scheduled'),
-(2, 1, 'Mobility - Dannielle', '2026-02-10T15:15:00', '2026-02-10T15:45:00', 'scheduled'),
-(3, 1, 'Mobility - Eric', '2026-02-10T10:15:00', '2026-02-10T10:45:00', 'scheduled'),
-(4, 1, 'Mobility - Ethan', '2026-02-15T12:15:00', '2026-02-15T12:45:00', 'scheduled'),
-(5, 1, 'Mobility - Roman', '2026-02-09T09:15:00', '2026-02-09T09:45:00', 'scheduled'),
-(6, 1, 'Mobility - Danielle', '2026-02-09T13:15:00', '2026-02-09T13:45:00', 'scheduled'),
-(7, 1, 'Mobility - Rushan', '2026-02-13T11:15:00', '2026-02-13T11:45:00', 'scheduled');
+(1, 1, 'Plyometrics', '2026-02-09T11:15:00', '2026-02-09T11:45:00', 'scheduled'),
+(2, 1, 'Plyometrics', '2026-02-09T12:15:00', '2026-02-09T12:45:00', 'scheduled'),
+(3, 1, 'Plyometrics', '2026-02-10T12:15:00', '2026-02-10T12:45:00', 'scheduled'),
+(4, 1, 'Plyometrics', '2026-02-09T15:15:00', '2026-02-09T15:45:00', 'scheduled'),
+(5, 1, 'Plyometrics', '2026-02-09T10:15:00', '2026-02-09T10:45:00', 'scheduled'),
+(6, 1, 'Plyometrics', '2026-02-13T12:15:00', '2026-02-13T12:45:00', 'scheduled'),
+(7, 1, 'Plyometrics', '2026-02-12T09:15:00', '2026-02-12T09:45:00', 'scheduled'),
+(1, 1, 'Cardio', '2026-02-12T12:15:00', '2026-02-12T12:45:00', 'scheduled'),
+(2, 1, 'Cardio', '2026-02-11T12:15:00', '2026-02-11T12:45:00', 'scheduled'),
+(3, 1, 'Cardio', '2026-02-14T15:15:00', '2026-02-14T15:45:00', 'scheduled'),
+(4, 1, 'Cardio', '2026-02-14T10:15:00', '2026-02-14T10:45:00', 'scheduled'),
+(5, 1, 'Cardio', '2026-02-15T16:15:00', '2026-02-15T16:45:00', 'scheduled'),
+(6, 1, 'Cardio', '2026-02-15T15:15:00', '2026-02-15T15:45:00', 'scheduled'),
+(7, 1, 'Cardio', '2026-02-09T14:15:00', '2026-02-09T14:45:00', 'scheduled'),
+(1, 1, 'Stretching', '2026-02-11T10:15:00', '2026-02-11T10:45:00', 'scheduled'),
+(2, 1, 'Stretching', '2026-02-10T15:15:00', '2026-02-10T15:45:00', 'scheduled'),
+(3, 1, 'Stretching', '2026-02-10T10:15:00', '2026-02-10T10:45:00', 'scheduled'),
+(4, 1, 'Stretching', '2026-02-15T12:15:00', '2026-02-15T12:45:00', 'scheduled'),
+(5, 1, 'Stretching', '2026-02-09T09:15:00', '2026-02-09T09:45:00', 'scheduled'),
+(6, 1, 'Stretching', '2026-02-09T13:15:00', '2026-02-09T13:45:00', 'scheduled'),
+(7, 1, 'Stretching', '2026-02-13T11:15:00', '2026-02-13T11:45:00', 'scheduled');
 
 
 INSERT INTO availabilities (trainer_id, day_of_week, start_time, end_time) VALUES

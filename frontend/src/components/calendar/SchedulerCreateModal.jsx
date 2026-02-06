@@ -16,7 +16,7 @@ import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
 import TextField from "@mui/material/TextField";
 
-const TYPE_OPTIONS = [
+export const TYPE_OPTIONS = [
   "Cardio",
   "Olympic Weightlifting",
   "Plyometrics",
@@ -57,6 +57,10 @@ export default function SchedulerCreateModal({
 
     if (!selectedClientId) {
       setError("Select a client.");
+      return;
+    }
+    if (!appointmentType) {
+      setError("Select an appointment type.");
       return;
     }
 

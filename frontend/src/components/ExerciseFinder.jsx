@@ -48,7 +48,7 @@ const EQUIPMENT_OPTIONS = [
   "stability ball",
 ];
 
-export default function ExerciseFinder({ id: idProp, refreshWorkouts }) {
+export default function ExerciseFinder({ id: idProp, refreshWorkouts, onWorkoutAdded }) {
   const [muscle, setMuscle] = useState("");
   const [difficulty, setDifficulty] = useState("");
   const [equipment, setEquipment] = useState("");
@@ -102,8 +102,13 @@ export default function ExerciseFinder({ id: idProp, refreshWorkouts }) {
         const text = await res.text().catch(() => "");
         throw new Error(text || `Failed to add workout (${res.status})`);
       }
+      const created = await res.json();
 
-      if (typeof refreshWorkouts === "function") {
+      if (typeof onWorkoutAdded === "function") {
+        onWorkoutAdded(created);
+      } else {
+        console.warn("onWorkoutAdded missing, falling back to refreshWorkouts");
+        if (typeof refreshWorkouts === "function")
         await refreshWorkouts();
       }
     } catch (e) {

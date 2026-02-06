@@ -69,14 +69,22 @@ function ClientDetailPage() {
   }
 
   async function refreshWorkouts() {
-    const res = await fetch(`/api/clients/${id}/workouts`);
-    const data = await res.json();
-    setWorkouts(data);
-  }
+    try {
+      const allWorkouts = await apiGet(`/api/workouts`);
+      if (!Array.isArray(allWorkouts)) {
+        console.warn("Expected array from /api/workouts, got:", allWorkouts);
+        return;
+      }
+      const filtered = allWorkouts.filter((w) => String(w.client_id) === String(id));
+      setWorkouts(filtered)
+    } catch (error) {
+        console.error("Failed to refresh workouts", error);
 
-  useEffect(() => {
-    refreshWorkouts();
-  }, [id]);
+    }
+  }
+  function onWorkoutAdded(created) {
+    setWorkouts((prev) => [created, ...prev]);
+  }
 
 
   const updateText = async () => {
@@ -118,8 +126,6 @@ function ClientDetailPage() {
 
   return (
     <Layout>
-       {/* <ExerciseFinder id={id} refreshWorkouts={refreshWorkouts} /> */}
-      {/* <WorkoutsPanel id={id} workouts={workouts} refreshWorkouts={refreshWorkouts} /> */}
       {loading ? (
         <p className="muted">Loading client…</p>
       ) : !client ? (
@@ -195,7 +201,7 @@ function ClientDetailPage() {
           {/* FULL WIDTH: Quick Workout Builder (same as Dashboard) */}
           <section className="workoutPanelWrap">
             <div className="panel workoutPanel quickWorkoutBuilder">
-              <ExerciseFinder />
+              <ExerciseFinder id={id} onWorkoutAdded={onWorkoutAdded} refreshWorkouts={refreshWorkouts} />
             </div>
           </section>
         </>

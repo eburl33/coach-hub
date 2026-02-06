@@ -427,7 +427,7 @@ export default function Dashboard() {
                       className="clientLink"
                       to={`/clients/${client.client_id}`}
                     >
-                      <span className="clientColorSwatch" aria-hidden="true" />
+                      <span className="clientColorSwatch" />
                       <span className="clientName">{client.name}</span>
                     </NavLink>
                   </li>
@@ -610,7 +610,7 @@ export default function Dashboard() {
                       className="clientLink"
                       to={`/clients/${row.client_id}`}
                     >
-                      <span className="clientColorSwatch" aria-hidden="true" />
+                      <span className="clientColorSwatch" />
                       <span className="clientName">{row.name}</span>
                     </NavLink>
 

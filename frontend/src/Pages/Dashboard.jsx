@@ -614,16 +614,19 @@ export default function Dashboard() {
                       <span className="clientName">{row.name}</span>
                     </NavLink>
 
-                    <span
+                    {/* <span
                       className="muted"
-                      style={{ marginLeft: "auto", textAlign: "right" }}
+                      style={{
+                        marginLeft: "auto",
+                        textAlign: "right",
+                      }}
                     >
                       {toneLabel(row.tone)} • {row.riskGoals} risk •{" "}
                       {row.watchGoals} watch
                       {row.worstItem?.reason
                         ? ` • ${row.worstItem.reason}`
                         : ""}
-                    </span>
+                    </span> */}
                   </li>
                 ))}
               </ul>

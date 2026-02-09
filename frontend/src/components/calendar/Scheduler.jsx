@@ -5,10 +5,10 @@ import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import "react-big-calendar/lib/addons/dragAndDrop/styles.css";
 import moment from "moment";
 import "react-big-calendar/lib/css/react-big-calendar.css";
-import { apiGet, apiPatch } from "../../api";
+import { apiGet, apiPatch } from "../../utils/api";
 import SchedulerUpdateModal from "./SchedulerUpdateModal";
 import SchedulerCreateModal from "./SchedulerCreateModal";
-import { CLIENT_COLORS } from "../../clientColors";
+import { CLIENT_COLORS } from "../../utils/clientColors";
 
 const localizer = momentLocalizer(moment);
 const DnDCalendar = withDragAndDrop(Calendar);

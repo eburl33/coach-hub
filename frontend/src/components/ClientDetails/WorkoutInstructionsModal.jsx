@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { apiPatch } from "../../api";
+import { apiPatch } from "../../utils/api";
 
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -10,12 +10,15 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 
-
-export default function WorkoutInstructionsModal({ open, onClose, workout, setWorkouts }) {
-    const [description, setDescription] = useState("");
-    const [instructions, setInstructions] = useState("");
-    const [error, setError] = useState("");
-
+export default function WorkoutInstructionsModal({
+  open,
+  onClose,
+  workout,
+  setWorkouts,
+}) {
+  const [description, setDescription] = useState("");
+  const [instructions, setInstructions] = useState("");
+  const [error, setError] = useState("");
 
   useEffect(() => {
     if (!workout) return;
@@ -32,15 +35,17 @@ export default function WorkoutInstructionsModal({ open, onClose, workout, setWo
       setError("");
       const payload = {
         description: description.trim(),
-        instructions: instructions.trim()
+        instructions: instructions.trim(),
       };
 
-      const updated = await apiPatch(`/api/workouts/${workout.workout_id}`, payload);
-
+      const updated = await apiPatch(
+        `/api/workouts/${workout.workout_id}`,
+        payload,
+      );
 
       if (typeof setWorkouts === "function") {
         setWorkouts((prev) =>
-          prev.map((w) => (w.workout_id === updated.workout_id ? updated : w))
+          prev.map((w) => (w.workout_id === updated.workout_id ? updated : w)),
         );
       }
       onClose();
@@ -49,7 +54,6 @@ export default function WorkoutInstructionsModal({ open, onClose, workout, setWo
       setError("Failed to save instructions.");
     }
   }
-
 
   return (
     <>
@@ -61,41 +65,48 @@ export default function WorkoutInstructionsModal({ open, onClose, workout, setWo
           </IconButton>
         </DialogTitle>
 
-             <form onSubmit={handleSave}>
-        <DialogContent dividers>
-          {error ? (
-            <p className="muted" style={{ color: "crimson", marginTop: 0 }}>
-              {error}
-            </p>
-          ) : null}
+        <form onSubmit={handleSave}>
+          <DialogContent dividers>
+            {error ? (
+              <p className="muted" style={{ color: "crimson", marginTop: 0 }}>
+                {error}
+              </p>
+            ) : null}
 
-          <TextField
-            label="Workout name"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            fullWidth
-            size="small"
-            sx={{ mb: 2 }}
-          />
+            <TextField
+              label="Workout name"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              fullWidth
+              size="small"
+              sx={{ mb: 2 }}
+            />
 
-          <TextField
-            label="Instructions"
-            value={instructions}
-            onChange={(e) => setInstructions(e.target.value)}
-            fullWidth
-            multiline
-            minRows={6}
-          />
-        </DialogContent>
+            <TextField
+              label="Instructions"
+              value={instructions}
+              onChange={(e) => setInstructions(e.target.value)}
+              fullWidth
+              multiline
+              minRows={6}
+            />
+          </DialogContent>
 
-        <DialogActions sx={{ display: "flex", justifyContent: "space-between", px: 3, py: 2 }}>
-          <Button onClick={onClose}>Close</Button>
-          <Button type="submit" variant="contained">
-            Save
-          </Button>
-        </DialogActions>
-      </form>
-    </Dialog>
+          <DialogActions
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              px: 3,
+              py: 2,
+            }}
+          >
+            <Button onClick={onClose}>Close</Button>
+            <Button type="submit" variant="contained">
+              Save
+            </Button>
+          </DialogActions>
+        </form>
+      </Dialog>
     </>
   );
 }

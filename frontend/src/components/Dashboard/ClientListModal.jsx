@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { apiPost } from "../../api";
+import { apiPost } from "../../utils/api";
 
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { apiPatch, apiDelete } from "../../api";
+import { apiPatch, apiDelete } from "../../utils/api";
 
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";

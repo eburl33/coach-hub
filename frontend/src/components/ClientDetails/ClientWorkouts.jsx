@@ -12,7 +12,7 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogActions from "@mui/material/DialogActions";
 
-import { apiDelete, apiPatch } from "../../api";
+import { apiDelete, apiPatch } from "../../utils/api";
 
 export default function ClientWorkouts({
   workouts,

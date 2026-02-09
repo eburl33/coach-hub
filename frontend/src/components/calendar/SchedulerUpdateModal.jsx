@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import moment from "moment";
 
-import { apiPatch, apiGet, apiDelete } from "../../api";
+import { apiPatch, apiGet, apiDelete } from "../../utils/api";
 
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";

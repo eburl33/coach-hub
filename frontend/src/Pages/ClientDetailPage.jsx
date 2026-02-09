@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Layout from "../layouts/AppLayout";
-import { apiGet, apiPatch, apiPost } from "../api";
+import { apiGet, apiPatch, apiPost } from "../utils/api";
 import ClientProgressList from "../components/clientdetails/ClientProgressList";
 import ClientNotes from "../components/clientdetails/ClientNotes";
 import ClientWorkouts from "../components/clientdetails/ClientWorkouts";
@@ -21,7 +21,8 @@ function ClientDetailPage() {
   const [loading, setLoading] = useState(true);
   const [isGoalCreateModalOpen, setIsGoalCreateModalOpen] = useState(false);
   const [isGoalUpdateModalOpen, setIsGoalUpdateModalOpen] = useState(false);
-  const [isWorkoutInstructionsModalOpen, setIsWorkoutInstructionsModalOpen] = useState(false);
+  const [isWorkoutInstructionsModalOpen, setIsWorkoutInstructionsModalOpen] =
+    useState(false);
   const [goals, setGoals] = useState([]);
   const [newGoal, setNewGoal] = useState("");
 
@@ -76,17 +77,17 @@ function ClientDetailPage() {
         console.warn("Expected array from /api/workouts, got:", allWorkouts);
         return;
       }
-      const filtered = allWorkouts.filter((w) => String(w.client_id) === String(id));
-      setWorkouts(filtered)
+      const filtered = allWorkouts.filter(
+        (w) => String(w.client_id) === String(id),
+      );
+      setWorkouts(filtered);
     } catch (error) {
-        console.error("Failed to refresh workouts", error);
-
+      console.error("Failed to refresh workouts", error);
     }
   }
   function onWorkoutCreated(created) {
     setWorkouts((prev) => [created, ...prev]);
   }
-
 
   const updateText = async () => {
     try {
@@ -179,7 +180,9 @@ function ClientDetailPage() {
                 isGoalUpdateModalOpen={isGoalUpdateModalOpen}
                 setIsGoalUpdateModalOpen={setIsGoalUpdateModalOpen}
                 isWorkoutInstructionsModalOpen={isWorkoutInstructionsModalOpen}
-                setIsWorkoutInstructionsModalOpen={setIsWorkoutInstructionsModalOpen}
+                setIsWorkoutInstructionsModalOpen={
+                  setIsWorkoutInstructionsModalOpen
+                }
               />
             </div>
 
@@ -192,7 +195,9 @@ function ClientDetailPage() {
                 setDescription={setDescription}
                 addNewWorkout={addNewWorkout}
                 isWorkoutInstructionsModalOpen={isWorkoutInstructionsModalOpen}
-                setIsWorkoutInstructionsModalOpen={setIsWorkoutInstructionsModalOpen}
+                setIsWorkoutInstructionsModalOpen={
+                  setIsWorkoutInstructionsModalOpen
+                }
               />
 
               <ClientNotes
@@ -206,7 +211,11 @@ function ClientDetailPage() {
           {/* FULL WIDTH: Quick Workout Builder (same as Dashboard) */}
           <section className="workoutPanelWrap">
             <div className="panel workoutPanel quickWorkoutBuilder">
-              <ExerciseFinder id={id} onWorkoutCreated={onWorkoutCreated} refreshWorkouts={refreshWorkouts} />
+              <ExerciseFinder
+                id={id}
+                onWorkoutCreated={onWorkoutCreated}
+                refreshWorkouts={refreshWorkouts}
+              />
             </div>
           </section>
         </>

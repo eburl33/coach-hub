@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { apiPost } from "../../api";
+import { apiPost } from "../../utils/api";
 import { useParams } from "react-router-dom";
 
 import Dialog from "@mui/material/Dialog";

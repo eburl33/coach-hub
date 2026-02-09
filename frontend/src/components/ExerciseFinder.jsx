@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
-import { fetchExercises } from "../exercises";
+import { fetchExercises } from "../utils/exercises";
 
 export const TYPE_OPTIONS = [
   "cardio",
@@ -48,7 +48,11 @@ const EQUIPMENT_OPTIONS = [
   "stability ball",
 ];
 
-export default function ExerciseFinder({ id: idProp, refreshWorkouts, onWorkoutCreated }) {
+export default function ExerciseFinder({
+  id: idProp,
+  refreshWorkouts,
+  onWorkoutCreated,
+}) {
   const [muscle, setMuscle] = useState("");
   const [difficulty, setDifficulty] = useState("");
   const [equipment, setEquipment] = useState("");

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Layout from "../layouts/AppLayout";
 import ClientListModal from "../components/dashboard/ClientListModal";
 import ClientProgressSnapshot from "../components/dashboard/ClientProgressSnapshot";
-import { apiGet, apiDelete } from "../api";
+import { apiGet, apiDelete } from "../utils/api";
 import { NavLink } from "react-router-dom";
 import { colorForClient } from "../components/calendar/Scheduler";
 

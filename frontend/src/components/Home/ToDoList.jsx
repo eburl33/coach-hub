@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BASE_URL, apiPatch } from "../../api";
+import { BASE_URL, apiPatch } from "../../utils/api";
 
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
@@ -158,15 +158,15 @@ function ToDoList() {
                 sx={{ flex: 1 }}
               />
             ) : (
-                <span
-                  className="todoText"
-                  onDoubleClick={() => {
-                    setEditId(task.task_id);
-                    setEditText(task.description ?? "");
-                  }}
-                >
-                  {task.description || "no task"}
-                </span>
+              <span
+                className="todoText"
+                onDoubleClick={() => {
+                  setEditId(task.task_id);
+                  setEditText(task.description ?? "");
+                }}
+              >
+                {task.description || "no task"}
+              </span>
             )}
 
             <Checkbox

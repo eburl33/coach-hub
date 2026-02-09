@@ -4,21 +4,21 @@ A full-stack scheduling and client-management platform designed for personal tra
 
 CoachHub is a portfolio-level MVP to practice building a real SaaS-style product with a modern React frontend and FastAPI backend.
 
+CoachHub models a real personal trainer's business workflow -- scheduling sessions, tracking client progress, managing goals, and viewing operational insights in a single dashboard.
+
 ## Screenshots
 
--
+- ![Log In Page](screenshots/LogInPage.png)
 
--
+- ![Home Page](screenshots/HomePage.png)
 
--
+- ![Dashboard](screenshots/Dashboard.png)
 
--
+- ![Client Directory](screenshots/ClientDirectory.png)
 
--
+- ![Client Profile](screenshots/ClientProfile.png)
 
--
-
--
+- ![Command Center](screenshots/CommandCenter.png)
 
 ## Features
 
@@ -28,7 +28,7 @@ CoachHub is a portfolio-level MVP to practice building a real SaaS-style product
 - Search clients by name
 - Individual client detail pages including:
   - Goals
-  - Workouts Planned
+  - Planned Workouts
   - Notes
 - Avatar generation using Robohash
 - Progress snapshots on dashboard
@@ -41,7 +41,7 @@ CoachHub is a portfolio-level MVP to practice building a real SaaS-style product
 - Edit appointment details:
   - Client
   - Service Type
-  - Start/End time
+  - Start/End Time
 - Delete appointments with confirmation
 - Color-coded events per client
 - Agenda, Day, Week, and Month views
